@@ -271,6 +271,20 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   .liveband{margin:0 14px 18px;gap:14px}
   .lvals{gap:16px}
 }
+.xbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:6;
+  background:var(--glass-hi);backdrop-filter:blur(18px);border:1px solid var(--line-strong);
+  border-radius:18px;padding:12px 18px;margin-bottom:18px}
+.xbar b{font-family:"Martian Mono",monospace;font-size:22px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.xtrack{flex:1;min-width:110px;height:6px;border-radius:99px;background:var(--surface-2);
+  border:1px solid var(--line-strong);overflow:hidden}
+.xfill{height:100%;width:0;background:linear-gradient(90deg,var(--art),var(--ven));transition:width .9s linear}
+.xcopy{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;
+  padding:14px;white-space:pre-wrap;font-size:15.5px;line-height:1.55}
+.xatt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:11px;
+  cursor:pointer;color:var(--warn);border:1px solid transparent;transition:border-color .2s,color .2s}
+.xatt:hover{border-color:var(--line-strong)}
+.xatt.on{color:var(--ok)}
+.xmk{flex:0 0 auto;font-weight:700}
 </style>
 </head>
 <body>
@@ -315,6 +329,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
     <button class="tabb" data-t="qcm">QCM</button>
     <button class="tabb" data-t="struct">Notions</button>
     <button class="tabb" data-t="listes">Restitution</button>
+    <button class="tabb" data-t="exam">Examen blanc</button>
   </div>
   <div id="scrollbar"></div>
 </nav>
@@ -1036,6 +1051,21 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   </div>
 
   <div class="card tilt reveal"><div class="glare"></div>
+    <h3>Sport pratiqué et niveau de pratique <span class="chip src">checklist · puce 5</span></h3>
+    <p>Pourquoi les sportifs ont-ils des traits différents ? Le TD propose <em>trois hypothèses</em>, et le détail qui rapporte des points, c’est le <em>sens de la causalité</em>.</p>
+    <ul>
+      <li>L’hypothèse de l’<em>attrition naturelle</em> : par un processus de <em>sélection</em>, seules persistent les personnes dont les traits correspondent aux <em>qualités psychologiques requises</em> par le sport ; les autres <em>abandonnent</em>.</li>
+      <li>L’hypothèse <em>gravitationnelle</em> : les individus tendent à pratiquer de préférence les sports <em>en adéquation</em> avec leurs traits.</li>
+      <li>L’hypothèse d’une <em>socialisation par le sport</em> : le sport est un <em>lieu de socialisation</em> dont les <em>valeurs</em> et les <em>attentes</em> sont <em>intériorisées</em> et marquent la personnalité.</li>
+      <li>Le point de méthode : les deux premières font de la personnalité la <em>cause</em>, la troisième en fait la <em>conséquence</em>. Dis-le explicitement dans ta copie.</li>
+      <li>La <em>pyramide personnalité et performance</em> de <em>Silva (1984)</em> : la relation <em>n’est pas la même selon le niveau</em>. À la <em>base</em> (loisir, départemental, régional), les profils sont <em>très hétérogènes</em>, il y a <em>absence de lien fort</em>, et ce sont les <em>qualités physiques et techniques</em> qui prédisent la réussite. Vers l’<em>élite</em>, les profils deviennent de plus en plus <em>homogènes</em>, avec une <em>forte conscienciosité</em> et un <em>faible névrosisme</em>.</li>
+      <li>Les autres facteurs cités : l’<em>ancienneté</em> et l’<em>expérience</em>, le <em>poste occupé</em>, le <em>genre</em>.</li>
+      <li>La mise en garde du CM 3 : <em>ne pas faire correspondre</em> un trait à un <em>type de pratique</em>, mais envisager l’<em>interaction entre les traits</em> et une <em>adaptation en continu</em> des formats. Des résultats <em>encore à conforter</em>.</li>
+      <li>La conclusion à ne pas perdre : certains traits influencent <em>modestement</em> les niveaux d’activité physique, <em>tout au long de la vie</em>.</li>
+    </ul>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
     <h3>Les six mécanismes annoncés au CM 5</h3>
     <p>La diapositive du cours en liste <em>six</em>, et non cinq :</p>
     <ul>
@@ -1130,6 +1160,13 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   <h2>Restitution</h2>
   <p style="color:var(--muted);margin-bottom:18px">Écris la liste de mémoire, vérifie, passe à la suivante. C’est l’exercice qui paie le plus cher au contrôle.</p>
   <div id="lzone"></div>
+</section>
+
+<!-- ============ EXAMEN BLANC ============ -->
+<section class="panel" id="p-exam">
+  <h2>Examen blanc</h2>
+  <p style="color:var(--muted);margin-bottom:18px">Le format réel du contrôle terminal : 4 questions semi-ouvertes, 1 heure, tirées des deux checklists officielles. Tu réponds, tu rends, tu te corriges.</p>
+  <div id="xzone"></div>
 </section>
 
 </main>
@@ -1358,7 +1395,19 @@ var QCM=[
 {c:"c8",q:"Dans le mécanisme du soi miroir, ce qui agit réellement, c’est :",o:["Le jugement réellement émis par autrui","Le jugement tel que le pratiquant le perçoit, qui n’est pas forcément celui qui a été émis","La performance objective mesurée","Le niveau moyen du groupe"],k:1,w:"C’est le jugement perçu qui est intégré : d’où l’importance de vérifier ce que le pratiquant a compris du feedback."},
 {c:"c8",q:"À quel âge le soi miroir pèse-t-il le plus lourd ?",o:["Avant 6 ans","À l’adolescence, où le regard des pairs et l’apparence comptent le plus","Au jeune âge adulte","À l’âge avancé"],k:1,w:"Même logique que pour la comparaison sociale : l’adolescence est la période de dépendance maximale au regard des pairs."},
 {c:"c8",q:"Quelle est la différence entre l’effet Pygmalion et les perceptions de soi miroir ?",o:["Ce sont deux noms du même mécanisme","Pygmalion agit par le comportement de l’intervenant, le soi miroir par l’interprétation que le pratiquant fait du jugement reçu","Pygmalion ne concerne que l’école, le soi miroir que le sport","Le soi miroir ne produit aucun effet sur la performance"],k:1,w:"Les deux partent des attentes d’autrui, mais le point d’application diffère : les actes de l’intervenant d’un côté, la lecture du pratiquant de l’autre."},
-{c:"c8",q:"Quel principe d’intervention tient compte du soi miroir ?",o:["Laisser le pratiquant deviner le jugement porté sur lui","Verbaliser explicitement le feedback, surveiller ses signaux non verbaux et vérifier ce que le pratiquant en a retenu","Éviter tout retour pour ne pas influencer","Classer les pratiquants pour clarifier les niveaux"],k:1,w:"Le non verbal et l’implicite sont lus et intégrés : il faut rendre le message explicite plutôt que le laisser interpréter."}
+{c:"c8",q:"Quel principe d’intervention tient compte du soi miroir ?",o:["Laisser le pratiquant deviner le jugement porté sur lui","Verbaliser explicitement le feedback, surveiller ses signaux non verbaux et vérifier ce que le pratiquant en a retenu","Éviter tout retour pour ne pas influencer","Classer les pratiquants pour clarifier les niveaux"],k:1,w:"Le non verbal et l’implicite sont lus et intégrés : il faut rendre le message explicite plutôt que le laisser interpréter."},
+/* ---- c6 · sport pratique et niveau de pratique (TD) ---- */
+{c:"c6",q:"L’hypothèse de l’attrition naturelle explique les différences de personnalité entre sportifs par :",o:["Un processus de sélection : seuls persévèrent ceux dont les traits correspondent aux qualités requises par le sport, les autres abandonnent","Le choix initial d’un sport en adéquation avec ses traits","L’intériorisation des valeurs véhiculées par le sport","Le niveau de pratique atteint"],k:0,w:"La sélection se fait par l’abandon : le sport filtre, il ne façonne pas et ne se choisit pas."},
+{c:"c6",q:"L’hypothèse gravitationnelle explique les différences de personnalité entre sportifs par :",o:["L’abandon de ceux qui ne correspondent pas","La tendance des individus à pratiquer de préférence les sports en adéquation avec leurs traits de personnalité","La socialisation par les valeurs du sport","Le poste occupé dans l’équipe"],k:1,w:"Ici c’est le choix de départ qui trie : on gravite vers le sport qui nous ressemble."},
+{c:"c6",q:"L’hypothèse d’une socialisation par le sport soutient que :",o:["Le sport ne modifie pas la personnalité","Le sport est un lieu de socialisation dont les valeurs et les attentes sont intériorisées et marquent la personnalité","Seuls les sports collectifs modifient la personnalité","La personnalité détermine le sport, et non l’inverse"],k:1,w:"C’est la seule des trois hypothèses où le sport agit sur la personnalité, et non l’inverse."},
+{c:"c6",q:"Combien d’hypothèses le TD propose-t-il pour expliquer que les sportifs aient des traits de personnalité différents ?",o:["Deux","Trois : attrition naturelle, gravitationnelle, socialisation par le sport","Quatre","Cinq"],k:1,w:"Deux font de la personnalité la cause (attrition, gravitationnelle), une en fait la conséquence (socialisation)."},
+{c:"c6",q:"La pyramide personnalité et performance est de :",o:["Silva (1984)","Martens (1975)","Costa et McCrae (1992)","Marsh (1987)"],k:0,w:"Elle décrit comment la relation entre personnalité et performance change selon le niveau de pratique."},
+{c:"c6",q:"À la base de la pyramide de Silva (niveau loisir, départemental, régional) :",o:["Les profils de personnalité sont très homogènes","Les profils de personnalité sont très hétérogènes et ce sont surtout les qualités physiques et techniques qui prédisent la réussite","La personnalité prédit fortement la performance","Le névrosisme est systématiquement faible"],k:1,w:"Absence de lien fort entre personnalité et performance à ce niveau."},
+{c:"c6",q:"Au sommet de la pyramide de Silva (niveau élite) :",o:["Les profils deviennent de plus en plus hétérogènes","Les profils psychologiques deviennent de plus en plus homogènes, avec une forte conscienciosité et un faible névrosisme","La personnalité ne joue plus aucun rôle","Seules les qualités techniques comptent"],k:1,w:"Plus on monte dans la hiérarchie sportive, plus les profils se resserrent."},
+{c:"c6",q:"Quels traits partagent surtout les athlètes de haut niveau selon la pyramide de Silva ?",o:["Forte extraversion et forte ouverture","Forte conscienciosité et faible névrosisme","Fort névrosisme et faible caractère agréable","Aucun trait commun identifié"],k:1,w:"Ce sont les deux traits qui ressortent au sommet de la pyramide."},
+{c:"c6",q:"Outre le type de sport et le niveau de pratique, quels facteurs le TD cite-t-il pour expliquer les différences de personnalité entre sportifs ?",o:["Uniquement l’âge","L’ancienneté et l’expérience, le poste occupé, le genre","Le lieu de résidence et le revenu","La taille et le poids"],k:1,w:"Autant de variables qui brouillent la lecture d’un simple lien sport et personnalité."},
+{c:"c6",q:"Quelle est la mise en garde du CM 3 sur les perspectives interventionnelles ?",o:["Il faut faire correspondre un trait de personnalité à un type de pratique","Il ne faut pas faire correspondre un trait à un type de pratique, mais envisager l’interaction entre les traits et adapter en continu les formats proposés","Il faut renoncer à personnaliser les programmes","La personnalité est le meilleur prédicteur de la pratique"],k:1,w:"Pas de table de correspondance trait et sport : interaction entre traits, et adaptation continue."},
+{c:"c6",q:"Quelle est la conclusion du CM 3 sur le poids de la personnalité dans l’activité physique ?",o:["Certains traits influencent les niveaux d’activité physique, mais modestement, tout au long de la vie","Les traits déterminent entièrement les niveaux d’activité physique","La personnalité n’a aucun lien avec l’activité physique","Le lien n’existe qu’à l’adolescence"],k:0,w:"Le mot « modestement » est dans la conclusion du cours : ne le perds pas dans une copie."}
 ];
 
 /* variantes d’énoncés pour le mode difficile — même ordre que QCM, même réponse */
@@ -1566,7 +1615,19 @@ var QVAR=[
 ["Dans le soi miroir, est-ce le jugement émis ou le jugement perçu qui agit ?","Pourquoi deux pratiquants peuvent-ils tirer des conclusions opposées du même feedback ?"],
 ["À quelle période de la vie le soi miroir pèse-t-il le plus ?","Quand le regard des pairs façonne-t-il le plus les perceptions de soi ?"],
 ["Distingue l’effet Pygmalion des perceptions de soi miroir :","Pygmalion et soi miroir : où se situe la différence ?"],
-["Que peut faire l’intervenant pour tenir compte du soi miroir ?","Quels principes d’intervention évitent qu’un pratiquant lise un jugement qu’on n’a pas porté ?"]
+["Que peut faire l’intervenant pour tenir compte du soi miroir ?","Quels principes d’intervention évitent qu’un pratiquant lise un jugement qu’on n’a pas porté ?"],
+/* c6 · sport et niveau */
+["Qu’est-ce que l’hypothèse de l’attrition naturelle ?","Quelle hypothèse explique les différences de personnalité des sportifs par l’abandon des autres ?"],
+["Qu’est-ce que l’hypothèse gravitationnelle ?","Quelle hypothèse explique les différences de personnalité par le choix initial du sport ?"],
+["Qu’est-ce que l’hypothèse d’une socialisation par le sport ?","Dans quelle hypothèse est-ce le sport qui marque la personnalité ?"],
+["Combien d’hypothèses expliquent les différences de traits entre sportifs, et lesquelles ?","Cite les hypothèses du TD sur personnalité et sport pratiqué :"],
+["Qui a proposé la pyramide personnalité et performance, et en quelle année ?","Silva 1984, c’est quel modèle ?"],
+["Que se passe-t-il à la base de la pyramide de Silva ?","Au niveau loisir, qu’est-ce qui prédit la réussite ?"],
+["Que se passe-t-il au sommet de la pyramide de Silva ?","Au niveau élite, les profils psychologiques sont-ils homogènes ou hétérogènes ?"],
+["Quels traits partagent les athlètes d’élite selon Silva ?","Quels deux traits ressortent au sommet de la pyramide ?"],
+["Quels autres facteurs expliquent les différences de personnalité entre sportifs ?","Au-delà du sport et du niveau, qu’est-ce qui compte ?"],
+["Quelle mise en garde le CM 3 adresse-t-il à l’intervenant ?","Peut-on associer un trait de personnalité à un type de pratique ?"],
+["Quelle est la conclusion du CM 3 sur l’ampleur du lien personnalité et activité physique ?","Le lien entre traits et activité physique est-il fort ou modeste ?"]
 ];
 
 var STRUCTS=[
@@ -1678,7 +1739,11 @@ var STRUCTS=[
 {n:"Auto-handicap revendiqué",l:"Forme · verbale",a:"obstacle allégué",r:"Invoquer une blessure, la fatigue, le stress ou le manque de sommeil juste avant l’épreuve : l’obstacle est annoncé sans être nécessairement créé"},
 {n:"Escompte attributionnel",l:"Auto-handicap · échec",a:"protection",r:"L’échec est mis sur le compte de l’obstacle et non de la compétence, qui reste hors d’atteinte"},
 {n:"Augmentation attributionnelle",l:"Auto-handicap · réussite",a:"rehaussement",r:"Réussir malgré l’obstacle est lu comme le signe d’une compétence supérieure"},
-{n:"Soi miroir (looking-glass self)",l:"Mécanisme · Cooley 1902",a:"jugement perçu",r:"Autrui significatif émet un jugement, le pratiquant le perçoit, puis l’intègre dans ses perceptions de soi ; c’est le jugement perçu qui agit, pas celui qui a été émis"}
+{n:"Soi miroir (looking-glass self)",l:"Mécanisme · Cooley 1902",a:"jugement perçu",r:"Autrui significatif émet un jugement, le pratiquant le perçoit, puis l’intègre dans ses perceptions de soi ; c’est le jugement perçu qui agit, pas celui qui a été émis"},
+{n:"Hypothèse de l’attrition naturelle",l:"Personnalité et sport",a:"sélection",r:"Seuls persévèrent ceux dont les traits correspondent aux qualités psychologiques requises par le sport, les autres abandonnent"},
+{n:"Hypothèse gravitationnelle",l:"Personnalité et sport",a:"choix initial",r:"Les individus tendent à pratiquer de préférence les sports en adéquation avec leurs traits de personnalité"},
+{n:"Hypothèse d’une socialisation par le sport",l:"Personnalité et sport",a:"effet inverse",r:"Le sport est un lieu de socialisation dont les valeurs et les attentes sont intériorisées et marquent la personnalité"},
+{n:"Pyramide personnalité et performance",l:"Silva 1984",a:"base → élite",r:"Profils très hétérogènes à la base, où les qualités physiques et techniques prédisent la réussite ; profils de plus en plus homogènes vers l’élite, avec forte conscienciosité et faible névrosisme"}
 ];
 
 var LISTES=[
@@ -1863,10 +1928,194 @@ var LISTES=[
 {q:"Les 3 temps du mécanisme des perceptions de soi miroir",n:3,it:[
  {k:"autrui|jugement emis|significatif",l:"Un autrui significatif émet un jugement"},
  {k:"percoit|perception|perçu",l:"Le pratiquant perçoit ce jugement, pas forcément celui qui a été émis"},
- {k:"integre|integration|incorpore",l:"Il intègre le jugement perçu dans ses perceptions de soi"}]}
+ {k:"integre|integration|incorpore",l:"Il intègre le jugement perçu dans ses perceptions de soi"}]},
+{q:"Les 3 hypothèses sur les différences de personnalité entre sportifs",n:3,it:[
+ {k:"attrition|selection|abandon",l:"L’hypothèse de l’attrition naturelle : le sport sélectionne, les autres abandonnent"},
+ {k:"gravitation|adequation|choix",l:"L’hypothèse gravitationnelle : on choisit le sport en adéquation avec ses traits"},
+ {k:"socialisation|valeurs|interiorise",l:"L’hypothèse d’une socialisation par le sport : les valeurs du sport marquent la personnalité"}]},
+{q:"Les facteurs qui expliquent les différences de personnalité entre sportifs (5)",n:5,it:[
+ {k:"type de sport|sport pratique|discipline",l:"Le type de sport pratiqué"},
+ {k:"niveau",l:"Le niveau de pratique"},
+ {k:"anciennete|experience",l:"L’ancienneté et l’expérience"},
+ {k:"poste",l:"Le poste occupé"},
+ {k:"genre|sexe",l:"Le genre"}]}
 ];
 
 /* état livebande : repères ↔ chiffres AP */
+var EXAM=[
+/* ===== BLOC PERSONNALITE : CM 3 + TD 4 ===== */
+{b:"perso",s:"Checklist · puce 1",
+ q:"Définissez la personnalité. Précisez ses caractéristiques principales et décrivez sa structure.",
+ pl:"Définition citée et datée, puis les trois caractéristiques, puis les trois niveaux de Martens, puis un mot sur la mesure.",
+ att:[
+  {k:"costa|mccrae|patterns consistants",l:"La définition de Costa et McCrae (1990) : des dimensions décrivant des différences individuelles dans les tendances à manifester des patterns consistants de pensées, d’émotions et d’actions"},
+  {k:"persona|masque",l:"L’étymologie : persona, le masque de théâtre (un rôle attendu, un nombre limité de masques, un seul masque par acteur)"},
+  {k:"unicite",l:"L’unicité : l’ensemble des traits rend la personne unique"},
+  {k:"dynamisme",l:"Le dynamisme interne : les traits influencent comportements, pensées et émotions"},
+  {k:"constance|consistance|permanence|regularite",l:"La constance : une permanence ou régularité des comportements, dans l’espace et dans le temps"},
+  {k:"martens",l:"La structure en trois niveaux de Martens (1975), distincts mais reliés"},
+  {k:"coeur psychologique|cœur psychologique",l:"Le cœur psychologique : la partie la plus profonde, valeurs, intérêts, motivations, convictions sur soi ; interne et constant"},
+  {k:"reponses typiques",l:"Les réponses typiques : réactions habituelles et prévisibles, reflet du cœur psychologique"},
+  {k:"role|roles",l:"Les comportements reliés à des rôles : externes et changeants, induits par les situations sociales, plus ou moins cohérents avec le cœur psychologique"},
+  {k:"observation|entretien|questionnaire|physiologique",l:"Les moyens de mesure : observation, entretien, questionnaire, mesures physiologiques"}]},
+
+{b:"perso",s:"Checklist · puce 2",
+ q:"Décrivez le modèle du Big Five (modèle OCEAN) : son origine, ses cinq traits, sa mesure et ses limites.",
+ pl:"L’origine lexicale, les cinq traits nommés, la mesure, puis la limite culturelle et HEXACO.",
+ att:[
+  {k:"goldberg|costa|mccrae",l:"Les références : Goldberg (1990), Costa et McCrae (1992), le modèle qui fait consensus"},
+  {k:"allport|odbert|odhbert|lexicale|dictionnaire",l:"L’origine : l’étude lexicale d’Allport et Odbert (1936), 4500 adjectifs du dictionnaire relevant de la personnalité"},
+  {k:"cattell|35|factorielle",l:"Cattell (1943) : regroupement en 35 variables bipolaires, puis analyses factorielles aboutissant à 5 facteurs"},
+  {k:"ouverture",l:"O : l’ouverture aux expériences"},
+  {k:"conscienc",l:"C : le caractère consciencieux"},
+  {k:"extraversion|extraverti",l:"E : l’extraversion"},
+  {k:"agreable",l:"A : le caractère agréable"},
+  {k:"nevrosisme|neuroticisme",l:"N : le névrosisme"},
+  {k:"facette",l:"Chaque trait se décline en facettes"},
+  {k:"240|item",l:"La mesure : une échelle de 240 items"},
+  {k:"occident|anglophone|culture|pays",l:"La limite : un consensus surtout établi pour les pays d’Europe occidentale économiquement favorisés et les pays anglophones"},
+  {k:"hexaco|honnetete|humilite",l:"Le modèle HEXACO : ajout de l’honnêteté et humilité"}]},
+
+{b:"perso",s:"Checklist · puce 3",
+ q:"Présentez les évolutions globales des traits de personnalité au cours de l’avancée en âge, ainsi que les mécanismes impliqués dans ces changements.",
+ pl:"D’abord casser l’idée de stabilité, puis trait par trait, puis le zoom adolescence, puis les mécanismes.",
+ att:[
+  {k:"surestim|sur-estim|stabilite",l:"On surestime la stabilité des traits : ils varient autant que la satisfaction de vie"},
+  {k:"30 ans|trente",l:"Une augmentation de la stabilité jusqu’à 30 ans, puis une stabilisation à l’âge adulte"},
+  {k:"agreable",l:"Augmentation du caractère agréable au cours de l’avancée en âge"},
+  {k:"ouverture",l:"Déclin de l’ouverture aux expériences"},
+  {k:"extraversion|50",l:"Déclin de l’extraversion, surtout après 50 ans"},
+  {k:"conscienc|70",l:"Déclin du caractère consciencieux après 70 ans"},
+  {k:"nevrosisme",l:"Déclin du névrosisme jusqu’à 70 ans"},
+  {k:"15 ans|adolescence|enfance",l:"Le zoom avant 20 ans : hausse du consciencieux, de l’agréable et de l’ouverture après 15 ans environ ; hausse du névrosisme chez les filles jusqu’à 15 ans ; déclin de l’extraversion jusqu’à 15 ans"},
+  {k:"diverg|heterogene|selon les etudes",l:"Des résultats qui divergent d’une étude à l’autre"},
+  {k:"genetique",l:"Mécanisme : les facteurs génétiques"},
+  {k:"socio-culturel|socio culturel|environnement",l:"Mécanisme : l’environnement socio-culturel"},
+  {k:"histoire",l:"Mécanisme : l’histoire individuelle"},
+  {k:"intervention|mitige|volontaire",l:"Peut-on changer volontairement ? Les interventions donnent des résultats mitigés, le névrosisme est le trait le plus modifié"}]},
+
+{b:"perso",s:"Checklist · puce 4",
+ q:"Présentez les associations entre traits de personnalité et activité physique, ainsi que les mécanismes qui sous-tendent ces relations.",
+ pl:"Le sens traits vers activité physique, les quatre mécanismes, puis le sens inverse, puis la nuance sur l’ampleur.",
+ att:[
+  {k:"croyance|personnalite du sportif",l:"Le point de départ : la croyance répandue d’une personnalité du sportif"},
+  {k:"extravert|conscienc|nevros",l:"Plus les personnes sont extraverties et consciencieuses et moins elles sont névrosées, plus elles pratiquent d’activité physique"},
+  {k:"interaction",l:"La prise en compte de l’interaction entre traits améliore la prédiction de l’activité physique"},
+  {k:"vulnerable|respiratoire|rehabilitation|88",l:"Résultats aussi chez les populations vulnérables : hausse du temps sédentaire un mois après une réhabilitation respiratoire chez les faibles consciencieux et les forts névrosismes"},
+  {k:"genetique",l:"Mécanisme : des bases génétiques communes"},
+  {k:"intention",l:"Mécanisme : la modération du lien intention et action par le caractère consciencieux"},
+  {k:"affective|affectives|plaisir",l:"Mécanisme : les réponses affectives à l’exercice"},
+  {k:"efficacite personnelle|self-efficacy|auto-efficacite",l:"Mécanisme : la médiation par le sentiment d’efficacité personnelle"},
+  {k:"bidirectionnel|inverse|deux sens",l:"Des relations bidirectionnelles : l’activité physique joue aussi sur l’évolution des traits"},
+  {k:"actives|augmentent",l:"Plus les personnes sont actives, plus l’extraversion, l’ouverture, l’agréable et le consciencieux augmentent au cours de l’âge adulte"},
+  {k:"modeste|magnitude|faible",l:"La nuance : des effets modestes en magnitude, et pas d’effet significatif sur le névrosisme"},
+  {k:"sante",l:"La chaîne à long terme : personnalité, activité physique, santé"}]},
+
+{b:"perso",s:"Checklist · puce 5",
+ q:"Les relations entre traits de personnalité et activité physique varient-elles selon le sport pratiqué et selon le niveau de pratique ? Développez.",
+ pl:"Les trois hypothèses d’abord (avec le sens de la causalité), la pyramide de Silva ensuite, les autres facteurs pour finir.",
+ att:[
+  {k:"attrition|selection naturelle",l:"L’hypothèse de l’attrition naturelle : seuls persévèrent ceux dont les traits correspondent aux qualités requises, les autres abandonnent"},
+  {k:"gravitationnel|adequation",l:"L’hypothèse gravitationnelle : on pratique de préférence les sports en adéquation avec ses traits"},
+  {k:"socialisation",l:"L’hypothèse d’une socialisation par le sport : les valeurs et les attentes du sport sont intériorisées et marquent la personnalité"},
+  {k:"cause|consequence|sens",l:"Le sens de la causalité : deux hypothèses font de la personnalité la cause, la troisième en fait la conséquence"},
+  {k:"silva|pyramide",l:"La pyramide personnalité et performance de Silva (1984) : la relation n’est pas la même selon le niveau"},
+  {k:"heterogene|loisir|departemental|regional",l:"À la base (loisir, départemental, régional) : profils très hétérogènes, absence de lien fort, ce sont les qualités physiques et techniques qui prédisent la réussite"},
+  {k:"homogene|elite",l:"Vers l’élite : les profils psychologiques deviennent de plus en plus homogènes"},
+  {k:"forte conscienc|faible nevros",l:"Les traits partagés au plus haut niveau : forte conscienciosité, faible névrosisme"},
+  {k:"anciennete|experience|poste|genre",l:"Les autres facteurs : l’ancienneté et l’expérience, le poste occupé, le genre"}]},
+
+{b:"perso",s:"Checklist · puce 6",
+ q:"Quelles implications pratiques les associations entre traits de personnalité et activité physique induisent-elles pour l’intervenant ?",
+ pl:"Les deux grands principes, puis deux ou trois traits détaillés en fort et faible, puis la mise en garde.",
+ att:[
+  {k:"cibler|a risque|risque d inactivite",l:"Cibler les individus à risque d’inactivité par leurs traits : faible consciencieux, faible extraversion, fort névrosisme"},
+  {k:"personnalis|adapter|sur mesure",l:"Personnaliser l’intervention en fonction des traits"},
+  {k:"message|gain|perte",l:"L’impact des messages motivationnels en termes de gain ou de perte selon l’extraversion et le névrosisme"},
+  {k:"format",l:"L’effet de différents formats de pratique selon les traits"},
+  {k:"extravert",l:"Extraversion forte : intensité modérée à élevée, pratique avec d’autres, motivation par le plaisir ; faible : faible intensité, éviter les environnements trop stimulants"},
+  {k:"objectif|podometre|auto-suivi|planifi",l:"Consciencieux fort : objectifs à court et long terme, plans d’action, auto-suivi et retours sur les progrès appréciés ; faible : risque élevé d’abandon, difficultés à planifier"},
+  {k:"agreable|entretien motivationnel|cooperati",l:"Agréable fort : coopératif, accepte les consignes, bénéficie de l’entretien motivationnel ; faible : défiant envers les conseils, peut apprécier la compétition"},
+  {k:"ouverture|diversite|plein air|aventure",l:"Ouverture forte : diversité des activités, plein air et aventure, autonomie dans la construction du programme ; faible : programmes traditionnels et familiers"},
+  {k:"nevros|gene|embarras|apparence",l:"Névrosisme fort : inactivité par gêne ou embarras, motivations liées à l’apparence, moins de plaisir ressenti ; renforcer le sentiment d’efficacité personnelle et insister sur la santé mentale"},
+  {k:"ne pas faire correspondre|correspondance|interaction|continu",l:"La mise en garde : ne pas faire correspondre un trait à un type de pratique, mais envisager l’interaction entre traits et adapter en continu"}]},
+
+/* ===== BLOC PERCEPTIONS DE SOI : CM 4 + CM 5 ===== */
+{b:"pds",s:"Checklist · puce 1",
+ q:"Définissez le concept de soi, ses caractéristiques et sa structure, et précisez son lien avec l’estime de soi.",
+ pl:"La définition citée, les trois dimensions, l’estime de soi comme dimension affective, puis la structure et les quatre facettes du soi physique.",
+ att:[
+  {k:"viau|connaissances qu une personne",l:"La définition de Viau (1997) : les connaissances qu’une personne a sur elle-même et qu’elle utilise et modifie lorsqu’elle vit des événements"},
+  {k:"descriptive|qui suis-je|qui suis je",l:"La dimension descriptive : la description cognitive de soi (qui suis-je, quel est mon poste)"},
+  {k:"evaluative|forces|faiblesses",l:"La dimension évaluative : l’évaluation de soi (mes forces, mes faiblesses)"},
+  {k:"affective|jugement affectif",l:"La dimension affective : le jugement affectif de soi, c’est précisément l’estime de soi"},
+  {k:"coopersmith|digne|merite",l:"L’estime de soi selon Coopersmith (1967) : le degré selon lequel l’individu se croit capable, important, en réussite et digne ; un jugement personnel de mérite"},
+  {k:"shavelson|marsh|multidimensionnel",l:"La structure multidimensionnelle et hiérarchique : Shavelson et al. (1976), Marsh (1985)"},
+  {k:"domaine|scolaire|physique|social|emotionnel",l:"L’aspect multidimensionnel : des domaines distincts, scolaire ou cognitif, physique, social, émotionnel"},
+  {k:"hierarchique|global|differenci",l:"L’aspect hiérarchique : d’une perception globale et stable vers des perceptions de plus en plus différenciées, spécifiques et concrètes"},
+  {k:"efficacite personnelle|self-efficacy",l:"Au plus bas niveau, les perceptions relatives à des comportements particuliers correspondent au sentiment d’efficacité personnelle"},
+  {k:"endurance|competence sportive|force|apparence",l:"Les quatre facettes du concept de soi physique : endurance perçue, compétence sportive perçue, force perçue, apparence physique perçue"},
+  {k:"ninot|isp|pspp|fox|corbin",l:"La mesure : l’Inventaire du Soi Physique ISP-25 de Ninot et al. (2001), issu du PSPP de Fox et Corbin (1989)"},
+  {k:"bottom|top|reciproque",l:"Les relations réciproques entre niveaux : effet du bas vers le haut (bottom-up) et effet du haut vers le bas (top-down)"}]},
+
+{b:"pds",s:"Checklist · puce 2",
+ q:"Présentez les évolutions quantitatives et qualitatives du concept de soi au cours de l’avancée en âge, en insistant sur l’apparence physique.",
+ pl:"Les deux types de changements qualitatifs, puis la structure par tranches d’âge, puis le contenu, puis la centralité psychologique et le cas de l’apparence.",
+ att:[
+  {k:"heterogene|diverge",l:"Les tendances globales de l’estime de soi avec l’âge, avec des résultats hétérogènes pour l’enfance et l’adolescence, d’où le besoin de regarder le qualitatif"},
+  {k:"structure|contenu",l:"Premier type de changement qualitatif : la structure et le contenu du concept de soi"},
+  {k:"contribution|centralite",l:"Second type : la contribution des domaines au concept de soi"},
+  {k:"maturation cognitive",l:"Mécanisme : la maturation cognitive"},
+  {k:"socio-culturel|socio culturel|environnement",l:"Mécanisme : l’environnement socio-culturel"},
+  {k:"4-7|differenciation imparfaite|deux ensembles",l:"Structure à 4-7 ans : une différenciation imparfaite, deux grands ensembles seulement"},
+  {k:"8-11",l:"Structure à 8-11 ans : une structure nettement plus différenciée"},
+  {k:"12-18|amitie|amoureuse|professionnelle",l:"Structure à 12-18 ans : de nouveaux domaines deviennent nécessaires, amitiés intimes, relations amoureuses, compétences professionnelles"},
+  {k:"categorielle|concret|fragment",l:"Contenu à 3-5 ans : des identifications catégorielles, très concrètes et fragmentées ; à 5-7 ans elles se combinent vers des compétences plus générales"},
+  {k:"tout ou rien|soi ideal",l:"Contenu à 3-7 ans : attitude du tout ou rien, le soi idéal est égal au soi véritable ; incapacité à utiliser la comparaison entre pairs, valorisation des feedbacks des autrui significatifs"},
+  {k:"realiste|estime de soi globale|apparition",l:"Contenu à 8-11 ans : intégration accrue, différenciation entre et dans les sous-domaines, perception plus réaliste (le soi idéal ne correspond plus au soi véritable), apparition de l’estime de soi globale"},
+  {k:"individuation|abstraction|abstrait",l:"Contenu à 12-18 ans : individuation et différenciation, et abstraction dans les références utilisées pour se décrire"},
+  {k:"centralite psychologique|ecart|importance",l:"La centralité psychologique : l’écart entre l’importance accordée à un domaine et le fait de s’y sentir bon, qui détermine l’estime de soi"},
+  {k:"apparence|pairs|acceptation",l:"À l’adolescence, deux domaines pèsent particulièrement : l’apparence physique et le domaine social, notamment l’acceptation par les pairs"},
+  {k:"puberte|corporel|image",l:"L’apparence physique : décalage entre soi idéal et soi véritable, accentué chez les filles, image corporelle perturbée par les changements de la puberté"},
+  {k:"dysmorpho",l:"Les risques de dysmorphophobie : préoccupation obsédante pour un défaut physique imaginaire ou minime que les autres ne remarquent pas"},
+  {k:"media|reseaux|environnement social",l:"Les facteurs explicatifs : les médias et l’environnement social"},
+  {k:"precoce|tardive",l:"Le moment de la puberté : les filles à puberté précoce, ou tardive dans une moindre mesure, ont une moins bonne image d’elles-mêmes"}]},
+
+{b:"pds",s:"Checklist · puce 3",
+ q:"Présentez les relations bidirectionnelles entre perceptions de soi et activité physique, ainsi que les mécanismes qui sous-tendent ces relations.",
+ pl:"Un sens, puis l’autre, chacun avec ses mécanismes, et finir par l’étude qui démontre la bidirectionnalité.",
+ att:[
+  {k:"bidirectionnel|deux sens|reciproque",l:"Le cadre : des relations bidirectionnelles entre les expériences vécues en activité physique, les réussites notamment, et les perceptions de soi"},
+  {k:"reussite|experience de reussite",l:"Sens activité physique vers perceptions : percevoir une expérience de réussite nourrit l’estime de soi dans le domaine physique"},
+  {k:"centralite",l:"Le passage de l’estime de soi physique à l’estime de soi globale dépend de la centralité psychologique du domaine"},
+  {k:"image du corps|image de son corps|obesite|apa",l:"Pratiquer de l’activité physique augmente les perceptions liées à l’image du corps (programme APA chez des femmes en situation d’obésité)"},
+  {k:"informationnel|cognitif|filtre|attention selective",l:"Sens perceptions vers activité physique, mécanismes informationnels et cognitifs : les perceptions de soi filtrent le traitement de l’information, c’est l’attention sélective"},
+  {k:"confirment|memoris|remarquer",l:"On remarque et on mémorise plus facilement les informations qui confirment l’image qu’on a de soi ; les personnes actives repèrent plus vite les stimuli liés à l’activité physique"},
+  {k:"motivationnel|bandura|socio-cognitive",l:"Mécanismes motivationnels : la théorie socio-cognitive de Bandura"},
+  {k:"positives|engagent",l:"Plus les perceptions de soi dans le domaine physique sont positives, plus les personnes s’engagent dans l’activité physique"},
+  {k:"367|gymnastique|10 semaines|college",l:"La démonstration empirique : 367 collégiens en cycle d’EPS en gymnastique, croyance en ses capacités et performance s’influencent dans les deux sens à dix semaines d’intervalle"}]},
+
+{b:"pds",s:"Checklist · puce 4",
+ q:"Présentez les mécanismes liés aux perceptions de soi et les implications pratiques pour l’intervenant.",
+ pl:"Nommer les six mécanismes, en développer deux ou trois avec conditions et conséquences, ajouter les notions du CM 5, finir par les principes d’intervention.",
+ att:[
+  {k:"pygmalion",l:"L’effet Pygmalion : les attentes de l’intervenant influencent les comportements et les performances du pratiquant"},
+  {k:"gros poisson|petite mare|bflpe",l:"L’effet gros poisson dans une petite mare : la perception de ses capacités dépend du niveau du groupe de référence"},
+  {k:"miroir",l:"Les perceptions de soi miroir : on intègre le jugement qu’on croit que les autres portent sur nous"},
+  {k:"auto-handicap|auto handicap",l:"L’auto-handicap : se créer ou invoquer un obstacle avant la performance pour disposer d’une explication externe en cas d’échec"},
+  {k:"birg|corf|gloire",l:"BIRG et CORF : s’associer à ceux qui réussissent, se désolidariser de ceux qui échouent"},
+  {k:"comparaison",l:"Les comparaisons sociales, ascendante et descendante"},
+  {k:"clarte du concept de soi|clarte",l:"La clarté du concept de soi : le degré auquel les croyances sur soi sont clairement définies, cohérentes et stables"},
+  {k:"identite",l:"L’identité sociale : le sentiment d’unité, de cohérence et de singularité qui articule le regard de soi, celui d’autrui et les appartenances"},
+  {k:"auto-compassion|compassion",l:"L’auto-compassion : se traiter comme un ami proche en difficulté, avec l’humanité commune, la bienveillance et la pleine conscience ; elle réduit la menace de la comparaison ascendante sur l’image du corps"},
+  {k:"empowerment|this girl can|mindful",l:"Comment la développer : des interventions liées à l’empowerment (This Girl Can) et des stratégies mentales spécifiques (Mindful Self-Compassion)"},
+  {k:"maitrise|auto-reference|auto reference",l:"Principe d’intervention : un climat de maîtrise, des critères auto-référencés, valoriser la progression personnelle"},
+  {k:"classement|comparaison publique",l:"Principe d’intervention : éviter les classements et les comparaisons publiques"},
+  {k:"groupe|heterogene|etiquet|rotation",l:"Principe d’intervention : des groupes hétérogènes, temporaires, avec rotations, pour éviter l’étiquetage durable"},
+  {k:"feedback|effort|strategie|processus",l:"Principe d’intervention : des feedbacks centrés sur l’effort, les stratégies et le processus"},
+  {k:"connaitre|conditions|emergence|engagement|sante",l:"La conclusion du cours : connaître ces mécanismes et savoir décrire les conditions de leur émergence est essentiel pour favoriser l’engagement et la santé de chaque pratiquant"}]}
+];
+
 var LIVE=[
  {lab:"Développement · repères",vals:[["4","stades Piaget"],["3","fonctions exécutives"],["13","périodes de vie"],["3","méthodes"],["5","domaines cognitifs"]]},
  {lab:"AP & cognition · chiffres",vals:[["50 M","démences en 2025"],["40 %","évitables · 12 facteurs"],["10","h/j — seuil sédentarité"],["-7 %","démence / 15 min d’AP"],["1","an assis à l’école"]]},
@@ -2087,7 +2336,16 @@ var FLASH = [
 {c:"c8",q:"Les perceptions de soi miroir : les trois temps du mécanisme",a:"Un <em>autrui significatif</em> émet un jugement, le pratiquant <em>perçoit</em> ce jugement (pas forcément celui qui a été émis), puis il <em>intègre le jugement perçu</em> dans ses perceptions de soi. Origine : le <em>looking-glass self</em> de <em>Cooley (1902)</em>, repris par <em>Mead</em>."},
 {c:"c8",q:"Les conditions du soi miroir",a:"Un <em>autrui significatif</em> (entraîneur, enseignant, parent, pairs), un jugement <em>répété</em> et <em>cohérent</em>, un domaine qui <em>compte</em> pour la personne, l’<em>adolescence</em> où le regard des pairs pèse le plus, et une <em>faible clarté du concept de soi</em>."},
 {c:"c8",q:"Soi miroir et effet Pygmalion : la différence",a:"Les deux partent des <em>attentes d’autrui</em>, mais le point d’application change. <em>Pygmalion</em> agit par le <em>comportement de l’intervenant</em>, qui traite différemment celui dont il attend beaucoup. Le <em>soi miroir</em> agit par l’<em>interprétation</em> que le pratiquant fait du jugement reçu."},
-{c:"c8",q:"Soi miroir : les moyens de l’intervenant",a:"<em>Verbaliser</em> le feedback au lieu de le laisser deviner, surveiller ses <em>signaux non verbaux</em>, assurer l’<em>équité de traitement</em>, éviter les <em>étiquettes</em>, et <em>vérifier ce que le pratiquant a compris</em> du retour."}
+{c:"c8",q:"Soi miroir : les moyens de l’intervenant",a:"<em>Verbaliser</em> le feedback au lieu de le laisser deviner, surveiller ses <em>signaux non verbaux</em>, assurer l’<em>équité de traitement</em>, éviter les <em>étiquettes</em>, et <em>vérifier ce que le pratiquant a compris</em> du retour."},
+/* ---- c6 · sport pratique et niveau de pratique ---- */
+{c:"c6",q:"Pourquoi les sportifs ont-ils des traits de personnalité différents ? Les trois hypothèses",a:"<em>Attrition naturelle</em> : par <em>sélection</em>, seuls persévèrent ceux dont les traits correspondent aux qualités requises, les autres <em>abandonnent</em>. <em>Gravitationnelle</em> : on pratique de préférence le sport <em>en adéquation</em> avec ses traits. <em>Socialisation par le sport</em> : le sport véhicule des <em>valeurs</em> et des <em>attentes</em> qui sont <em>intériorisées</em> et marquent la personnalité."},
+{c:"c6",q:"Le sens de la causalité dans les trois hypothèses",a:"Deux font de la personnalité la <em>cause</em> (<em>attrition</em> et <em>gravitationnelle</em>), une en fait la <em>conséquence</em> (<em>socialisation par le sport</em>). C’est la distinction qui rapporte des points."},
+{c:"c6",q:"La pyramide personnalité et performance",a:"<em>Silva (1984)</em>. La relation entre personnalité et performance <em>n’est pas la même selon le niveau de pratique</em>. À mesure qu’on monte dans la hiérarchie sportive, les profils psychologiques deviennent de plus en plus <em>homogènes</em>."},
+{c:"c6",q:"La base de la pyramide de Silva",a:"Niveau <em>loisir</em>, <em>départemental</em>, <em>régional</em>. Les profils de personnalité sont <em>très hétérogènes</em> et il y a <em>absence de lien fort</em> entre personnalité et performance : ce sont surtout les <em>qualités physiques et techniques</em> qui prédisent la réussite."},
+{c:"c6",q:"Le sommet de la pyramide de Silva",a:"Niveau <em>élite</em>. Les profils deviennent <em>homogènes</em> : les athlètes qui accèdent au plus haut niveau partagent des traits plus spécifiques, notamment une <em>forte conscienciosité</em> et un <em>faible névrosisme</em>."},
+{c:"c6",q:"Les autres facteurs qui expliquent les différences de personnalité entre sportifs",a:"Au-delà du <em>type de sport</em> et du <em>niveau de pratique</em> : l’<em>ancienneté</em> et l’<em>expérience</em>, le <em>poste occupé</em>, le <em>genre</em>."},
+{c:"c6",q:"La mise en garde du CM 3 sur l’intervention",a:"Ne pas faire <em>correspondre un trait</em> de personnalité à un <em>type de pratique</em>. Envisager plutôt l’<em>interaction entre les traits</em> et une <em>adaptation en continu</em> des formats proposés. Des résultats <em>encore à conforter</em>."},
+{c:"c6",q:"La conclusion du CM 3 sur personnalité et activité physique",a:"Certains traits influencent <em>modestement</em> les niveaux d’activité physique, <em>tout au long de la vie</em>. Les prendre en compte, ainsi que leurs <em>interactions</em>, pourrait permettre de mieux <em>adapter les programmes</em> proposés."}
 ];
 </script>
 <script>
@@ -2142,7 +2400,7 @@ drawLive(false);
 $("lsw").onclick=function(){LST=1-LST;this.classList.toggle("on",LST===1);drawLive(true)};
 
 /* ================= TABS ================= */
-var TABS=["resume","cours","flash","qcm","struct","listes"];
+var TABS=["resume","cours","flash","qcm","struct","listes","exam"];
 function glide(){
   var on=document.querySelector(".tabb.on");if(!on)return;
   var g=$("tabglide");
@@ -2156,6 +2414,7 @@ function goTab(t,scroll){
   glide();
   if(t==="flash")drawF();
   if(t==="qcm"&&!QON)qHome();
+  if(t==="exam")xDraw();
   revealScan();
   if(scroll)window.scrollTo({top:document.querySelector(".tabbar").offsetTop-1,behavior:RM?"auto":"smooth"});
 }
@@ -2422,6 +2681,181 @@ function drawQ(){
     $("lout"+i).innerHTML=out;
   };
 })();
+
+
+/* ================= EXAMEN BLANC ================= */
+var XK="psy_exam_v1";
+var XST=null,XTICK=null;
+try{XST=JSON.parse(localStorage.getItem(XK)||"null")}catch(e){XST=null}
+function xSave(){try{localStorage.setItem(XK,JSON.stringify(XST))}catch(e){}}
+function xWipe(){try{localStorage.removeItem(XK)}catch(e){}XST=null}
+function xShuf(a){for(var z=a.length-1;z>0;z--){var r=(Math.random()*(z+1))|0,t=a[z];a[z]=a[r];a[r]=t}return a}
+function xWords(t){var m=(t||"").trim().match(/\S+/g);return m?m.length:0}
+function xMMSS(ms){
+  if(ms<0)ms=0;
+  var s=Math.floor(ms/1000),m=Math.floor(s/60);
+  s=s%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function xLeft(){return XST&&XST.chrono?(XST.t0+XST.lim-Date.now()):0}
+
+function xPick(){
+  var P=[],D=[];
+  for(var i=0;i<EXAM.length;i++){if(EXAM[i].b==="perso")P.push(i);else D.push(i)}
+  xShuf(P);xShuf(D);
+  return xShuf([P[0],P[1],D[0],D[1]]);
+}
+function xStart(chrono){
+  XST={ids:xPick(),ans:["","","",""],t0:Date.now(),lim:3600000,chrono:!!chrono,done:false,ticks:null};
+  xSave();xRun();
+}
+function xScore(){
+  if(!XST||!XST.ticks)return{got:0,tot:0,pc:0};
+  var got=0,tot=0;
+  for(var i=0;i<XST.ticks.length;i++)for(var j=0;j<XST.ticks[i].length;j++){tot++;if(XST.ticks[i][j])got++}
+  return{got:got,tot:tot,pc:tot?Math.round(100*got/tot):0};
+}
+function xStop(){if(XTICK){clearInterval(XTICK);XTICK=null}}
+
+function xDraw(){
+  if(!XST)return xHome();
+  if(XST.done)return xRes();
+  return xRun();
+}
+
+function xHome(){
+  xStop();
+  var best=(S.xbest||0);
+  var h='<div class="card hero-card tilt reveal"><div class="glare"></div>'+
+    '<span class="chip src">le format réel du 14/12</span>'+
+    '<h3 style="margin-top:12px">4 questions semi-ouvertes, 1 heure</h3>'+
+    '<p style="margin-top:10px">Le sujet est tiré au sort dans les <em>deux checklists officielles</em> du CM 5 : <em>2 questions</em> sur la personnalité (CM 3 et TD 4) et <em>2 questions</em> sur les perceptions de soi (CM 4 et CM 5). Tu écris sans rien ouvrir, tu rends, et tu te corriges avec la liste des attendus.</p>'+
+    '<p style="margin-top:10px;color:var(--muted)">15 minutes par question : c\u2019est le vrai rythme de l\u2019épreuve. Le chrono passe au rouge dans les 10 dernières minutes.</p>'+
+    (best?'<div style="margin-top:14px"><span class="chip plus">meilleur score · '+best+'%</span></div>':'')+
+    '<div class="fnav" style="justify-content:flex-start;margin-top:18px">'+
+    '<button class="btn pri" id="xgo">Lancer · 1 h chrono</button>'+
+    '<button class="btn" id="xgo2">Sans chrono</button></div></div>'+
+    '<div class="card tilt reveal"><div class="glare"></div>'+
+    '<h3>Les 10 sujets possibles</h3>'+
+    '<p>Un par puce des checklists. Tu peux les lire avant, ce n\u2019est pas de la triche : c\u2019est la liste que le prof a donnée.</p><ul>';
+  for(var i=0;i<EXAM.length;i++)h+='<li><span class="mono">'+(EXAM[i].b==="perso"?"personnalité":"perceptions de soi")+'</span><br>'+EXAM[i].q+'</li>';
+  h+='</ul></div>';
+  $("xzone").innerHTML=h;
+  $("xgo").onclick=function(){xStart(true)};
+  $("xgo2").onclick=function(){xStart(false)};
+  revealScan();
+}
+
+function xRun(){
+  var h='';
+  if(XST.chrono)h+='<div class="xbar"><span class="mono">temps restant</span><b id="xclock">'+xMMSS(xLeft())+'</b><div class="xtrack"><div class="xfill" id="xfill"></div></div><button class="btn pri" id="xend" style="padding:8px 16px">Rendre</button></div>';
+  else h+='<div class="xbar"><span class="mono">sans chrono</span><b id="xclock">libre</b><div class="xtrack"><div class="xfill" id="xfill"></div></div><button class="btn pri" id="xend" style="padding:8px 16px">Rendre</button></div>';
+  for(var i=0;i<XST.ids.length;i++){
+    var q=EXAM[XST.ids[i]];
+    h+='<div class="card">'+
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">'+
+      '<span class="mono">question '+(i+1)+' / 4 · '+(q.b==="perso"?"personnalité · CM 3 et TD 4":"perceptions de soi · CM 4 et CM 5")+'</span>'+
+      '<span class="mono" id="xw'+i+'">0 mots</span></div>'+
+      '<h3 style="margin:12px 0 14px;text-transform:none;font-family:\'Atkinson Hyperlegible\',sans-serif;font-weight:700;font-size:19px;line-height:1.4">'+q.q+'</h3>'+
+      '<textarea id="xta'+i+'" style="min-height:200px" placeholder="Écris ta réponse ici, comme sur la copie…"></textarea></div>';
+  }
+  h+='<div class="fnav" style="justify-content:center;margin:22px 0"><button class="btn pri" id="xend2">Rendre ma copie</button><button class="btn" id="xdrop">Abandonner</button></div>';
+  $("xzone").innerHTML=h;
+  for(var j=0;j<XST.ids.length;j++)(function(k){
+    var ta=$("xta"+k);
+    ta.value=XST.ans[k]||"";
+    $("xw"+k).textContent=xWords(ta.value)+" mots";
+    ta.oninput=function(){XST.ans[k]=ta.value;$("xw"+k).textContent=xWords(ta.value)+" mots";xSave()};
+  })(j);
+  $("xend").onclick=xSubmit;
+  $("xend2").onclick=xSubmit;
+  $("xdrop").onclick=function(){xWipe();xHome()};
+  xStop();
+  if(XST.chrono){
+    XTICK=setInterval(function(){
+      var c=$("xclock");
+      if(!c||!XST||XST.done){xStop();return}
+      var L=xLeft();
+      c.textContent=xMMSS(L);
+      c.style.color=L<600000?"var(--art)":"var(--ink)";
+      var f=$("xfill");if(f)f.style.width=Math.min(100,Math.round(100*(XST.lim-L)/XST.lim))+"%";
+      if(L<=0)xSubmit();
+    },1000);
+  }
+}
+
+function xSubmit(){
+  xStop();
+  XST.done=true;XST.t1=Date.now();
+  XST.ticks=[];
+  for(var i=0;i<XST.ids.length;i++){
+    var q=EXAM[XST.ids[i]],v=norm(XST.ans[i]||""),row=[];
+    for(var j=0;j<q.att.length;j++){
+      var ks=q.att[j].k.split("|"),hit=0;
+      for(var m=0;m<ks.length;m++)if(ks[m]&&v.indexOf(norm(ks[m]))>=0){hit=1;break}
+      row.push(hit);
+    }
+    XST.ticks.push(row);
+  }
+  xSave();xRes();
+  window.scrollTo({top:document.querySelector(".tabbar").offsetTop-1,behavior:RM?"auto":"smooth"});
+}
+
+function xBand(pc){return pc>=70?"var(--ok)":pc>=45?"var(--hl)":"var(--art)"}
+function xHead(){
+  var sc=xScore();
+  var dur=XST.t1&&XST.t0?Math.round((XST.t1-XST.t0)/60000):0;
+  var msg=sc.pc>=70?"Tu tiens le programme. Relis les attendus manqués et c\u2019est bon.":sc.pc>=45?"La moitié du contenu est là. Les manques sont en bas, dans les croix rouges.":"Trop de trous. Repasse par la Restitution et les flashcards du bloc concerné, puis refais un sujet.";
+  return '<div class="card hero-card reveal in" style="text-align:center">'+
+    '<span class="mono">copie rendue'+(dur?(' · '+dur+' min'):'')+'</span>'+
+    '<div class="hfont" style="font-size:64px;margin-top:10px;color:'+xBand(sc.pc)+'" id="xpc">'+sc.pc+'%</div>'+
+    '<p style="margin:10px auto 8px"><span id="xgot">'+sc.got+'</span> / '+sc.tot+' attendus couverts. '+msg+'</p>'+
+    '<p style="margin:0 auto 14px;color:var(--muted);font-size:14px">La détection est automatique et grossière : si tu as dit la chose autrement, <em>clique sur la ligne</em> pour la compter. C\u2019est à toi de juger ta copie.</p>'+
+    '<div class="fnav" style="justify-content:center"><button class="btn pri" id="xnew">Nouveau sujet</button><button class="btn" id="xhome">Les sujets</button></div></div>';
+}
+function xRes(){
+  xStop();
+  var h=xHead();
+  for(var i=0;i<XST.ids.length;i++){
+    var q=EXAM[XST.ids[i]];
+    var got=0;for(var z=0;z<XST.ticks[i].length;z++)if(XST.ticks[i][z])got++;
+    h+='<div class="card">'+
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">'+
+      '<span class="mono">question '+(i+1)+' · '+(q.b==="perso"?"personnalité":"perceptions de soi")+' · '+q.s+'</span>'+
+      '<span class="mono" id="xq'+i+'" style="color:'+xBand(Math.round(100*got/XST.ticks[i].length))+'">'+got+' / '+XST.ticks[i].length+'</span></div>'+
+      '<h3 style="margin:12px 0 14px;text-transform:none;font-family:\'Atkinson Hyperlegible\',sans-serif;font-weight:700;font-size:19px;line-height:1.4">'+q.q+'</h3>'+
+      '<div class="xcopy">'+((XST.ans[i]||"").trim()?(XST.ans[i].replace(/[&]/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")):'<i style="color:var(--muted)">copie blanche</i>')+'</div>'+
+      '<p style="margin:16px 0 6px"><span class="chip src">trame conseillée</span></p><p style="color:var(--muted)">'+q.pl+'</p>'+
+      '<p style="margin:16px 0 8px"><span class="chip plus">attendus · clique pour compter</span></p>';
+    for(var j=0;j<q.att.length;j++)
+      h+='<div class="xatt'+(XST.ticks[i][j]?" on":"")+'" data-q="'+i+'" data-a="'+j+'"><span class="xmk">'+(XST.ticks[i][j]?"✓":"✗")+'</span><span>'+q.att[j].l+'</span></div>';
+    h+='</div>';
+  }
+  h+='<div class="fnav" style="justify-content:center;margin:22px 0"><button class="btn pri" id="xnew2">Nouveau sujet</button><button class="btn" id="xhome2">Les sujets</button></div>';
+  $("xzone").innerHTML=h;
+  $("xnew").onclick=function(){xWipe();xStart(true)};
+  $("xnew2").onclick=function(){xWipe();xStart(true)};
+  $("xhome").onclick=function(){xHome()};
+  $("xhome2").onclick=function(){xHome()};
+  $("xzone").onclick=function(e){
+    var r=e.target.closest(".xatt");if(!r)return;
+    var qi=+r.getAttribute("data-q"),ai=+r.getAttribute("data-a");
+    XST.ticks[qi][ai]=XST.ticks[qi][ai]?0:1;
+    r.classList.toggle("on",!!XST.ticks[qi][ai]);
+    r.querySelector(".xmk").textContent=XST.ticks[qi][ai]?"✓":"✗";
+    var g=0;for(var z=0;z<XST.ticks[qi].length;z++)if(XST.ticks[qi][z])g++;
+    var cell=$("xq"+qi);
+    if(cell){cell.textContent=g+" / "+XST.ticks[qi].length;cell.style.color=xBand(Math.round(100*g/XST.ticks[qi].length))}
+    var sc=xScore();
+    if($("xpc")){$("xpc").textContent=sc.pc+"%";$("xpc").style.color=xBand(sc.pc)}
+    if($("xgot"))$("xgot").textContent=sc.got;
+    if(sc.pc>(S.xbest||0)){S.xbest=sc.pc;save()}
+    xSave();
+  };
+  var sc0=xScore();
+  if(sc0.pc>(S.xbest||0)){S.xbest=sc0.pc;save()}
+  revealScan();
+}
 
 /* ================= HERO WEBGL : tête de verre, galaxie des pensées ================= */
 (function(){
