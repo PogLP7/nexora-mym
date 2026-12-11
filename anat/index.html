@@ -157,6 +157,27 @@ nav::-webkit-scrollbar{display:none}
   #bnav button:active{transform:scale(.9)}
 }
 
+/* ==== tableaux muscles x mouvements ==== */
+.txwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+table.tx{border-collapse:separate;border-spacing:0;width:100%;min-width:520px;font-size:13px}
+table.tx th{position:sticky;top:0;z-index:2;background:var(--surf);font-family:var(--fh);font-weight:700;
+  font-size:11px;letter-spacing:.3px;text-transform:uppercase;color:var(--ink2);padding:8px 6px;
+  border-bottom:1px solid var(--line);text-align:center;vertical-align:bottom}
+table.tx th.mh{text-align:left;min-width:188px;left:0;z-index:3}
+table.tx td{padding:0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);text-align:center}
+table.tx td.m{text-align:left;padding:7px 8px 7px 2px;font-weight:600;line-height:1.25;
+  position:sticky;left:0;background:var(--surf);z-index:1}
+table.tx td.m i{display:block;font-style:normal;font-weight:400;font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.35}
+.txc{width:100%;min-width:40px;height:34px;border:0;background:transparent;cursor:pointer;
+  font-family:var(--fh);font-weight:800;font-size:13px;color:var(--ink2);border-radius:6px}
+.txc.p{background:color-mix(in srgb,var(--brand) 20%,transparent);color:var(--brand)}
+.txc.a{background:color-mix(in srgb,var(--ink2) 14%,transparent);color:var(--ink)}
+.txc.ko{background:color-mix(in srgb,#e5484d 26%,transparent);color:#e5484d;box-shadow:inset 0 0 0 1.5px #e5484d}
+.txc.mis{background:color-mix(in srgb,#f5a524 24%,transparent);color:#b7791f;box-shadow:inset 0 0 0 1.5px #f5a524}
+.txlg{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:12px;color:var(--ink2)}
+.txlg b{font-family:var(--fh)}
+.txsrc{font-size:12px;color:var(--ink2);margin:4px 0 0}
+.txsc{font-family:var(--fh);font-weight:800;font-size:30px;letter-spacing:-1px}
 .panel{display:none}
 .panel.on{display:block;animation:rise .4s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -632,6 +653,7 @@ footer{max-width:var(--w);margin:0 auto;padding:30px 18px 10px;text-align:center
     <button class="tab" data-t="exam">Contrôle blanc</button>
     <button class="tab" data-t="schemas">Schémas</button>
     <button class="tab" data-t="fiches">Fiches</button>
+    <button class="tab" data-t="tabx">Tableaux</button>
     <button class="tab" data-t="auteurs">Muscles</button>
   </nav>
 </header>
@@ -645,8 +667,9 @@ footer{max-width:var(--w);margin:0 auto;padding:30px 18px 10px;text-align:center
   <section class="panel" id="p-exam"></section>
   <section class="panel" id="p-schemas"></section>
   <section class="panel" id="p-fiches"></section>
+  <section class="panel" id="p-tabx"></section>
   <section class="panel" id="p-auteurs"></section>
-  <footer>Anatomie et anatomie fonctionnelle · L2 APA · L. Fradet — contrôle intermédiaire du 23/10</footer>
+  <footer>Anatomie et anatomie fonctionnelle · L2 APA · L. Fradet · contrôle terminal du lundi 14/12, salle S 009</footer>
 </div>
 
 <div id="bnav">
@@ -657,12 +680,13 @@ footer{max-width:var(--w);margin:0 auto;padding:30px 18px 10px;text-align:center
   <button data-t="exam"><span class="ic">✎</span>Contrôle</button>
   <button data-t="schemas"><span class="ic">◱</span>Schémas</button>
   <button data-t="fiches"><span class="ic">▤</span>Fiches</button>
+  <button data-t="tabx"><span class="ic">▦</span>Tableaux</button>
   <button data-t="auteurs"><span class="ic">✱</span>Muscles</button>
 </div>
 
 <script>
 /* ============ DONNÉES ============ */
-var EXAM_DATE = new Date(2026,9,23,8,45,0); /* vendredi 23 oct 2026 08h45 — contrôle intermédiaire */
+var EXAM_DATE = new Date(2026,11,14,9,15,0); /* lundi 14 dec 2026 09h15 - controle TERMINAL, salle S 009 */
 
 var CHAPS = [
  {id:"c1", t:"Ostéologie & arthrologie — tronc, tête, pelvis", s:"Rachis, cage thoracique, courbures, disque, pelvis"},
@@ -863,6 +887,56 @@ var FLASH = [
 {c:"c6",q:"Les éverseurs de la cheville",a:"<em>Principaux</em> : <em>long fibulaire</em> (insertion sur le <em>1er métatarsien</em>) et <em>court fibulaire</em> (insertion sur le <em>5e métatarsien</em>).<br><em>Accessoire</em> : <em>3e fibulaire</em>."},
 {c:"c6",q:"Inverseurs vs éverseurs : le repère simple",a:"<em>Tout ce qui est « tibial » → inversion</em> (tibial antérieur et postérieur, médiaux).<br><em>Tout ce qui est « fibulaire » → éversion</em> (long, court et 3e fibulaires, latéraux)."},
 {c:"c6",q:"Quels sont les muscles bi-articulaires du membre inférieur à connaître ?",a:"<ul><li><em>Droit fémoral</em> (hanche + genou)</li><li><em>Ischio-jambiers</em> sauf le <em>chef court du biceps fémoral</em> (hanche + genou)</li><li><em>Gastrocnémiens</em> (genou + cheville)</li><li><em>Sartorius</em>, <em>gracile</em>, <em>tenseur du fascia lata</em></li></ul>Leur action dépend de la <em>posture du corps</em>."}
+,
+{c:"c5",q:"La coiffe des rotateurs : les 4 muscles et son rôle",a:"Muscles qui ont tous leur <em>origine sur la scapula</em> et leur <em>insertion sur l’humérus</em> :<ul><li><em>Supra-épineux</em></li><li><em>Infra-épineux</em></li><li><em>Petit rond</em></li><li><em>Subscapulaire</em></li></ul>Rôle majeur de <em>stabilisation de la gléno-humérale</em> :<ul><li>elle <em>maintient et centre la tête humérale</em> dans la <em>cavité glénoïde</em></li><li>elle <em>resserre la capsule articulaire</em> et empêche un <em>pincement</em> pendant les mouvements de l’épaule</li></ul>"},
+{c:"c5",q:"Les 3 secteurs de l’abduction de l’humérus (0 à 180 degrés)",a:"<ul><li><em>0 à 90 degrés</em> : articulation <em>scapulo-humérale</em>, par le <em>supra-épineux</em> (0 à 15) puis le <em>deltoïde médian</em> (au-delà)</li><li><em>90 à 150 degrés</em> : <em>glissement scapulo-thoracique</em>, par le <em>dentelé antérieur</em> et le <em>trapèze</em></li><li><em>150 à 180 degrés</em> : <em>incurvation de la colonne vertébrale</em>, par les <em>érecteurs du rachis</em></li></ul>"},
+{c:"c5",q:"La répartition de l’adduction de l’humérus",a:"<ul><li>de <em>45 à 0 degré</em> : <em>gléno-humérale</em> seule</li><li>de <em>90 à 45 degrés</em> : <em>gléno-humérale</em> et <em>scapulo-thoracique</em></li></ul>Beaucoup de muscles interviennent : le mouvement vient de <em>contractions simultanées</em>."},
+{c:"c5",q:"Pourquoi le biceps brachial est-il un piège d’examen ?",a:"Parce qu’il est <em>bi-articulaire</em> : ses <em>origines sont sur la scapula</em> (processus coracoïde pour le chef court, tubercule supraglénoïdien pour le chef long) et ses <em>insertions sur le radius</em> et le fascia de l’avant-bras. Il agit donc à <em>deux articulations</em> : <em>flexion de l’avant-bras</em>, <em>supination</em>, et <em>flexion de l’humérus</em>."},
+{c:"c5",q:"Le brachioradial : son action particulière",a:"<em>Fléchisseur de l’avant-bras</em>, mais surtout il <em>ramène l’avant-bras en position neutre</em> de prono-supination : il fait la <em>supination</em> si l’avant-bras est en pronation, et la <em>pronation</em> s’il est en supination."},
+{c:"c5",q:"Muscle extrinsèque et muscle intrinsèque",a:"<em>Extrinsèque</em> : son <em>origine n’est pas dans la structure</em> qu’il mobilise (ici la main).<br><em>Intrinsèque</em> : son <em>origine est dans la structure</em> elle-même."},
+{c:"c5",q:"Le long palmaire : le chiffre à retenir",a:"Il est <em>absent chez environ 30 %</em> de la population d’après la diapo 170, sans gêne pour le poignet. Ton compte rendu de TD disait 14 % : c’est la <em>diapo qui fait foi</em>."},
+{c:"c6",q:"Les ischio-jambiers : lesquels, et le piège",a:"<ul><li><em>Biceps fémoral</em></li><li><em>Semi-tendineux</em></li><li><em>Semi-membraneux</em></li></ul>Tous <em>bi-articulaires</em> <em>sauf le chef court du biceps fémoral</em>. Ils agissent à la <em>hanche</em> (extension) et au <em>genou</em> (flexion), et leur rôle <em>dépend de la posture du corps</em>."},
+{c:"c6",q:"Le sartorius : ses actions aux deux articulations",a:"Muscle <em>bi-articulaire</em>, le <em>plus long du corps</em> (ancien « couturier »).<br><em>Hanche</em> : <em>flexion</em>, <em>abduction</em>, <em>rotation externe</em>.<br><em>Genou</em> : <em>flexion</em>, <em>rotation interne</em>."},
+{c:"c6",q:"Le tenseur du fascia lata : ses actions aux deux articulations",a:"<em>Hanche</em> : <em>flexion</em>, <em>abduction</em>, <em>rotation interne</em>.<br><em>Genou</em> : s’il est <em>déjà fléchi</em> il le <em>fléchit</em>, s’il est <em>déjà étendu</em> il l’<em>étend</em>."},
+{c:"c6",q:"Le quadriceps : les 4 chefs",a:"<ul><li><em>Droit fémoral</em> (le seul <em>bi-articulaire</em> : fléchisseur de hanche)</li><li><em>Vaste médial</em></li><li><em>Vaste latéral</em></li><li><em>Vaste intermédiaire</em></li></ul>Tous s’insèrent sur la <em>tubérosité tibiale via le ligament patellaire</em> et la <em>patella</em>. Action commune : <em>extension du genou</em>."},
+{c:"c6",q:"Le triceps sural et le tendon calcanéen",a:"<em>Gastrocnémiens</em> (chefs <em>latéral</em> et <em>médial</em>, sur les <em>condyles fémoraux</em>, donc <em>bi-articulaires</em>) + <em>soléaire</em> (sur le <em>tibia</em> et la <em>fibula</em>, donc <em>pas</em> bi-articulaire), réunis par le <em>tendon calcanéen</em> sur la face postérieure du <em>calcanéus</em>. Action : <em>flexion plantaire</em>, et <em>flexion du genou</em> pour les gastrocnémiens. C’est le <em>tendon le plus épais</em> du corps."},
+{c:"c6",q:"Inverseurs et éverseurs de la cheville",a:"<em>Inverseurs</em> : principal <em>tibial postérieur</em> ; accessoires <em>tibial antérieur</em> et <em>long fléchisseur de l’hallux</em>.<br><em>Éverseurs</em> : principaux <em>long fibulaire</em> et <em>court fibulaire</em> ; accessoire <em>troisième fibulaire</em>.<br>Ces mouvements se font à l’articulation <em>subtalaire</em>, pas à la talo-crurale."},
+{c:"c6",q:"Le poplité : pourquoi il compte",a:"<em>Fléchisseur</em> et <em>rotateur interne</em> du genou, du <em>condyle latéral</em> du fémur à la <em>face postérieure du tibia proximal</em>. C’est lui qui <em>initie la flexion</em> du genou."},
+{c:"c6",q:"Le grand glutéal : le détail qui rapporte des points",a:"<em>Extenseur</em> et <em>rotateur externe</em> de la hanche, mais ses deux faisceaux s’opposent :<ul><li><em>fibres supérieures</em> : <em>abduction</em></li><li><em>fibres inférieures</em> : <em>adduction</em></li></ul>Insertions : <em>tubérosité glutéale</em> du fémur et <em>tractus ilio-tibial</em>."},
+{c:"c5",q:"Les muscles fléchisseurs de l’humérus",a:"<b>Principaux</b><ul><li><em>Deltoïde antérieur</em></li><li><em>Grand pectoral</em></li><li><em>Coraco-brachial</em></li></ul><b>Accessoires</b><ul><li><em>Chef long du biceps brachial</em></li><li><em>Subscapulaire</em></li></ul>"},
+{c:"c5",q:"Les muscles extenseurs de l’humérus",a:"<b>Principaux</b><ul><li><em>Deltoïde postérieur</em></li><li><em>Grand rond</em></li><li><em>Grand dorsal</em></li></ul>"},
+{c:"c5",q:"Les muscles abducteurs de l’humérus",a:"<b>Principaux</b><ul><li><em>Supra-épineux</em></li><li><em>Deltoïde médian</em></li></ul><b>Accessoires</b><ul><li><em>Chef long du biceps brachial</em></li><li><em>Dentelé antérieur</em></li><li><em>Trapèze</em></li></ul>"},
+{c:"c5",q:"Les muscles adducteurs de l’humérus",a:"<b>Principaux</b><ul><li><em>Grand pectoral</em></li><li><em>Grand dorsal</em></li><li><em>Triceps brachial</em></li><li><em>Biceps brachial</em></li></ul><b>Accessoires</b><ul><li><em>Coraco-brachial</em></li><li><em>Grand rond</em></li></ul>"},
+{c:"c5",q:"Les muscles rotateurs internes de l’humérus",a:"<b>Principaux</b><ul><li><em>Deltoïde antérieur</em></li><li><em>Grand pectoral</em></li><li><em>Subscapulaire</em></li><li><em>Grand rond</em></li><li><em>Grand dorsal</em></li></ul>"},
+{c:"c5",q:"Les muscles rotateurs externes de l’humérus",a:"<b>Principaux</b><ul><li><em>Deltoïde postérieur</em></li><li><em>Petit rond</em></li><li><em>Infra-épineux</em></li></ul>"},
+{c:"c5",q:"Les muscles élévateurs de la scapula",a:"<b>Principaux</b><ul><li><em>Élévateur de la scapula</em></li><li><em>Grand rhomboïde</em></li><li><em>Petit rhomboïde</em></li><li><em>Trapèze, partie descendante</em></li></ul>"},
+{c:"c5",q:"Les muscles abaisseurs de la scapula",a:"<b>Principaux</b><ul><li><em>Trapèze, partie ascendante</em></li><li><em>Subclavier</em></li></ul>"},
+{c:"c5",q:"Les muscles abducteurs de la scapula",a:"<b>Principaux</b><ul><li><em>Petit pectoral</em></li><li><em>Dentelé antérieur</em></li></ul>"},
+{c:"c5",q:"Les muscles adducteurs de la scapula",a:"<b>Principaux</b><ul><li><em>Grand rhomboïde</em></li><li><em>Petit rhomboïde</em></li><li><em>Trapèze, partie transversale</em></li></ul>"},
+{c:"c5",q:"Les muscles rotateurs vers le haut de la scapula",a:"<b>Principaux</b><ul><li><em>Dentelé antérieur</em></li></ul>"},
+{c:"c5",q:"Les muscles rotateurs vers le bas de la scapula",a:"<b>Principaux</b><ul><li><em>Élévateur de la scapula</em></li><li><em>Grand rhomboïde</em></li><li><em>Petit rhomboïde</em></li><li><em>Petit pectoral</em></li></ul>"},
+{c:"c5",q:"Les muscles fléchisseurs de l’avant-bras",a:"<b>Principaux</b><ul><li><em>Biceps brachial</em></li><li><em>Brachial</em></li><li><em>Brachioradial</em></li></ul>"},
+{c:"c5",q:"Les muscles extenseurs de l’avant-bras",a:"<b>Principaux</b><ul><li><em>Triceps brachial</em></li><li><em>Anconé</em></li></ul>"},
+{c:"c5",q:"Les muscles pronateurs de l’avant-bras",a:"<b>Principaux</b><ul><li><em>Rond pronateur</em></li><li><em>Carré pronateur</em></li></ul>"},
+{c:"c5",q:"Les muscles supinateurs de l’avant-bras",a:"<b>Principaux</b><ul><li><em>Biceps brachial</em></li><li><em>Supinateur</em></li></ul>"},
+{c:"c5",q:"Les muscles fléchisseurs du poignet",a:"<b>Principaux</b><ul><li><em>Fléchisseur radial du carpe</em></li><li><em>Long palmaire</em></li><li><em>Fléchisseur ulnaire du carpe</em></li></ul><b>Accessoires</b><ul><li><em>Fléchisseurs des doigts</em></li></ul>"},
+{c:"c5",q:"Les muscles extenseurs du poignet",a:"<b>Principaux</b><ul><li><em>Long extenseur radial du carpe</em></li><li><em>Court extenseur radial du carpe</em></li><li><em>Extenseur ulnaire du carpe</em></li></ul><b>Accessoires</b><ul><li><em>Extenseurs des doigts</em></li></ul>"},
+{c:"c5",q:"Les muscles muscles de la déviation radiale du poignet",a:"<b>Principaux</b><ul><li><em>Fléchisseur radial du carpe</em></li><li><em>Long extenseur radial du carpe</em></li><li><em>Court extenseur radial du carpe</em></li></ul>"},
+{c:"c5",q:"Les muscles muscles de la déviation ulnaire du poignet",a:"<b>Principaux</b><ul><li><em>Fléchisseur ulnaire du carpe</em></li><li><em>Extenseur ulnaire du carpe</em></li></ul>"},
+{c:"c6",q:"Les muscles fléchisseurs de la hanche",a:"<b>Principaux</b><ul><li><em>Ilio-psoas</em></li><li><em>Droit fémoral</em></li></ul><b>Accessoires</b><ul><li><em>Pectiné</em></li><li><em>Tenseur du fascia lata</em></li><li><em>Sartorius</em></li><li><em>Gracile</em></li></ul>"},
+{c:"c6",q:"Les muscles extenseurs de la hanche",a:"<b>Principaux</b><ul><li><em>Grand glutéal</em></li><li><em>Biceps fémoral</em></li><li><em>Semi-tendineux</em></li><li><em>Semi-membraneux</em></li></ul><b>Accessoires</b><ul><li><em>Grand adducteur</em></li></ul>"},
+{c:"c6",q:"Les muscles abducteurs de la hanche",a:"<b>Principaux</b><ul><li><em>Moyen glutéal</em></li><li><em>Petit glutéal</em></li></ul><b>Accessoires</b><ul><li><em>Tenseur du fascia lata</em></li><li><em>Sartorius</em></li><li><em>Piriforme</em></li></ul>"},
+{c:"c6",q:"Les muscles adducteurs de la hanche",a:"<b>Principaux</b><ul><li><em>Grand adducteur</em></li><li><em>Long adducteur</em></li><li><em>Court adducteur</em></li><li><em>Gracile</em></li></ul><b>Accessoires</b><ul><li><em>Pectiné</em></li><li><em>Carré du fémur</em></li></ul>"},
+{c:"c6",q:"Les muscles rotateurs internes de la hanche",a:"<b>Principaux</b><ul><li><em>Moyen glutéal</em></li><li><em>Petit glutéal</em></li></ul><b>Accessoires</b><ul><li><em>Tenseur du fascia lata</em></li><li><em>Semi-membraneux</em></li></ul>"},
+{c:"c6",q:"Les muscles rotateurs externes de la hanche",a:"<b>Principaux</b><ul><li><em>Grand glutéal</em></li><li><em>Piriforme</em></li><li><em>Obturateur interne</em></li><li><em>Jumeau supérieur</em></li><li><em>Jumeau inférieur</em></li><li><em>Carré du fémur</em></li></ul><b>Accessoires</b><ul><li><em>Sartorius</em></li><li><em>Long adducteur</em></li><li><em>Court adducteur</em></li><li><em>Obturateur externe</em></li></ul>"},
+{c:"c6",q:"Les muscles fléchisseurs du genou",a:"<b>Principaux</b><ul><li><em>Biceps fémoral</em></li><li><em>Semi-tendineux</em></li><li><em>Semi-membraneux</em></li><li><em>Poplité</em></li></ul><b>Accessoires</b><ul><li><em>Sartorius</em></li><li><em>Gracile</em></li><li><em>Gastrocnémiens</em></li></ul>"},
+{c:"c6",q:"Les muscles extenseurs du genou",a:"<b>Principaux</b><ul><li><em>Droit fémoral</em></li><li><em>Vaste médial</em></li><li><em>Vaste latéral</em></li><li><em>Vaste intermédiaire</em></li></ul><b>Accessoires</b><ul><li><em>Tenseur du fascia lata</em></li></ul>"},
+{c:"c6",q:"Les muscles rotateurs internes du genou",a:"<b>Principaux</b><ul><li><em>Semi-tendineux</em></li><li><em>Semi-membraneux</em></li><li><em>Poplité</em></li></ul><b>Accessoires</b><ul><li><em>Sartorius</em></li><li><em>Gracile</em></li></ul>"},
+{c:"c6",q:"Les muscles rotateurs externes du genou",a:"<b>Principaux</b><ul><li><em>Biceps fémoral</em></li></ul>"},
+{c:"c6",q:"Les muscles fléchisseurs dorsaux de la cheville",a:"<b>Principaux</b><ul><li><em>Tibial antérieur</em></li><li><em>Long extenseur des orteils</em></li><li><em>Long extenseur de l’hallux</em></li></ul><b>Accessoires</b><ul><li><em>Troisième fibulaire</em></li></ul>"},
+{c:"c6",q:"Les muscles fléchisseurs plantaires de la cheville",a:"<b>Principaux</b><ul><li><em>Gastrocnémiens</em></li><li><em>Soléaire</em></li></ul><b>Accessoires</b><ul><li><em>Tibial postérieur</em></li><li><em>Long fléchisseur des orteils</em></li><li><em>Long fléchisseur de l’hallux</em></li><li><em>Long fibulaire</em></li><li><em>Court fibulaire</em></li></ul>"},
+{c:"c6",q:"Les muscles inverseurs de la cheville",a:"<b>Principaux</b><ul><li><em>Tibial postérieur</em></li></ul><b>Accessoires</b><ul><li><em>Tibial antérieur</em></li><li><em>Long fléchisseur de l’hallux</em></li></ul>"},
+{c:"c6",q:"Les muscles éverseurs de la cheville",a:"<b>Principaux</b><ul><li><em>Long fibulaire</em></li><li><em>Court fibulaire</em></li></ul><b>Accessoires</b><ul><li><em>Long extenseur des orteils</em></li><li><em>Long extenseur de l’hallux</em></li><li><em>Troisième fibulaire</em></li></ul>"}
 ];
 
 /* ---- QCM ---- */
@@ -1120,6 +1194,88 @@ var QCM = [
 {cm:4,c:"c4",q:"Quel muscle abdominal participe à l’expiration forcée et comprime les viscères ?",o:["Le droit de l’abdomen","L’oblique externe","Le transverse de l’abdomen","Le carré des lombes"],k:2,w:"Le plus profond, il agit comme une sangle."},
 {cm:4,c:"c4",q:"Le relâchement de quel muscle accentue la lordose lombaire ?",o:["Le transverse","Le droit de l’abdomen","L’oblique interne","Le carré des lombes"],k:1,w:"Rôle de statique du tronc : relâché, le bassin bascule en antéversion."},
 {cm:5,c:"c4",q:"Quel muscle favorise la lordose lombaire quand il est raccourci ?",o:["Le droit de l’abdomen","Le grand psoas","Le transverse","Le grand glutéal"],k:1,w:"Il tire les corps vertébraux lombaires vers l’avant et le bas."}
+,
+{cm:5,c:"c5",q:"Quels muscles forment la coiffe des rotateurs ?",o:["Supra-épineux, infra-épineux, petit rond, subscapulaire", "Supra-épineux, deltoïde, grand rond, subscapulaire", "Infra-épineux, petit rond, grand rond, trapèze", "Deltoïde, grand pectoral, grand dorsal, subscapulaire"],k:0,w:"Origine scapula, insertion humérus. Elle centre la tête humérale dans la cavité glénoïde et resserre la capsule."},
+{cm:5,c:"c5",q:"Le rôle majeur de la coiffe des rotateurs est…",o:["De produire l’abduction au-delà de 90 degrés", "De stabiliser la gléno-humérale en centrant la tête humérale", "De faire glisser la scapula sur le thorax", "D’étendre et d’adducter le bras"],k:1,w:"Elle maintient et centre la tête humérale dans la cavité glénoïde, et empêche un pincement en resserrant la capsule."},
+{cm:4,c:"c5",q:"Entre 90 et 150 degrés d’abduction du bras, le mouvement vient surtout…",o:["De l’articulation scapulo-humérale", "Du glissement scapulo-thoracique (dentelé antérieur et trapèze)", "De l’incurvation de la colonne vertébrale", "De l’articulation acromio-claviculaire"],k:1,w:"0 à 90 : scapulo-humérale (supra-épineux puis deltoïde). 90 à 150 : glissement scapulo-thoracique. 150 à 180 : érecteurs du rachis."},
+{cm:4,c:"c5",q:"Qui assure l’abduction du bras de 0 à 15 degrés ?",o:["Le deltoïde médian", "Le supra-épineux", "Le dentelé antérieur", "Le chef long du biceps brachial"],k:1,w:"Supra-épineux de 0 à 15 degrés, deltoïde médian au-delà."},
+{cm:5,c:"c5",q:"Le long palmaire est absent chez environ…",o:["14 % de la population", "30 % de la population", "50 % de la population", "3 % de la population"],k:1,w:"Diapo 170 : environ 30 %. Le compte rendu de TD qui annonce 14 % n’est pas la référence."},
+{cm:5,c:"c5",q:"Quel muscle ramène l’avant-bras en position neutre de prono-supination ?",o:["Le brachial", "Le brachioradial", "L’anconé", "Le biceps brachial"],k:1,w:"Supination s’il est en pronation, pronation s’il est en supination."},
+{cm:5,c:"c6",q:"Lequel des ischio-jambiers n’est pas bi-articulaire ?",o:["Le semi-tendineux", "Le semi-membraneux", "Le chef court du biceps fémoral", "Le chef long du biceps fémoral"],k:2,w:"Diapo 184 : à part le chef court du biceps fémoral, les ischio-jambiers sont bi-articulaires."},
+{cm:5,c:"c6",q:"Le seul inverseur principal de la cheville est…",o:["Le tibial antérieur", "Le tibial postérieur", "Le long fibulaire", "Le long fléchisseur de l’hallux"],k:1,w:"Tibial postérieur principal. Tibial antérieur et long fléchisseur de l’hallux ne sont qu’accessoires."},
+{cm:5,c:"c6",q:"Dans le quadriceps, quel chef est bi-articulaire ?",o:["Le vaste médial", "Le vaste latéral", "Le droit fémoral", "Le vaste intermédiaire"],k:2,w:"Le droit fémoral part de l’épine iliaque antéro-inférieure : il fléchit la hanche et étend le genou."},
+{cm:5,c:"c6",q:"Quel muscle initie la flexion du genou ?",o:["Le poplité", "Le gracile", "Le gastrocnémien médial", "Le sartorius"],k:0,w:"Poplité : fléchisseur et rotateur interne, il déverrouille le genou."},
+{cm:5,c:"c6",q:"Les fibres inférieures du grand glutéal produisent…",o:["Une abduction de hanche", "Une adduction de hanche", "Une rotation interne de hanche", "Une flexion de hanche"],k:1,w:"Fibres supérieures : abduction. Fibres inférieures : adduction. Le muscle reste extenseur et rotateur externe."},
+{cm:5,c:"c6",q:"Quel muscle du triceps sural n’est pas bi-articulaire ?",o:["Le gastrocnémien latéral", "Le gastrocnémien médial", "Le soléaire", "Aucun, les trois sont bi-articulaires"],k:2,w:"Les gastrocnémiens partent des condyles fémoraux, le soléaire part du tibia et de la fibula."},
+{cm:5,c:"c6",q:"Au genou, le tenseur du fascia lata…",o:["Est toujours fléchisseur", "Est toujours extenseur", "Fléchit un genou déjà fléchi et étend un genou déjà étendu", "N’a aucune action au genou"],k:2,w:"Diapo 197, les deux muscles difficilement classables : sartorius et tenseur du fascia lata."},
+{cm:5,c:"c6",q:"Au genou, le sartorius produit…",o:["Flexion et rotation interne", "Flexion et rotation externe", "Extension et rotation interne", "Extension seule"],k:0,w:"Hanche : flexion, abduction, rotation externe. Genou : flexion, rotation interne."},
+{cm:4,c:"c5",q:"Quelle partie du trapèze adducte la scapula ?",o:["La partie descendante (fibres supérieures)", "La partie transversale (fibres moyennes)", "La partie ascendante (fibres inférieures)", "Les trois également"],k:1,w:"Descendante : élève la scapula. Transversale : adduction. Ascendante : elle baisse la scapula."},
+{cm:4,c:"c5",q:"Quel muscle fait la rotation de la scapula vers le haut ?",o:["Le dentelé antérieur", "Le petit pectoral", "L’élévateur de la scapula", "Le grand rhomboïde"],k:0,w:"Dentelé antérieur : abduction et rotation vers le haut. Petit pectoral, élévateur et rhomboïdes font la rotation vers le bas."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des fléchisseurs principaux de l’humérus ?",o:["Deltoïde antérieur", "Supra-épineux", "Deltoïde postérieur", "Dentelé antérieur"],k:0,w:"Principaux : Deltoïde antérieur, Grand pectoral, Coraco-brachial. Accessoires : Chef long du biceps brachial, Subscapulaire."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des fléchisseurs de l’humérus ?",o:["Deltoïde antérieur", "Grand pectoral", "Coraco-brachial", "Deltoïde médian"],k:3,w:"Deltoïde médian n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des extenseurs principaux de l’humérus ?",o:["Deltoïde postérieur", "Petit rond", "Deltoïde antérieur", "Trapèze"],k:0,w:"Principaux : Deltoïde postérieur, Grand rond, Grand dorsal."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des extenseurs de l’humérus ?",o:["Deltoïde postérieur", "Grand rond", "Grand dorsal", "Grand pectoral"],k:3,w:"Grand pectoral n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des abducteurs principaux de l’humérus ?",o:["Supra-épineux", "Coraco-brachial", "Grand dorsal", "Grand rond"],k:0,w:"Principaux : Supra-épineux, Deltoïde médian. Accessoires : Chef long du biceps brachial, Dentelé antérieur, Trapèze."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des abducteurs de l’humérus ?",o:["Supra-épineux", "Deltoïde médian", "Triceps brachial"],k:2,w:"Triceps brachial n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des adducteurs principaux de l’humérus ?",o:["Grand pectoral", "Trapèze", "Deltoïde antérieur", "Deltoïde postérieur"],k:0,w:"Principaux : Grand pectoral, Grand dorsal, Triceps brachial, Biceps brachial. Accessoires : Coraco-brachial, Grand rond."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des adducteurs de l’humérus ?",o:["Grand pectoral", "Grand dorsal", "Triceps brachial", "Subscapulaire"],k:3,w:"Subscapulaire n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des rotateurs internes principaux de l’humérus ?",o:["Deltoïde antérieur", "Deltoïde postérieur", "Coraco-brachial", "Triceps brachial"],k:0,w:"Principaux : Deltoïde antérieur, Grand pectoral, Subscapulaire, Grand rond, Grand dorsal."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des rotateurs internes de l’humérus ?",o:["Deltoïde antérieur", "Grand pectoral", "Subscapulaire", "Deltoïde postérieur"],k:3,w:"Deltoïde postérieur n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des rotateurs externes principaux de l’humérus ?",o:["Deltoïde postérieur", "Grand dorsal", "Biceps brachial", "Trapèze"],k:0,w:"Principaux : Deltoïde postérieur, Petit rond, Infra-épineux."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des rotateurs externes de l’humérus ?",o:["Deltoïde postérieur", "Petit rond", "Infra-épineux", "Grand pectoral"],k:3,w:"Grand pectoral n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des élévateurs principaux de la scapula ?",o:["Élévateur de la scapula", "Trapèze, partie ascendante", "Petit pectoral", "Dentelé antérieur"],k:0,w:"Principaux : Élévateur de la scapula, Grand rhomboïde, Petit rhomboïde, Trapèze, partie descendante."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des élévateurs de la scapula ?",o:["Élévateur de la scapula", "Grand rhomboïde", "Petit rhomboïde", "Dentelé antérieur"],k:3,w:"Dentelé antérieur n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des abaisseurs principaux de la scapula ?",o:["Trapèze, partie ascendante", "Trapèze, partie transversale", "Dentelé antérieur", "Trapèze, partie descendante"],k:0,w:"Principaux : Trapèze, partie ascendante, Subclavier."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des abaisseurs de la scapula ?",o:["Trapèze, partie ascendante", "Subclavier", "Petit pectoral"],k:2,w:"Petit pectoral n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des abducteurs principaux de la scapula ?",o:["Petit pectoral", "Élévateur de la scapula", "Trapèze, partie ascendante", "Trapèze, partie descendante"],k:0,w:"Principaux : Petit pectoral, Dentelé antérieur."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des abducteurs de la scapula ?",o:["Petit pectoral", "Dentelé antérieur", "Trapèze, partie descendante"],k:2,w:"Trapèze, partie descendante n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des adducteurs principaux de la scapula ?",o:["Grand rhomboïde", "Dentelé antérieur", "Élévateur de la scapula", "Trapèze, partie ascendante"],k:0,w:"Principaux : Grand rhomboïde, Petit rhomboïde, Trapèze, partie transversale."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des adducteurs de la scapula ?",o:["Grand rhomboïde", "Petit rhomboïde", "Trapèze, partie transversale", "Subclavier"],k:3,w:"Subclavier n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des rotateurs vers le haut principaux de la scapula ?",o:["Dentelé antérieur", "Trapèze, partie descendante", "Trapèze, partie ascendante", "Trapèze, partie transversale"],k:0,w:"Principaux : Dentelé antérieur."},
+{cm:4,c:"c5",q:"Lequel de ces muscles est un des rotateurs vers le bas principaux de la scapula ?",o:["Élévateur de la scapula", "Dentelé antérieur", "Trapèze, partie transversale", "Subclavier"],k:0,w:"Principaux : Élévateur de la scapula, Grand rhomboïde, Petit rhomboïde, Petit pectoral."},
+{cm:4,c:"c5",q:"Lequel n’est <b>pas</b> un des rotateurs vers le bas de la scapula ?",o:["Élévateur de la scapula", "Grand rhomboïde", "Petit rhomboïde", "Dentelé antérieur"],k:3,w:"Dentelé antérieur n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c5",q:"Lequel de ces muscles est un des fléchisseurs principaux de l’avant-bras ?",o:["Biceps brachial", "Anconé", "Rond pronateur", "Carré pronateur"],k:0,w:"Principaux : Biceps brachial, Brachial, Brachioradial."},
+{cm:5,c:"c5",q:"Lequel n’est <b>pas</b> un des fléchisseurs de l’avant-bras ?",o:["Biceps brachial", "Brachial", "Brachioradial", "Anconé"],k:3,w:"Anconé n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c5",q:"Lequel de ces muscles est un des extenseurs principaux de l’avant-bras ?",o:["Triceps brachial", "Brachial", "Supinateur", "Rond pronateur"],k:0,w:"Principaux : Triceps brachial, Anconé."},
+{cm:5,c:"c5",q:"Lequel n’est <b>pas</b> un des extenseurs de l’avant-bras ?",o:["Triceps brachial", "Anconé", "Carré pronateur"],k:2,w:"Carré pronateur n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c5",q:"Lequel de ces muscles est un des pronateurs principaux de l’avant-bras ?",o:["Rond pronateur", "Triceps brachial", "Brachial", "Anconé"],k:0,w:"Principaux : Rond pronateur, Carré pronateur."},
+{cm:5,c:"c5",q:"Lequel n’est <b>pas</b> un des pronateurs de l’avant-bras ?",o:["Rond pronateur", "Carré pronateur", "Supinateur"],k:2,w:"Supinateur n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c5",q:"Lequel de ces muscles est un des supinateurs principaux de l’avant-bras ?",o:["Biceps brachial", "Triceps brachial", "Anconé", "Brachioradial"],k:0,w:"Principaux : Biceps brachial, Supinateur."},
+{cm:5,c:"c5",q:"Lequel n’est <b>pas</b> un des supinateurs de l’avant-bras ?",o:["Biceps brachial", "Supinateur", "Triceps brachial"],k:2,w:"Triceps brachial n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c5",q:"Lequel de ces muscles est un des fléchisseurs principaux du poignet ?",o:["Fléchisseur radial du carpe", "Extenseurs des doigts", "Court extenseur radial du carpe", "Long extenseur radial du carpe"],k:0,w:"Principaux : Fléchisseur radial du carpe, Long palmaire, Fléchisseur ulnaire du carpe. Accessoires : Fléchisseurs des doigts."},
+{cm:5,c:"c5",q:"Lequel n’est <b>pas</b> un des fléchisseurs du poignet ?",o:["Fléchisseur radial du carpe", "Long palmaire", "Fléchisseur ulnaire du carpe", "Extenseurs des doigts"],k:3,w:"Extenseurs des doigts n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c5",q:"Lequel de ces muscles est un des extenseurs principaux du poignet ?",o:["Long extenseur radial du carpe", "Long palmaire", "Fléchisseurs des doigts", "Fléchisseur radial du carpe"],k:0,w:"Principaux : Long extenseur radial du carpe, Court extenseur radial du carpe, Extenseur ulnaire du carpe. Accessoires : Extenseurs des doigts."},
+{cm:5,c:"c5",q:"Lequel n’est <b>pas</b> un des extenseurs du poignet ?",o:["Long extenseur radial du carpe", "Court extenseur radial du carpe", "Extenseur ulnaire du carpe", "Fléchisseurs des doigts"],k:3,w:"Fléchisseurs des doigts n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c5",q:"Lequel de ces muscles est un des muscles de la déviation radiale principaux du poignet ?",o:["Fléchisseur radial du carpe", "Extenseur ulnaire du carpe", "Fléchisseurs des doigts", "Fléchisseur ulnaire du carpe"],k:0,w:"Principaux : Fléchisseur radial du carpe, Long extenseur radial du carpe, Court extenseur radial du carpe."},
+{cm:5,c:"c5",q:"Lequel n’est <b>pas</b> un des muscles de la déviation radiale du poignet ?",o:["Fléchisseur radial du carpe", "Long extenseur radial du carpe", "Court extenseur radial du carpe", "Fléchisseur ulnaire du carpe"],k:3,w:"Fléchisseur ulnaire du carpe n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c5",q:"Lequel de ces muscles est un des muscles de la déviation ulnaire principaux du poignet ?",o:["Fléchisseur ulnaire du carpe", "Fléchisseur radial du carpe", "Long palmaire", "Extenseurs des doigts"],k:0,w:"Principaux : Fléchisseur ulnaire du carpe, Extenseur ulnaire du carpe."},
+{cm:5,c:"c5",q:"Lequel n’est <b>pas</b> un des muscles de la déviation ulnaire du poignet ?",o:["Fléchisseur ulnaire du carpe", "Extenseur ulnaire du carpe", "Court extenseur radial du carpe"],k:2,w:"Court extenseur radial du carpe n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des fléchisseurs principaux de la hanche ?",o:["Ilio-psoas", "Biceps fémoral", "Long adducteur", "Grand adducteur"],k:0,w:"Principaux : Ilio-psoas, Droit fémoral. Accessoires : Pectiné, Tenseur du fascia lata, Sartorius, Gracile."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des fléchisseurs de la hanche ?",o:["Ilio-psoas", "Droit fémoral", "Grand glutéal"],k:2,w:"Grand glutéal n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des extenseurs principaux de la hanche ?",o:["Grand glutéal", "Carré du fémur", "Jumeau supérieur", "Court adducteur"],k:0,w:"Principaux : Grand glutéal, Biceps fémoral, Semi-tendineux, Semi-membraneux. Accessoires : Grand adducteur."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des extenseurs de la hanche ?",o:["Grand glutéal", "Biceps fémoral", "Semi-tendineux", "Long adducteur"],k:3,w:"Long adducteur n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des abducteurs principaux de la hanche ?",o:["Moyen glutéal", "Semi-membraneux", "Droit fémoral", "Obturateur interne"],k:0,w:"Principaux : Moyen glutéal, Petit glutéal. Accessoires : Tenseur du fascia lata, Sartorius, Piriforme."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des abducteurs de la hanche ?",o:["Moyen glutéal", "Petit glutéal", "Grand glutéal"],k:2,w:"Grand glutéal n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des adducteurs principaux de la hanche ?",o:["Grand adducteur", "Petit glutéal", "Jumeau inférieur", "Droit fémoral"],k:0,w:"Principaux : Grand adducteur, Long adducteur, Court adducteur, Gracile. Accessoires : Pectiné, Carré du fémur."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des adducteurs de la hanche ?",o:["Grand adducteur", "Long adducteur", "Court adducteur", "Sartorius"],k:3,w:"Sartorius n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des rotateurs internes principaux de la hanche ?",o:["Moyen glutéal", "Gracile", "Jumeau supérieur", "Obturateur interne"],k:0,w:"Principaux : Moyen glutéal, Petit glutéal. Accessoires : Tenseur du fascia lata, Semi-membraneux."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des rotateurs internes de la hanche ?",o:["Moyen glutéal", "Petit glutéal", "Semi-tendineux"],k:2,w:"Semi-tendineux n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des rotateurs externes principaux de la hanche ?",o:["Grand glutéal", "Gracile", "Droit fémoral", "Biceps fémoral"],k:0,w:"Principaux : Grand glutéal, Piriforme, Obturateur interne, Jumeau supérieur, Jumeau inférieur, Carré du fémur. Accessoires : Sartorius, Long adducteur, Court adducteur, Obturateur externe."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des rotateurs externes de la hanche ?",o:["Grand glutéal", "Piriforme", "Obturateur interne", "Tenseur du fascia lata"],k:3,w:"Tenseur du fascia lata n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des fléchisseurs principaux du genou ?",o:["Biceps fémoral", "Vaste intermédiaire", "Vaste latéral", "Vaste médial"],k:0,w:"Principaux : Biceps fémoral, Semi-tendineux, Semi-membraneux, Poplité. Accessoires : Sartorius, Gracile, Gastrocnémiens."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des fléchisseurs du genou ?",o:["Biceps fémoral", "Semi-tendineux", "Semi-membraneux", "Vaste latéral"],k:3,w:"Vaste latéral n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des extenseurs principaux du genou ?",o:["Droit fémoral", "Semi-tendineux", "Sartorius", "Semi-membraneux"],k:0,w:"Principaux : Droit fémoral, Vaste médial, Vaste latéral, Vaste intermédiaire. Accessoires : Tenseur du fascia lata."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des extenseurs du genou ?",o:["Droit fémoral", "Vaste médial", "Vaste latéral", "Sartorius"],k:3,w:"Sartorius n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des rotateurs internes principaux du genou ?",o:["Semi-tendineux", "Biceps fémoral", "Tenseur du fascia lata", "Vaste latéral"],k:0,w:"Principaux : Semi-tendineux, Semi-membraneux, Poplité. Accessoires : Sartorius, Gracile."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des rotateurs internes du genou ?",o:["Semi-tendineux", "Semi-membraneux", "Poplité", "Biceps fémoral"],k:3,w:"Biceps fémoral n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des rotateurs externes principaux du genou ?",o:["Biceps fémoral", "Droit fémoral", "Tenseur du fascia lata", "Vaste médial"],k:0,w:"Principaux : Biceps fémoral."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des fléchisseurs dorsaux principaux de la cheville ?",o:["Tibial antérieur", "Gastrocnémiens", "Long fléchisseur de l’hallux", "Long fléchisseur des orteils"],k:0,w:"Principaux : Tibial antérieur, Long extenseur des orteils, Long extenseur de l’hallux. Accessoires : Troisième fibulaire."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des fléchisseurs dorsaux de la cheville ?",o:["Tibial antérieur", "Long extenseur des orteils", "Long extenseur de l’hallux", "Gastrocnémiens"],k:3,w:"Gastrocnémiens n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des fléchisseurs plantaires principaux de la cheville ?",o:["Gastrocnémiens", "Long extenseur des orteils", "Troisième fibulaire", "Long extenseur de l’hallux"],k:0,w:"Principaux : Gastrocnémiens, Soléaire. Accessoires : Tibial postérieur, Long fléchisseur des orteils, Long fléchisseur de l’hallux, Long fibulaire, Court fibulaire."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des fléchisseurs plantaires de la cheville ?",o:["Gastrocnémiens", "Soléaire", "Troisième fibulaire"],k:2,w:"Troisième fibulaire n’intervient pas dans ce mouvement d’après les listes du CM."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des inverseurs principaux de la cheville ?",o:["Tibial postérieur", "Troisième fibulaire", "Long extenseur de l’hallux", "Soléaire"],k:0,w:"Principaux : Tibial postérieur. Accessoires : Tibial antérieur, Long fléchisseur de l’hallux."},
+{cm:5,c:"c6",q:"Lequel de ces muscles est un des éverseurs principaux de la cheville ?",o:["Long fibulaire", "Soléaire", "Tibial postérieur", "Gastrocnémiens"],k:0,w:"Principaux : Long fibulaire, Court fibulaire. Accessoires : Long extenseur des orteils, Long extenseur de l’hallux, Troisième fibulaire."},
+{cm:5,c:"c6",q:"Lequel n’est <b>pas</b> un des éverseurs de la cheville ?",o:["Long fibulaire", "Court fibulaire", "Tibial antérieur"],k:2,w:"Tibial antérieur n’intervient pas dans ce mouvement d’après les listes du CM."}
 ];
 
 /* ---- CONTRÔLE BLANC (questions rédigées) ---- */
@@ -1253,7 +1409,10 @@ var AUTEURS = [
 
 /* ---- FICHES ---- */
 var FICHES = [
-{c:"c1",t:"★ Ce qui est évalué — et ce qui ne l’est pas",b:"<div class=\"evbox\"><b>Ce n’est pas qu’un QCM</b><span>Diapo 67, mot pour mot : « <b>Questions de cours (QCM, schémas à remplir, questions à trou etc.)</b> ». Le « etc. » laisse la porte ouverte. Entraîne-toi donc aussi en <b>Schémas</b> et en <b>Révision express</b>, pas seulement en QCM.</span></div><p><b>Date</b> : diapo 67, « à confirmer mais serait le <b>23/10 de 8h45 à 10h</b> ».</p><p><b>MCC</b> : 1 contrôle intermédiaire (<b>1h, coef 0,4</b>) + 1 contrôle terminal en janvier (<b>1h, coef 0,6</b>). 5 CM de 2h + 5 TD de 2h. Supports de cours <b>et QCMs sur Moodle</b> — pense à les faire, c’est la source la plus proche du contrôle.</p><h4 style=\"margin:16px 0 6px\">Les 3 compétences visées (diapo 5)</h4><ul><li>Connaitre le <b>nom des os et muscles principaux</b> du corps humain</li><li>Connaitre les <b>mouvements que favorisent les muscles</b></li><li>Être capable de <b>déterminer quels sont les principaux muscles sollicités lors d’une activité et leur mode de contraction</b></li></ul><p>Les deux premières sont couvertes par les flashcards, le tableau des muscles et les schémas. La troisième est une <b>analyse</b> : voir la fiche « Analyser une activité ».</p><h4 style=\"margin:16px 0 6px\">Deux phrases qui cadrent tout</h4><ul><li>Diapo 3 : « <b>Tout ce qui a été vu en L1 est considéré comme acquis</b> » — les bases ne seront pas réexpliquées, mais restent évaluables.</li><li>Diapo 6 : « Un tri est fait pour que vous ayez les connaissances/compétences principales à votre formation. <b>Certaines informations sont parfois données mais ne seront pas évaluées</b>. »</li></ul><h4 style=\"margin:16px 0 6px\">Le hors-programme a été retiré de l’app</h4><p><b>30 diapos sur 205</b> portent un badge noir « Pour information » en haut à droite, et il couvre <b>toute la diapo</b>, encadrés Fonction compris. Tout ce qui en venait a été <b>supprimé</b> : splénius, scalènes, transversaires épineux, muscles segmentaires, le « oui / non » atlanto-occipital, les origines-insertions détaillées de l’iliocostal, du longissimus et de l’épineux, les ligaments du rachis et du pelvis, les muscles des doigts et intrinsèques du pied. Ce qui reste dans l’app est évaluable.</p><p><b>Une nuance</b> : « pour information » ne veut pas dire inutile. Les repères du pelvis (EIAS, crête iliaque, tubérosité ischiale) sont tamponnés, mais ils reviennent partout comme <b>origines de muscles</b> — et là, c’est évalué. Ils sont donc restés.</p><h4 style=\"margin:16px 0 6px\">La seule diapo tamponnée « À retenir »</h4><p>Diapo 37, les <b>ligaments de la hanche</b> : capsulaires <b>ilio-fémoral, pubo-fémoral, ischio-fémoral</b> ; intracapsulaires <b>ligament transverse acétabulaire</b> et <b>ligament de la tête du fémur</b>. C’est le seul endroit du cours où elle écrit explicitement « à retenir ».</p>"},
+{c:"c1",t:"★ Le terminal du lundi 14 décembre",b:"<div class=\"evbox\"><b>Lundi 14/12, vers 9h15, salle S 009</b><span>C’est le <b>premier partiel de la semaine</b>, avant la psycho de l’après-midi. <b>1 heure</b>, <b>coefficient 0,6</b> (l’intermédiaire du 23/10 comptait pour 0,4).</span></div><p><b>Format</b> : les MCC (diapo 2) et l’annonce de l’intermédiaire (diapo 67) disent « <b>questions de cours : QCM, schémas à remplir, questions à trou etc.</b> ». Rien n’indique un changement de format pour le terminal : travaille les <b>QCM</b>, les <b>Schémas</b> et les <b>Tableaux</b>.</p><p><b>Ce qui n’est pas tombé à l’intermédiaire</b> : l’intermédiaire du 23/10 a été annoncé à la <b>diapo 67</b>, c’est-à-dire après les diapos <b>1 à 66</b> (ostéologie et arthrologie du tronc, du pelvis et du membre inférieur). Tout ce qui suit est donc <b>neuf</b> :</p><ul><li><b>Arthrologie du membre supérieur</b> (diapos 67 à 95) : amplitudes de l’épaule, rythme scapulo-huméral, coude, poignet.</li><li><b>Toute la myologie</b> (diapos 96 à 205) : tronc et tête, pelvis, membre supérieur, membre inférieur.</li></ul><p>C’est là que doit aller ton temps. Les chapitres 1 et 2 de l’app restent utiles (la prof considère L1 et l’intermédiaire comme acquis), mais ils ne sont plus la priorité.</p><p><b>Les 3 compétences</b> (diapo 5) : nommer les os et les muscles principaux, connaître les mouvements que favorisent les muscles, et <b>déterminer les muscles sollicités lors d’une activité et leur mode de contraction</b>. La troisième n’est dans aucune diapo : voir la fiche <b>★ Analyser une activité</b>.</p><p><b>Reste à récupérer</b> : les <b>QCM de Moodle</b> (diapo 2, « supports de cours <b>et QCMs</b> »). C’est la source la plus proche du contrôle et elle n’est pas sur cette machine.</p>"},
+{c:"c5",t:"★ Tes TD contre les diapos : 4 écarts",b:"<p>Tes comptes rendus de TD sont le meilleur entraînement au format « tableau », mais ce sont des travaux de groupe. Quatre points à corriger avant lundi.</p><table><tr><th>Point</th><th>Ton TD</th><th>Les diapos du CM</th></tr><tr><td><b>Long palmaire</b></td><td>Absent chez <b>14 %</b></td><td><b>30 %</b> (diapo 170)</td></tr><tr><td><b>Long extenseur des orteils</b></td><td>Classé en <b>inversion</b></td><td><b>Éversion</b> aux articulations tarsiennes (diapo 199)</td></tr><tr><td><b>Long extenseur de l’hallux</b></td><td><b>Absent</b> du tableau cheville</td><td><b>Fléchisseur dorsal principal</b> (diapo 198)</td></tr><tr><td><b>Deltoïde antérieur</b></td><td>Rotateur <b>interne</b></td><td>La fiche de la diapo 140 écrit « rotation ext. », la liste des principaux de la diapo 153 écrit <b>rotation interne</b></td></tr></table><p>Sur le dernier point, la prof se contredit entre une fiche et une liste. En QCM, réponds par la <b>liste des principaux</b> (diapo 153) : c’est le format qu’elle utilise pour interroger.</p><p><b>Un point où ton TD est juste et utile</b> : l’abduction de l’épaule découpée par articulation (supra-épineux 0 à 15, deltoïde médian au-delà, puis dentelé et trapèze de 90 à 150). C’est exactement la diapo 148.</p>"},
+
+{c:"c1",t:"★ Ce qui est évalué, et ce qui ne l’est pas",b:"<div class=\"evbox\"><b>Ce n’est pas qu’un QCM</b><span>Diapo 67, mot pour mot : « <b>Questions de cours (QCM, schémas à remplir, questions à trou etc.)</b> ». Le « etc. » laisse la porte ouverte. Entraîne-toi donc aussi en <b>Schémas</b> et en <b>Révision express</b>, pas seulement en QCM.</span></div><p><b>Date</b> : le <b>terminal</b> est le <b>lundi 14 décembre, vers 9h15, salle S 009</b> (planning UBS). Les diapos annonçaient « janvier » : c’est le planning qui fait foi.</p><p><b>MCC</b> (diapo 2) : 1 contrôle intermédiaire (<b>1h, coef 0,4</b>, passé le 23/10) + 1 contrôle terminal (<b>1h, coef 0,6</b>). 5 CM de 2h + 5 TD de 2h. Supports de cours <b>et QCMs sur Moodle</b> — pense à les faire, c’est la source la plus proche du contrôle.</p><h4 style=\"margin:16px 0 6px\">Les 3 compétences visées (diapo 5)</h4><ul><li>Connaitre le <b>nom des os et muscles principaux</b> du corps humain</li><li>Connaitre les <b>mouvements que favorisent les muscles</b></li><li>Être capable de <b>déterminer quels sont les principaux muscles sollicités lors d’une activité et leur mode de contraction</b></li></ul><p>Les deux premières sont couvertes par les flashcards, le tableau des muscles et les schémas. La troisième est une <b>analyse</b> : voir la fiche « Analyser une activité ».</p><h4 style=\"margin:16px 0 6px\">Deux phrases qui cadrent tout</h4><ul><li>Diapo 3 : « <b>Tout ce qui a été vu en L1 est considéré comme acquis</b> » — les bases ne seront pas réexpliquées, mais elles restent évaluables.</li><li>Diapo 6 : « Un tri est fait pour que vous ayez les connaissances/compétences principales à votre formation. <b>Certaines informations sont parfois données mais ne seront pas évaluées</b>. »</li></ul><h4 style=\"margin:16px 0 6px\">Le hors-programme a été retiré de l’app</h4><p><b>30 diapos sur 205</b> portent un badge noir « Pour information » en haut à droite, et il couvre <b>toute la diapo</b>, encadrés Fonction compris. Tout ce qui en venait a été <b>supprimé</b> : splénius, scalènes, transversaires épineux, muscles segmentaires, le « oui / non » atlanto-occipital, les origines-insertions détaillées de l’iliocostal, du longissimus et de l’épineux, les ligaments du rachis et du pelvis, les muscles des doigts et intrinsèques du pied. Ce qui reste dans l’app est évaluable.</p><p><b>Une nuance</b> : « pour information » ne veut pas dire inutile. Les repères du pelvis (EIAS, crête iliaque, tubérosité ischiale) sont tamponnés, mais ils reviennent partout comme <b>origines de muscles</b> — et là, c’est évalué. Ils sont donc restés.</p><h4 style=\"margin:16px 0 6px\">La seule diapo tamponnée « À retenir »</h4><p>Diapo 37, les <b>ligaments de la hanche</b> : capsulaires <b>ilio-fémoral, pubo-fémoral, ischio-fémoral</b> ; intracapsulaires <b>ligament transverse acétabulaire</b> et <b>ligament de la tête du fémur</b>. C’est le seul endroit du cours où elle écrit explicitement « à retenir ».</p>"},
 {c:"c6",t:"★ Analyser une activité (compétence 3)",b:"<p>Troisième compétence annoncée diapo 5 : <b>déterminer quels sont les principaux muscles sollicités lors d’une activité et leur mode de contraction</b>. Les modes de contraction ne sont pas détaillés dans les diapos du CM (L1 acquis), voici la méthode.</p><h4 style=\"margin:14px 0 6px\">Les 3 modes de contraction</h4><table><tr><th>Mode</th><th>Longueur du muscle</th><th>Exemple</th></tr><tr><td><b>Concentrique</b></td><td>Il <b>raccourcit</b>, les insertions se rapprochent</td><td>Montée du squat (quadriceps), phase de traction</td></tr><tr><td><b>Excentrique</b></td><td>Il <b>s’allonge en freinant</b> la charge</td><td>Descente du squat (quadriceps), réception de saut</td></tr><tr><td><b>Isométrique</b></td><td><b>Longueur constante</b>, pas de mouvement</td><td>Gainage, maintien d’une posture</td></tr></table><h4 style=\"margin:16px 0 6px\">La méthode en 4 temps</h4><ul><li><b>1. L’articulation</b> et le <b>mouvement</b> observé (flexion, abduction, rotation…).</li><li><b>2. Le groupe</b> qui produit ce mouvement : va chercher la ligne correspondante dans l’onglet <b>Muscles</b>.</li><li><b>3. Le sens</b> : si le segment va <b>dans le sens</b> du muscle → <b>concentrique</b> ; s’il part dans l’autre sens et que le muscle <b>freine</b> → <b>excentrique</b> ; s’il ne bouge pas → <b>isométrique</b>.</li><li><b>4. Le point fixe</b> : rappel du CM, un muscle produit une force <b>à son origine ET à son insertion</b> ; c’est la <b>configuration du corps</b> et les forces extérieures qui décident du segment qui bouge. Jambe posée au sol, le psoas tire les lombaires ; allongé, il tire le fémur.</li></ul><h4 style=\"margin:16px 0 6px\">Trois exemples montés de bout en bout</h4><ul><li><b>Squat, phase de descente</b> — genou en flexion, hanche en flexion. Ce sont les <b>extenseurs</b> qui freinent : <b>quadriceps</b> et <b>grand glutéal</b> en <b>excentrique</b>, érecteurs du rachis en <b>isométrique</b> pour tenir le tronc.</li><li><b>Traction à la barre</b> — épaule en extension-adduction, coude en flexion : <b>grand dorsal</b>, <b>grand rond</b>, <b>biceps brachial</b> et <b>brachial</b> en <b>concentrique</b> à la montée, les mêmes en <b>excentrique</b> à la descente.</li><li><b>Gainage ventral</b> — rien ne bouge : <b>transverse de l’abdomen</b>, <b>droit de l’abdomen</b> et <b>obliques</b> en <b>isométrique</b>, érecteurs du rachis en <b>isométrique</b> aussi.</li></ul><p><b>Le réflexe du cours</b> : <i>Os → Articulation → Muscle → Mouvement</i>, puis le sens de la contraction.</p>"},
 {c:"c1",t:"1 · Le rachis en chiffres",b:"<ul><li><b>24 vertèbres mobiles</b> : <b>7 cervicales</b>, <b>12 thoraciques</b>, <b>5 lombaires</b>.</li><li><b>Sacrum</b> = <b>fusion de 5 vertèbres</b>. <b>Coccyx</b> = <b>fusion de 3 à 5 vertèbres</b>.</li><li>La <b>taille des vertèbres est croissante de haut en bas</b> : la charge supportée est de plus en plus importante.</li><li>La <b>forme</b> des vertèbres est <b>légèrement différente</b> selon l’étage du rachis.</li><li><b>Cage thoracique</b> = <b>sternum</b> + <b>côtes</b> + <b>rachis thoracique</b>. Les <b>fausses côtes ne sont pas directement fixées au sternum</b>.</li></ul>"},
 {c:"c1",t:"1 · Disque, appuis et degrés de liberté",b:"<ul><li><b>Disque intervertébral</b> (entre les corps vertébraux) : <b>noyau pulpeux</b> gélatineux au centre + <b>anneau fibreux</b> en périphérie.</li><li><b>3 appuis</b> par étage : le <b>disque intervertébral</b> + les <b>deux processus articulaires inférieurs</b>.</li><li><b>6 degrés de liberté</b> au rachis, <b>mais certains de très faible amplitude</b>.</li><li>De <b>nombreux ligaments</b> entourent et lient les vertèbres (pour information).</li></ul>"},
@@ -1473,7 +1632,7 @@ function renderCockpit(){
      '<div class="xsosline">Bi-articulaire → il agit aux deux articulations qu’il franchit.</div></div>';
 
   h+='<div class="card"><div class="masthead"><div>'+
-     '<div class="lbl">Contrôle intermédiaire · L2 APA</div>'+
+     '<div class="lbl">Contrôle terminal · lundi 14 décembre · L2 APA</div>'+
      '<h1 style="margin-top:10px">Anatomie<br>et anatomie fonctionnelle</h1>'+
      '<div class="cdrow"><div><b id="cj">'+t.j+'</b><span>jours</span></div><div><b id="ch">'+t.h+'</b><span>heures</span></div>'+
      '<div><b id="cm">'+t.m+'</b><span>min</span></div><div><b id="cs">'+t.s+'</b><span>sec</span></div></div>'+
@@ -1498,13 +1657,14 @@ function renderCockpit(){
   h+='</div></div>';
 
   var plan=[];
-  plan.push("<b>Format annoncé</b> (diapo 67) : « questions de cours — <b>QCM, schémas à remplir, questions à trou etc.</b> ». Ce n’est pas qu’un QCM : fais aussi les <b>Schémas</b>. Détail dans la fiche <b>★ Ce qui est évalué</b>.");
+  plan.push("<b>Priorité absolue</b> : les diapos <b>67 à 205</b>, arthrologie du membre supérieur et <b>toute la myologie</b>. L’intermédiaire du 23/10 a été annoncé diapo 67 : tout ce qui suit est neuf, et le terminal pèse <b>coef 0,6</b>.");
+  plan.push("<b>Le format</b> : « questions de cours, QCM, schémas à remplir, questions à trou etc. ». Travaille les <b>Tableaux</b> en mode Test, c’est le format des TD et la 3e compétence. Détail dans la fiche <b>★ Le terminal du lundi 14 décembre</b>.");
   if(m<40)plan.push("<b>Flashcards</b> en mode « tout », rythme rapide. Ne cherche pas à retenir du premier coup : on oublie trois fois avant de retenir.");
   else if(m<75)plan.push("<b>Flashcards</b> sur tes deux chapitres les plus faibles, puis un tour de QCM complet.");
   else plan.push("La matière est là. Passe au <b>contrôle blanc</b> et rédige en conditions réelles.");
   if(q.n<20)plan.push("Au moins <b>20 QCM</b> pour verrouiller les détails : origines, insertions, actions, amplitudes.");
   if(ex.n<4)plan.push("Rédige <b>3 questions</b> du contrôle blanc aujourd’hui, le reste demain.");
-  plan.push("La veille au soir : les <b>fiches</b>, le <b>tableau des muscles</b> et la fiche des <b>pièges</b>. Rien d’autre.");
+  plan.push("La veille au soir : les <b>fiches</b>, les <b>Tableaux</b> en mode Étude et la fiche des <b>pièges</b>. Rien d’autre.");
   h+='<div class="card"><h3 style="margin-top:0">Ton plan d’ici le contrôle</h3><div class="steps">';
   for(var p=0;p<plan.length;p++)h+='<div class="step"><div>'+plan[p]+'</div></div>';
   h+='</div><div class="row" style="margin-top:20px"><button class="btn pri" data-go="flash">Commencer les flashcards</button>'+
@@ -1842,6 +2002,182 @@ function renderAuteurs(){
   };
 }
 
+
+var TABX=[
+ {id:"ep",t:"Épaule · mouvements de l’humérus",j:"Articulation gléno-humérale",src:"CM diapos 139 à 150 (P4) et 153 à 157 (P5), recoupé avec le TD épaule",cols:["Flexion", "Extension", "Abduction", "Adduction", "Rot. interne", "Rot. externe"],rows:[
+ {m:"Deltoïde antérieur",v:["P", "", "", "", "P", ""],nt:"La diapo 140 écrit « rotation ext. » et « adduction horizontale » dans sa fiche ; la liste des principaux de la diapo 153 le classe en rotateur interne. Retiens la liste."},
+ {m:"Grand pectoral",v:["P", "", "", "P", "P", ""],nt:"Trois parties : claviculaire, sterno-costale, abdominale. Respiration forcée : augmente le volume thoracique."},
+ {m:"Coraco-brachial",v:["P", "", "", "A", "", ""],nt:"Agit aussi sur la scapula : bascule antérieure."},
+ {m:"Chef long du biceps brachial",v:["A", "", "A", "", "", ""],nt:"Bi-articulaire : origine sur la scapula."},
+ {m:"Subscapulaire",v:["A", "", "", "", "P", ""],nt:"Coiffe des rotateurs. Centre la tête humérale dans la cavité glénoïde."},
+ {m:"Deltoïde postérieur",v:["", "P", "", "", "", "P"]},
+ {m:"Grand rond",v:["", "P", "", "A", "P", ""]},
+ {m:"Grand dorsal",v:["", "P", "", "P", "P", ""],nt:"Trois parties : vertébrale, costale, iliaque. Action sur le pelvis : inclinaison latérale du tronc. Le muscle du grimpeur."},
+ {m:"Supra-épineux",v:["", "", "P", "", "", ""],nt:"Abduction de 0 à 15 degrés. Coiffe des rotateurs."},
+ {m:"Deltoïde médian",v:["", "", "P", "", "", ""],nt:"Abduction au-delà des 15 premiers degrés."},
+ {m:"Dentelé antérieur",v:["", "", "A", "", "", ""],nt:"Secteur 90 à 150 degrés, par glissement scapulo-thoracique."},
+ {m:"Trapèze",v:["", "", "A", "", "", ""],nt:"Secteur 90 à 150 degrés, par glissement scapulo-thoracique."},
+ {m:"Triceps brachial",v:["", "", "", "P", "", ""]},
+ {m:"Biceps brachial",v:["", "", "", "P", "", ""]},
+ {m:"Petit rond",v:["", "", "", "", "", "P"],nt:"Coiffe des rotateurs."},
+ {m:"Infra-épineux",v:["", "", "", "", "", "P"],nt:"Coiffe des rotateurs."}]},
+ {id:"cs",t:"Ceinture scapulaire",j:"Scapula et clavicule",src:"CM diapos 133 à 137 (P4)",cols:["Élévation", "Abaissement", "Abduction", "Adduction", "Rot. vers le haut", "Rot. vers le bas"],rows:[
+ {m:"Élévateur de la scapula",v:["P", "", "", "", "", "P"],nt:"Origine C1 à C4 ou C5."},
+ {m:"Grand rhomboïde",v:["P", "", "", "P", "", "P"],nt:"Stabilise la scapula. Origine T2 à T5."},
+ {m:"Petit rhomboïde",v:["P", "", "", "P", "", "P"],nt:"Origine C7 et T1."},
+ {m:"Trapèze, partie descendante",v:["P", "", "", "", "", ""],nt:"Fibres supérieures. Aussi extension de la tête et du cou."},
+ {m:"Trapèze, partie transversale",v:["", "", "", "P", "", ""],nt:"Fibres moyennes."},
+ {m:"Trapèze, partie ascendante",v:["", "P", "", "", "", ""],nt:"Fibres inférieures : elle baisse la scapula."},
+ {m:"Subclavier",v:["", "P", "", "", "", ""],nt:"Abaisse la clavicule et la porte vers l’avant."},
+ {m:"Petit pectoral",v:["", "", "P", "", "", "P"],nt:"Élève les côtes quand la scapula est immobilisée."},
+ {m:"Dentelé antérieur",v:["", "", "P", "", "P", ""],nt:"Élève les côtes quand la scapula est immobilisée."}]},
+ {id:"co",t:"Coude · mouvements de l’avant-bras",j:"Huméro-radiale, huméro-ulnaire, radio-ulnaire",src:"CM diapos 159 à 165 (P5) ; la prono-supination vient du TD, les diapos ne nomment pas ces muscles",cols:["Flexion", "Extension", "Pronation", "Supination"],rows:[
+ {m:"Biceps brachial",v:["P", "", "", "P"],nt:"Bi-articulaire : il fléchit aussi l’humérus. Chef court sur le processus coracoïde, chef long sur le tubercule supraglénoïdien."},
+ {m:"Brachial",v:["P", "", "", ""],nt:"Origine : moitié distale de la face antérieure de l’humérus."},
+ {m:"Brachioradial",v:["P", "", "", ""],nt:"Il ramène l’avant-bras en position neutre : supination s’il est en pronation, pronation s’il est en supination."},
+ {m:"Triceps brachial",v:["", "P", "", ""],nt:"Trois chefs. Le chef long est aussi extenseur et adducteur du bras."},
+ {m:"Anconé",v:["", "P", "", ""],nt:"Stabilise l’articulation du coude."},
+ {m:"Rond pronateur",v:["", "", "P", ""],nt:"Source TD, hors diapos."},
+ {m:"Carré pronateur",v:["", "", "P", ""],nt:"Source TD, hors diapos."},
+ {m:"Supinateur",v:["", "", "", "P"],nt:"Source TD, hors diapos."}]},
+ {id:"po",t:"Poignet et main",j:"Radio-carpienne et carpe",src:"CM diapos 169 à 176 (P5)",cols:["Flexion", "Extension", "Déviation radiale", "Déviation ulnaire"],rows:[
+ {m:"Fléchisseur radial du carpe",v:["P", "", "P", ""],nt:"Fléchisseur principal du poignet et du carpe. Origine : épicondyle médial de l’humérus."},
+ {m:"Long palmaire",v:["P", "", "", ""],nt:"Absent chez environ 30 % de la population d’après la diapo 170. Le TD disait 14 % : la diapo fait foi."},
+ {m:"Fléchisseur ulnaire du carpe",v:["P", "", "", "P"],nt:"Insertion : pisiforme, hamatum, base du 5e métacarpien."},
+ {m:"Fléchisseurs des doigts",v:["A", "", "", ""]},
+ {m:"Long extenseur radial du carpe",v:["", "P", "P", ""],nt:"Un peu fléchisseur du coude. Origine : crête supracondylaire latérale."},
+ {m:"Court extenseur radial du carpe",v:["", "P", "P", ""],nt:"Origine : épicondyle latéral de l’humérus."},
+ {m:"Extenseur ulnaire du carpe",v:["", "P", "", "P"],nt:"Insertion : base du 5e métacarpien."},
+ {m:"Extenseurs des doigts",v:["", "A", "", ""]}]},
+ {id:"ha",t:"Hanche · mouvements du fémur",j:"Articulation coxo-fémorale",src:"CM diapos 180 à 191 (P5), recoupé avec le TD hanche",cols:["Flexion", "Extension", "Abduction", "Adduction", "Rot. interne", "Rot. externe"],rows:[
+ {m:"Ilio-psoas",v:["P", "", "", "", "", ""],nt:"Déjà vu au chapitre du tronc. Jambe au sol il tire les lombaires, allongé il tire le fémur."},
+ {m:"Droit fémoral",v:["P", "", "", "", "", ""],nt:"Bi-articulaire : extenseur du genou. Origine : épine iliaque antéro-inférieure."},
+ {m:"Pectiné",v:["A", "", "", "A", "", ""]},
+ {m:"Tenseur du fascia lata",v:["A", "", "A", "", "A", ""],nt:"Au genou : fléchi il fléchit, étendu il étend."},
+ {m:"Sartorius",v:["A", "", "A", "", "", "A"],nt:"Le muscle le plus long du corps. Au genou : flexion et rotation interne."},
+ {m:"Grand glutéal",v:["", "P", "", "", "", "P"],nt:"Fibres supérieures : abduction. Fibres inférieures : adduction."},
+ {m:"Biceps fémoral",v:["", "P", "", "", "", ""],nt:"Chef long seulement. Ischio-jambier."},
+ {m:"Semi-tendineux",v:["", "P", "", "", "", ""],nt:"Extension pied au sol. Ischio-jambier."},
+ {m:"Semi-membraneux",v:["", "P", "", "", "A", ""],nt:"Rotateur interne de la hanche quand le bassin est neutre. Ischio-jambier."},
+ {m:"Grand adducteur",v:["", "A", "", "P", "", ""],nt:"Chef antérieur : flexion. Chef postérieur : extension. Aussi rotation externe."},
+ {m:"Moyen glutéal",v:["", "", "P", "", "P", ""],nt:"Origine : surface glutéale de l’ilion."},
+ {m:"Petit glutéal",v:["", "", "P", "", "P", ""],nt:"Insertion : face antérieure du grand trochanter."},
+ {m:"Piriforme",v:["", "", "A", "", "", "P"]},
+ {m:"Long adducteur",v:["", "", "", "P", "", "A"],nt:"Un peu fléchisseur de hanche."},
+ {m:"Court adducteur",v:["", "", "", "P", "", "A"],nt:"Un peu fléchisseur de hanche."},
+ {m:"Gracile",v:["A", "", "", "P", "", ""],nt:"Au genou : flexion et rotation interne. Insertion à la patte d’oie."},
+ {m:"Obturateur interne",v:["", "", "", "", "", "P"]},
+ {m:"Jumeau supérieur",v:["", "", "", "", "", "P"]},
+ {m:"Jumeau inférieur",v:["", "", "", "", "", "P"]},
+ {m:"Carré du fémur",v:["", "", "", "A", "", "P"]},
+ {m:"Obturateur externe",v:["", "", "", "", "", "A"]}]},
+ {id:"ge",t:"Genou · mouvements du tibia et de la fibula",j:"Fémoro-tibiale et fémoro-patellaire",src:"CM diapos 192 à 197 (P5)",cols:["Flexion", "Extension", "Rot. interne", "Rot. externe"],rows:[
+ {m:"Biceps fémoral",v:["P", "", "", "P"],nt:"Chef long sur la tubérosité ischiatique, insertion sur la tête de la fibula."},
+ {m:"Semi-tendineux",v:["P", "", "P", ""],nt:"Flexion et rotation interne pied décollé."},
+ {m:"Semi-membraneux",v:["P", "", "P", ""],nt:"Rotation interne jambe fléchie."},
+ {m:"Poplité",v:["P", "", "P", ""],nt:"Du condyle latéral à la face postérieure du tibia proximal. C’est lui qui initie la flexion."},
+ {m:"Sartorius",v:["A", "", "A", ""]},
+ {m:"Gracile",v:["A", "", "A", ""]},
+ {m:"Gastrocnémiens",v:["A", "", "", ""],nt:"Bi-articulaires : fléchisseurs plantaires principaux à la cheville."},
+ {m:"Droit fémoral",v:["", "P", "", ""],nt:"Quadriceps. Bi-articulaire : fléchisseur de hanche."},
+ {m:"Vaste médial",v:["", "P", "", ""],nt:"Quadriceps."},
+ {m:"Vaste latéral",v:["", "P", "", ""],nt:"Quadriceps."},
+ {m:"Vaste intermédiaire",v:["", "P", "", ""],nt:"Quadriceps. Origine : face antérieure de la diaphyse fémorale."},
+ {m:"Tenseur du fascia lata",v:["", "A", "", ""],nt:"Genou déjà fléchi il fléchit, déjà étendu il étend."}]},
+ {id:"ch",t:"Cheville et pied",j:"Talo-crurale et subtalaire",src:"CM diapos 198 à 203 (P5), recoupé avec ton TD cheville",cols:["Flexion dorsale", "Flexion plantaire", "Inversion", "Éversion"],rows:[
+ {m:"Tibial antérieur",v:["P", "", "A", ""],nt:"Insertion : cunéiforme médial, base du 1er métatarsien. Inverseur accessoire."},
+ {m:"Long extenseur des orteils",v:["P", "", "", "A"],nt:"Diapo 199 : éversion aux articulations tarsiennes. Ton TD lui mettait l’inversion, c’est à corriger."},
+ {m:"Long extenseur de l’hallux",v:["P", "", "", "A"],nt:"Il manquait dans ton TD, alors que c’est un fléchisseur dorsal principal."},
+ {m:"Troisième fibulaire",v:["A", "", "", "A"]},
+ {m:"Gastrocnémiens",v:["", "P", "", ""],nt:"Deux chefs sur les condyles fémoraux, bi-articulaires. Triceps sural avec le soléaire."},
+ {m:"Soléaire",v:["", "P", "", ""],nt:"Origine sur le tibia et la fibula : non bi-articulaire."},
+ {m:"Tibial postérieur",v:["", "A", "P", ""],nt:"Le seul inverseur principal."},
+ {m:"Long fléchisseur des orteils",v:["", "A", "", ""]},
+ {m:"Long fléchisseur de l’hallux",v:["", "A", "A", ""]},
+ {m:"Long fibulaire",v:["", "A", "", "P"],nt:"Insertion sur le 1er métatarsien."},
+ {m:"Court fibulaire",v:["", "A", "", "P"],nt:"Insertion sur le 5e métatarsien."}]},
+];
+
+/* ============ TABLEAUX MUSCLES x MOUVEMENTS ============ */
+var TXI=0,TXMODE="etude",TXANS={};
+function txKey(ti,ri,ci){return ti+"-"+ri+"-"+ci}
+function renderTabx(){
+  var t=TABX[TXI],i,j;
+  var h='<div class="card"><div class="lbl">Tableaux muscles et mouvements · le format des TD</div>'+
+    '<h3 style="margin:8px 0 2px">'+t.t+'</h3><p class="txsrc">'+t.j+'. Source : '+t.src+'.</p>'+
+    '<div class="row" style="margin:14px 0 0;flex-wrap:wrap;gap:6px" id="txnav">';
+  for(i=0;i<TABX.length;i++)h+='<button class="btn'+(i===TXI?' pri':'')+'" data-tx="'+i+'">'+TABX[i].t.split(" · ")[0]+'</button>';
+  h+='</div><div class="row" style="margin:12px 0 0;gap:6px">'+
+    '<button class="btn'+(TXMODE==="etude"?" pri":"")+'" data-txm="etude">Étude</button>'+
+    '<button class="btn'+(TXMODE==="test"?" pri":"")+'" data-txm="test">Test</button>';
+  if(TXMODE==="test")h+='<button class="btn" data-txa="ok">Corriger</button><button class="btn" data-txa="raz">Effacer</button>';
+  h+='</div>';
+  if(TXMODE==="test")h+='<p class="txsrc" style="margin-top:10px">Touche une case pour la faire tourner : vide, puis <b>P</b> (principal), puis <b>A</b> (accessoire).</p>';
+  h+='<div id="txres"></div>';
+  h+='<div class="txwrap" style="margin-top:14px"><table class="tx"><tr><th class="mh">Muscle</th>';
+  for(j=0;j<t.cols.length;j++)h+='<th>'+t.cols[j]+'</th>';
+  h+='</tr>';
+  for(i=0;i<t.rows.length;i++){
+    var r=t.rows[i];
+    h+='<tr><td class="m">'+r.m+(TXMODE==="etude"&&r.nt?'<i>'+r.nt+'</i>':'')+'</td>';
+    for(j=0;j<r.v.length;j++){
+      if(TXMODE==="etude"){
+        var v=r.v[j];
+        h+='<td><span class="txc '+(v==="P"?"p":(v==="A"?"a":""))+'" style="display:block;line-height:34px">'+(v||"")+'</span></td>';
+      }else{
+        var cur=TXANS[txKey(TXI,i,j)]||"";
+        h+='<td><button class="txc '+(cur==="P"?"p":(cur==="A"?"a":""))+'" data-cell="'+i+","+j+'">'+cur+'</button></td>';
+      }
+    }
+    h+='</tr>';
+  }
+  h+='</table></div>'+
+   '<div class="txlg"><span><b>P</b> principal</span><span><b>A</b> accessoire</span><span>Case vide : le muscle n’intervient pas</span></div>'+
+   '</div>';
+  $("p-tabx").innerHTML=h;
+  $("p-tabx").onclick=function(e){
+    var b=e.target.closest("[data-tx],[data-txm],[data-txa],[data-cell]");if(!b)return;
+    if(b.hasAttribute("data-tx")){TXI=parseInt(b.getAttribute("data-tx"),10);renderTabx();return}
+    if(b.hasAttribute("data-txm")){TXMODE=b.getAttribute("data-txm");renderTabx();return}
+    if(b.hasAttribute("data-txa")){
+      var a=b.getAttribute("data-txa");
+      if(a==="raz"){var t2=TABX[TXI];for(var x=0;x<t2.rows.length;x++)for(var y=0;y<t2.rows[x].v.length;y++)delete TXANS[txKey(TXI,x,y)];renderTabx();return}
+      txCheck();return;
+    }
+    var p=b.getAttribute("data-cell").split(","),ri=+p[0],ci=+p[1],k=txKey(TXI,ri,ci);
+    var c=TXANS[k]||"";
+    TXANS[k]=(c===""?"P":(c==="P"?"A":""));
+    b.className="txc "+(TXANS[k]==="P"?"p":(TXANS[k]==="A"?"a":""));
+    b.textContent=TXANS[k];
+    buzz(4);
+  };
+}
+function txCheck(){
+  var t=TABX[TXI],ok=0,tot=0,ko=0,mis=0,i,j;
+  var cells=$("p-tabx").querySelectorAll("[data-cell]");
+  for(i=0;i<t.rows.length;i++)for(j=0;j<t.rows[i].v.length;j++){
+    var good=t.rows[i].v[j],mine=TXANS[txKey(TXI,i,j)]||"";
+    if(good)tot++;
+    if(good&&mine===good)ok++;
+  }
+  for(var c=0;c<cells.length;c++){
+    var p=cells[c].getAttribute("data-cell").split(","),ri=+p[0],ci=+p[1];
+    var good=t.rows[ri].v[ci],mine=TXANS[txKey(TXI,ri,ci)]||"";
+    cells[c].className="txc "+(good==="P"?"p":(good==="A"?"a":""));
+    cells[c].textContent=good;
+    if(mine!==good){
+      if(mine===""){cells[c].className="txc mis";cells[c].textContent=good;mis++}
+      else{cells[c].className="txc ko";cells[c].textContent=good;ko++}
+    }
+  }
+  var n20=Math.max(0,Math.round((ok-ko)/tot*200)/10);
+  var msg='<div class="card" style="margin:14px 0 0"><div class="lbl">Résultat</div>'+
+    '<div class="txsc">'+n20+' / 20</div>'+
+    '<p class="txsrc">'+ok+(ok>1?' cases justes':' case juste')+' sur les '+tot+' à remplir. '+ko+(ko>1?' faux positifs':' faux positif')+' (compté en moins), '+mis+(mis>1?' oublis':' oubli')+'. '+
+    'Les cases vides à juste titre ne rapportent rien : la note porte sur les '+tot+' cases qui comptent. '+
+    'Les bonnes réponses sont affichées : <b>rouge</b> = tu t’es trompé, <b>orange</b> = tu avais laissé vide.</p></div>';
+  $("txres").innerHTML=msg;
+}
 
 /* ============ DICTÉE VOCALE ============ */
 var SRec=window.SpeechRecognition||window.webkitSpeechRecognition,REC=null;
@@ -2450,7 +2786,7 @@ function scFlash(pi){
   buzz(8);
 }
 
-var R={cockpit:renderCockpit,express:renderExpress,flash:renderFlash,qcm:renderQCM,exam:renderExam,schemas:renderSchemas,fiches:renderFiches,auteurs:renderAuteurs};
+var R={cockpit:renderCockpit,express:renderExpress,flash:renderFlash,qcm:renderQCM,exam:renderExam,schemas:renderSchemas,fiches:renderFiches,tabx:renderTabx,auteurs:renderAuteurs};
 var CUR="cockpit";
 function go(t){
   micStop();
