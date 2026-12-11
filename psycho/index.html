@@ -284,6 +284,11 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   cursor:pointer;color:var(--warn);border:1px solid transparent;transition:border-color .2s,color .2s}
 .xatt:hover{border-color:var(--line-strong)}
 .xatt.on{color:var(--ok)}
+.arow{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:12px;
+  border:1px solid transparent;cursor:pointer;transition:border-color .2s,background .2s}
+.arow:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.amk{flex:0 0 auto;font-weight:700;font-family:"Martian Mono",monospace;font-size:15px;line-height:1.5}
+.atxt{flex:1 1 220px;line-height:1.5}
 .xmk{flex:0 0 auto;font-weight:700}
 </style>
 </head>
@@ -329,6 +334,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
     <button class="tabb" data-t="qcm">QCM</button>
     <button class="tabb" data-t="struct">Notions</button>
     <button class="tabb" data-t="listes">Restitution</button>
+    <button class="tabb" data-t="att">Attendus</button>
     <button class="tabb" data-t="exam">Examen blanc</button>
   </div>
   <div id="scrollbar"></div>
@@ -727,6 +733,13 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   <h2>Restitution</h2>
   <p style="color:var(--muted);margin-bottom:18px">Écris la liste de mémoire, vérifie, passe à la suivante. C’est l’exercice qui paie le plus cher au contrôle.</p>
   <div id="lzone"></div>
+</section>
+
+<!-- ============ ATTENDUS DU PROF ============ -->
+<section class="panel" id="p-att">
+  <h2>Attendus</h2>
+  <p style="color:var(--muted);margin-bottom:18px">Les 10 puces de la checklist du CM 5, une par une, dans l’ordre. Tu réponds de mémoire, tu te corriges, et rien ne reste blanc.</p>
+  <div id="azone"></div>
 </section>
 
 <!-- ============ EXAMEN BLANC ============ -->
@@ -1554,7 +1567,7 @@ drawLive(false);
 $("lsw").onclick=function(){LST=1-LST;this.classList.toggle("on",LST===1);drawLive(true)};
 
 /* ================= TABS ================= */
-var TABS=["resume","cours","flash","qcm","struct","listes","exam"];
+var TABS=["resume","cours","flash","qcm","struct","listes","att","exam"];
 function glide(){
   var on=document.querySelector(".tabb.on");if(!on)return;
   var g=$("tabglide");
@@ -1568,6 +1581,7 @@ function goTab(t,scroll){
   glide();
   if(t==="flash")drawF();
   if(t==="qcm"&&!QON)qHome();
+  if(t==="att")aDraw();
   if(t==="exam")xDraw();
   revealScan();
   if(scroll)window.scrollTo({top:document.querySelector(".tabbar").offsetTop-1,behavior:RM?"auto":"smooth"});
@@ -1836,6 +1850,153 @@ function drawQ(){
   };
 })();
 
+
+/* ================= ATTENDUS DU PROF : la checklist, puce par puce ================= */
+var AK="psy_att_v1";
+var AST=null,ACUR=-1;
+try{AST=JSON.parse(localStorage.getItem(AK)||"null")}catch(e){AST=null}
+if(!AST||AST.v!==1||!AST.s||AST.s.length!==EXAM.length){
+  AST={v:1,s:[]};
+  for(var ai0=0;ai0<EXAM.length;ai0++)AST.s.push({a:"",t:null});
+}
+function aSave(){try{localStorage.setItem(AK,JSON.stringify(AST))}catch(e){}}
+function aAuto(i){
+  var q=EXAM[i],v=norm(AST.s[i].a||""),row=[];
+  for(var j=0;j<q.att.length;j++){
+    var ks=q.att[j].k.split("|"),hit=0;
+    for(var m=0;m<ks.length;m++)if(ks[m]&&v.indexOf(norm(ks[m]))>=0){hit=1;break}
+    row.push(hit);
+  }
+  return row;
+}
+function aGot(i){var r=AST.s[i].t;if(!r)return 0;var g=0;for(var z=0;z<r.length;z++)if(r[z])g++;return g}
+function aPc(i){var tt=EXAM[i].att.length;return tt?Math.round(100*aGot(i)/tt):0}
+function aTot(){var g=0,tt=0;for(var i=0;i<EXAM.length;i++){tt+=EXAM[i].att.length;g+=aGot(i)}return{got:g,tot:tt,pc:tt?Math.round(100*g/tt):0}}
+function aDone(){var n=0;for(var i=0;i<EXAM.length;i++)if(AST.s[i].t)n++;return n}
+function aNext(){for(var i=0;i<EXAM.length;i++)if(!AST.s[i].t)return i;return 0}
+function aBand(pc){return pc>=70?"var(--ok)":pc>=45?"var(--hl)":"var(--art)"}
+function aLab(b){return b==="perso"?"personnalité · CM 3 et TD 4":"perceptions de soi · CM 4, CM 5 et TD 5"}
+function aEsc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function aTop(){window.scrollTo({top:document.querySelector(".tabbar").offsetTop-1,behavior:RM?"auto":"smooth"})}
+function aDraw(){if(ACUR>=0)aOne(ACUR);else aHome();}
+
+function aHome(){
+  ACUR=-1;
+  var T=aTot(),nd=aDone();
+  var h='<div class="card hero-card tilt reveal"><div class="glare"></div>'+
+    '<span class="chip src">les 10 puces de la checklist du CM 5</span>'+
+    '<h3 style="margin-top:12px">Répondre à tout ce que le prof attend</h3>'+
+    '<p style="margin-top:10px">Ici, pas de tirage au sort et pas de chrono : tu passes les <em>dix puces</em> dans l’ordre, tu écris ta réponse de mémoire, tu te corriges. L’objectif n’est pas la note, c’est qu’aucun attendu ne reste blanc le 14/12.</p>'+
+    '<div class="xbar" style="position:static;margin-top:18px;top:auto">'+
+    '<span class="mono">'+nd+' / '+EXAM.length+' puces traitées</span>'+
+    '<b style="color:'+(nd?aBand(T.pc):"var(--muted)")+'">'+T.pc+'%</b>'+
+    '<div class="xtrack"><div class="xfill" style="width:'+T.pc+'%"></div></div></div>'+
+    '<p style="margin-top:10px;color:var(--muted);font-size:14px">'+T.got+' attendus couverts sur '+T.tot+'.</p>'+
+    '<div class="fnav" style="justify-content:flex-start;margin-top:16px">'+
+    '<button class="btn pri" id="ago">'+(nd?(nd>=EXAM.length?"Reprendre la puce 1":"Continuer · puce "+(aNext()+1)):"Commencer par la puce 1")+'</button>'+
+    (nd?'<button class="btn" id="arst">Tout remettre à zéro</button>':'')+'</div></div>';
+
+  var BL=[{b:"perso",c:"checklist 1 · CM 3 et TD 4",t:"Personnalité et activité physique"},
+          {b:"pds",c:"checklist 2 · CM 4 et CM 5",t:"Perceptions de soi et activité physique"}];
+  for(var bi=0;bi<BL.length;bi++){
+    h+='<div class="card tilt reveal"><div class="glare"></div><span class="chip plus">'+BL[bi].c+'</span>'+
+       '<h3 style="margin-top:12px">'+BL[bi].t+'</h3>';
+    for(var i=0;i<EXAM.length;i++){
+      if(EXAM[i].b!==BL[bi].b)continue;
+      var st=AST.s[i].t,tt=EXAM[i].att.length,g=aGot(i),pc=aPc(i),col=st?aBand(pc):"var(--muted)";
+      h+='<div class="arow" data-i="'+i+'">'+
+        '<span class="amk" style="color:'+col+'">'+(st?(pc>=70?"✓":pc>=45?"~":"✗"):"○")+'</span>'+
+        '<span class="atxt">'+EXAM[i].q+'</span>'+
+        '<span class="mono" style="flex:0 0 auto;color:'+col+'">'+(st?(g+" / "+tt):(tt+" attendus"))+'</span></div>';
+    }
+    h+='</div>';
+  }
+
+  if(nd){
+    var miss='';
+    for(var i2=0;i2<EXAM.length;i2++){
+      var r=AST.s[i2].t;if(!r)continue;
+      var sub='';
+      for(var j2=0;j2<r.length;j2++)if(!r[j2])sub+='<li>'+EXAM[i2].att[j2].l+'</li>';
+      if(sub)miss+='<p style="margin:16px 0 4px"><span class="chip rev">puce '+(i2+1)+' · '+aLab(EXAM[i2].b)+'</span></p><ul>'+sub+'</ul>';
+    }
+    h+='<div class="card tilt reveal"><div class="glare"></div><h3>Ce qu’il te reste à savoir dire</h3>'+
+       (miss?'<p>Les attendus que tes réponses n’ont pas couverts. Tant qu’il y a des lignes ici, il reste du travail.</p>'+miss
+            :'<p>Rien. Tu as couvert tous les attendus des puces que tu as traitées. Passe les puces restantes, puis va te mesurer sur l’<em>Examen blanc</em>.</p>')+
+       '</div>';
+  }
+
+  $("azone").innerHTML=h;
+  $("ago").onclick=function(){aOne(aDone()>=EXAM.length?0:aNext());aTop()};
+  if($("arst"))$("arst").onclick=function(){
+    if(!confirm("Effacer tes réponses et tes corrections sur les 10 puces ?"))return;
+    AST={v:1,s:[]};
+    for(var z=0;z<EXAM.length;z++)AST.s.push({a:"",t:null});
+    aSave();aHome();
+  };
+  $("azone").onclick=function(e){
+    var r=e.target.closest(".arow");if(!r)return;
+    aOne(+r.getAttribute("data-i"));aTop();
+  };
+  revealScan();
+}
+
+function aOne(i){
+  ACUR=i;
+  var q=EXAM[i],st=AST.s[i],tt=q.att.length,g=aGot(i),pc=aPc(i);
+  var h='<div class="xbar"><span class="mono">puce '+(i+1)+' / '+EXAM.length+'</span>'+
+    '<b style="color:'+(st.t?aBand(pc):"var(--muted)")+'">'+(st.t?(g+" / "+tt):"–")+'</b>'+
+    '<div class="xtrack"><div class="xfill" style="width:'+(st.t?pc:0)+'%"></div></div>'+
+    '<button class="btn" id="aback" style="padding:8px 16px">La liste</button></div>';
+  h+='<div class="card">'+
+    '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">'+
+    '<span class="mono">'+aLab(q.b)+'</span><span class="mono" id="aw">0 mots</span></div>'+
+    '<h3 style="margin:12px 0 14px;text-transform:none;font-family:\'Atkinson Hyperlegible\',sans-serif;font-weight:700;font-size:19px;line-height:1.4">'+q.q+'</h3>'+
+    '<textarea id="ata" style="min-height:220px" placeholder="Écris ta réponse de mémoire, comme sur la copie…"></textarea>'+
+    '<div class="fnav" style="justify-content:flex-start;margin-top:14px">'+
+    '<button class="btn pri" id="acheck">'+(st.t?"Re-corriger":"Corriger ma réponse")+'</button>'+
+    (st.t?'':'<button class="btn" id="ashow">Voir les attendus</button>')+'</div></div>';
+  if(st.t){
+    h+='<div class="card">'+
+      '<p style="margin:0 0 6px"><span class="chip src">trame conseillée</span></p>'+
+      '<p style="color:var(--muted)">'+q.pl+'</p>'+
+      '<p style="margin:18px 0 8px"><span class="chip plus">attendus · clique une ligne pour la compter</span></p>';
+    for(var j=0;j<tt;j++)
+      h+='<div class="xatt'+(st.t[j]?" on":"")+'" data-a="'+j+'"><span class="xmk">'+(st.t[j]?"✓":"✗")+'</span><span>'+q.att[j].l+'</span></div>';
+    h+='<p style="margin:16px 0 0;color:var(--muted);font-size:14px">La détection est automatique et grossière : si tu as dit la chose autrement, clique sur la ligne pour la compter. C’est toi qui juges ta copie.</p></div>';
+  }
+  h+='<div class="fnav" style="justify-content:center;margin:22px 0">'+
+    (i>0?'<button class="btn" id="aprev">← Puce '+i+'</button>':'')+
+    '<button class="btn" id="aback2">La liste</button>'+
+    (i<EXAM.length-1?'<button class="btn pri" id="anext">Puce '+(i+2)+' →</button>'
+                    :'<button class="btn pri" id="aback3">Fin de la checklist</button>')+'</div>';
+  $("azone").innerHTML=h;
+
+  var ta=$("ata");
+  ta.value=st.a||"";
+  $("aw").textContent=xWords(ta.value)+" mots";
+  ta.oninput=function(){st.a=ta.value;$("aw").textContent=xWords(ta.value)+" mots";aSave()};
+  function fix(){st.t=aAuto(i);aSave();aOne(i)}
+  $("acheck").onclick=fix;
+  if($("ashow"))$("ashow").onclick=fix;
+  $("aback").onclick=function(){aHome();aTop()};
+  $("aback2").onclick=function(){aHome();aTop()};
+  if($("aback3"))$("aback3").onclick=function(){aHome();aTop()};
+  if($("aprev"))$("aprev").onclick=function(){aOne(i-1);aTop()};
+  if($("anext"))$("anext").onclick=function(){aOne(i+1);aTop()};
+  $("azone").onclick=function(e){
+    var r=e.target.closest(".xatt");if(!r)return;
+    var ai=+r.getAttribute("data-a");
+    st.t[ai]=st.t[ai]?0:1;
+    r.classList.toggle("on",!!st.t[ai]);
+    r.querySelector(".xmk").textContent=st.t[ai]?"✓":"✗";
+    var gg=aGot(i),pp=aPc(i),b=document.querySelector(".xbar b");
+    if(b){b.textContent=gg+" / "+tt;b.style.color=aBand(pp)}
+    var f=document.querySelector(".xbar .xfill");if(f)f.style.width=pp+"%";
+    aSave();
+  };
+  revealScan();
+}
 
 /* ================= EXAMEN BLANC ================= */
 var XK="psy_exam_v1";
