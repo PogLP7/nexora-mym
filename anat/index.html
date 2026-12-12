@@ -1861,7 +1861,7 @@ var CMS=[
 function cmCount(c){var n=0,i;for(i=0;i<QCM.length;i++)if(c==="all"||QCM[i].cm===+c)n++;return n}
 function qcmBar(){
   var h='<div class="segs" id="segcm"><button class="seg'+(S.cm==="all"?" on":"")+'" data-cm="all">Tout ('+QCM.length+')</button>';
-  for(var i=1;i<=CMS.length;i++)h+='<button class="seg'+(S.cm===String(i)?" on":"")+'" data-cm="'+i+'">'+(CMS[i-1].n==="TD"?"Les TD":"CM "+i)+' ('+cmCount(i)+')</button>';
+  for(var i=1;i<=CMS.length;i++){if(!cmCount(i))continue;h+='<button class="seg'+(S.cm===String(i)?" on":"")+'" data-cm="'+i+'">'+(CMS[i-1].n==="TD"?"Les TD":"CM "+i)+' ('+cmCount(i)+')</button>';}
   h+='</div>';
   if(S.cm!=="all")h+='<div class="cmhint">'+CMS[+S.cm-1].t+'</div>';
   return h;
