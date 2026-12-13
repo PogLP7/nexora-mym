@@ -93,6 +93,13 @@ table.tx td:first-child{text-align:left;padding:8px 9px;background:var(--bg2);po
 .chk input{width:17px;height:17px;margin-top:2px;accent-color:var(--acc);cursor:pointer;flex:0 0 auto}
 .chk.done{color:var(--mut);text-decoration:line-through}
 /* C4 */
+.zn{cursor:pointer;fill:#232c23;stroke:#53634f;stroke-width:1;transition:fill .15s}
+.zn:hover{fill:#33412f}
+.zn.ok{fill:rgba(143,217,58,.5);stroke:var(--acc)}
+.zn.ko{fill:rgba(255,107,107,.5);stroke:var(--bad)}
+.svgbox{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:12px}
+.ask{font-size:17px;font-weight:800;margin:14px 0 2px}
+.ask em{color:var(--acc);font-style:normal}
 .qa{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px;background:var(--bg2)}
 .qa .qq{font-weight:700;font-size:14.5px}
 .qa .ra{display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:14px;color:var(--txt)}
@@ -114,6 +121,7 @@ footer{text-align:center;color:var(--mut);font-family:var(--fm);font-size:10.5px
     <button data-t="home" class="on">Cockpit</button>
     <button data-t="c2">1 · Faire bouger</button>
     <button data-t="c3">2 · Analyser</button>
+    <button data-t="c5">3 · Placer</button>
     <button data-t="c4">Par cœur</button>
   </nav>
 </div></header>
@@ -122,6 +130,7 @@ footer{text-align:center;color:var(--mut);font-family:var(--fm);font-size:10.5px
   <section class="panel on" id="p-home"></section>
   <section class="panel" id="p-c2"></section>
   <section class="panel" id="p-c3"></section>
+  <section class="panel" id="p-c5"></section>
   <section class="panel" id="p-c4"></section>
   <footer>Contrôle terminal · lundi 14/12 · 9h15 · salle S 009 · 1 h · coef 0,6</footer>
 </main>
@@ -130,6 +139,7 @@ footer{text-align:center;color:var(--mut);font-family:var(--fm);font-size:10.5px
   <button data-t="home" class="on"><span class="ic">◉</span>Cockpit</button>
   <button data-t="c2"><span class="ic">①</span>Bouger</button>
   <button data-t="c3"><span class="ic">②</span>Analyser</button>
+  <button data-t="c5"><span class="ic">③</span>Placer</button>
   <button data-t="c4"><span class="ic">★</span>Par cœur</button>
 </div>
 
@@ -307,7 +317,7 @@ var COEUR=[{"q": "Les 4 muscles de la coiffe des rotateurs et leur action", "a":
 
 /* ============================ ÉTAT ============================ */
 var KEY="anat24_v1";
-var S={tab:"home",c1:{},c2:{},c3:{},c4:{},mi:0,reg:"all"};
+var S={tab:"home",c1:{},c2:{},c3:{},c4:{},c5:{},mi:0,reg:"all"};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
@@ -324,12 +334,14 @@ function tick(){
 /* ============================ PROGRESSION ============================ */
 function pc2(){var t=0,i;for(i=0;i<TABX.length;i++){var b=S.c2[TABX[i].id]||0;t+=Math.min(1,b/16)}return TABX.length?t/TABX.length:0}
 function pc3(){var tot=0,ok=0,i,j;for(i=0;i<GESTES.length;i++){var g=GESTES[i];for(j=0;j<g.att.length;j++){tot++;if((S.c3[g.id]||{})[j])ok++}}return tot?ok/tot:0}
+function pc5(){var n=0,t=0,i,j;for(i=0;i<SCHX.length;i++)for(j=0;j<SCHX[i].z.length;j++){t++;if(S.c5[SCHX[i].id+":"+SCHX[i].z[j].k])n++}return t?n/t:0}
 function pc4(){var n=0,i;for(i=0;i<COEUR.length;i++)if(S.c4[i]===2)n++;return COEUR.length?n/COEUR.length:0}
 
 /* ============================ COCKPIT ============================ */
 var GOALS=[
  {t:"1 · Faire bouger",k:"c2",f:pc2,s:"Qui est principal, qui est accessoire, à chaque articulation. Le format des TD, et les noms des muscles au passage."},
  {t:"2 · Analyser",k:"c3",f:pc3,s:"Un geste → les mouvements, les muscles, le régime de contraction."},
+ {t:"3 · Placer",k:"c5",f:pc5,s:"Des schémas à remplir : l’omoplate, et les six mouvements."},
  {t:"★ Par cœur",k:"c4",f:pc4,s:"ASIA, plexus, coiffe, EMG. Du bachotage pur qui rapporte en QCM."}
 ];
 function renderHome(){
@@ -506,6 +518,88 @@ function renderC3(){
   };
 }
 
+
+/* ============================ 3 · PLACER ============================ */
+var SCHX=[
+ {id:"scap",t:"L’omoplate et ses muscles",h:"Le nom dit l’adresse : supra = au-dessus de l’épine, infra = en dessous.",
+  svg:'<svg viewBox="0 0 460 244" width="100%" style="max-height:330px"><polygon points="40,30 200,30 112,190" fill="#19201a" stroke="#3b473b" stroke-width="1"/><g data-z="supra"><polygon class="zn" points="42,33 198,33 188,52 50,52"/></g><rect x="52" y="54" width="132" height="12" rx="3" fill="#2f3a2f" stroke="#4a564a" stroke-width="1"/><text x="118" y="64" text-anchor="middle" fill="#8c9a8c" font-size="10" font-family="monospace">ÉPINE</text><g data-z="infra"><polygon class="zn" points="59,70 177,70 150,118 81,118"/></g><g data-z="petit"><ellipse class="zn" cx="115" cy="132" rx="26" ry="8"/></g><g data-z="grand"><ellipse class="zn" cx="114" cy="155" rx="16" ry="7"/></g><text x="112" y="215" text-anchor="middle" fill="#8c9a8c" font-size="12">vu de derrière</text><g data-z="subsc"><polygon class="zn" points="280,30 440,30 352,190"/></g><text x="360" y="215" text-anchor="middle" fill="#8c9a8c" font-size="12">vue de devant, face cachée</text></svg>',
+  z:[{k:"supra",n:"le supra-épineux",a:"abduction, il lève le bras"},
+     {k:"infra",n:"l’infra-épineux",a:"rotation externe"},
+     {k:"petit",n:"le petit rond",a:"rotation externe, collé sous l’infra-épineux"},
+     {k:"grand",n:"le grand rond",a:"extension et adduction"},
+     {k:"subsc",n:"le subscapulaire",a:"rotation interne, sur la face cachée"}]},
+ {id:"mvt",t:"Les six mouvements de l’épaule",h:"La flèche verte donne le sens du mouvement.",
+  svg:'<svg viewBox="0 0 680 480" width="100%"><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g data-z="flexion"><rect class="zn" x="40" y="50" width="190" height="190" rx="12"/><circle cx="135" cy="90" r="11" fill="#232c23" stroke="#53634f" stroke-width="1"/><rect x="119" y="104" width="32" height="56" rx="7" fill="#232c23" stroke="#53634f" stroke-width="1"/><line x1="127" y1="160" x2="125" y2="186" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="143" y1="160" x2="145" y2="186" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="135" y1="112" x2="139" y2="158" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round" opacity=".3" stroke-dasharray="4 4"/><line x1="135" y1="112" x2="174" y2="80" stroke="#c8f45c" stroke-width="3.5" stroke-linecap="round"/><path d="M152 150 Q 184 128 180 90" fill="none" stroke="#c8f45c" stroke-width="1.5" marker-end="url(#ar2)"/></g><g data-z="extension"><rect class="zn" x="245" y="50" width="190" height="190" rx="12"/><circle cx="340" cy="90" r="11" fill="#232c23" stroke="#53634f" stroke-width="1"/><rect x="324" y="104" width="32" height="56" rx="7" fill="#232c23" stroke="#53634f" stroke-width="1"/><line x1="332" y1="160" x2="330" y2="186" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="348" y1="160" x2="350" y2="186" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="340" y1="112" x2="344" y2="158" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round" opacity=".3" stroke-dasharray="4 4"/><line x1="340" y1="112" x2="300" y2="140" stroke="#c8f45c" stroke-width="3.5" stroke-linecap="round"/><path d="M352 168 Q 320 178 300 158" fill="none" stroke="#c8f45c" stroke-width="1.5" marker-end="url(#ar2)"/></g><g data-z="abduction"><rect class="zn" x="450" y="50" width="190" height="190" rx="12"/><circle cx="545" cy="90" r="11" fill="#232c23" stroke="#53634f" stroke-width="1"/><rect x="529" y="104" width="32" height="56" rx="7" fill="#232c23" stroke="#53634f" stroke-width="1"/><line x1="537" y1="160" x2="535" y2="186" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="553" y1="160" x2="555" y2="186" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="529" y1="112" x2="519" y2="158" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="561" y1="112" x2="566" y2="158" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round" opacity=".3" stroke-dasharray="4 4"/><line x1="561" y1="112" x2="612" y2="98" stroke="#c8f45c" stroke-width="3.5" stroke-linecap="round"/><path d="M576 152 Q 606 142 612 110" fill="none" stroke="#c8f45c" stroke-width="1.5" marker-end="url(#ar2)"/></g><g data-z="adduction"><rect class="zn" x="40" y="280" width="190" height="190" rx="12"/><circle cx="135" cy="320" r="11" fill="#232c23" stroke="#53634f" stroke-width="1"/><rect x="119" y="334" width="32" height="56" rx="7" fill="#232c23" stroke="#53634f" stroke-width="1"/><line x1="127" y1="390" x2="125" y2="416" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="143" y1="390" x2="145" y2="416" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="119" y1="342" x2="109" y2="388" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="151" y1="342" x2="202" y2="328" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round" opacity=".3" stroke-dasharray="4 4"/><line x1="151" y1="342" x2="158" y2="388" stroke="#c8f45c" stroke-width="3.5" stroke-linecap="round"/><path d="M200 340 Q 192 376 170 390" fill="none" stroke="#c8f45c" stroke-width="1.5" marker-end="url(#ar2)"/></g><g data-z="rotint"><rect class="zn" x="245" y="280" width="190" height="190" rx="12"/><circle cx="340" cy="320" r="11" fill="#232c23" stroke="#53634f" stroke-width="1"/><rect x="324" y="334" width="32" height="56" rx="7" fill="#232c23" stroke="#53634f" stroke-width="1"/><line x1="332" y1="390" x2="330" y2="416" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="348" y1="390" x2="350" y2="416" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="324" y1="342" x2="314" y2="388" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="356" y1="342" x2="358" y2="378" stroke="#c8f45c" stroke-width="3.5" stroke-linecap="round"/><line x1="358" y1="378" x2="382" y2="394" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round" opacity=".3" stroke-dasharray="4 4"/><line x1="358" y1="378" x2="312" y2="372" stroke="#c8f45c" stroke-width="3.5" stroke-linecap="round"/><path d="M378 404 Q 344 410 316 392" fill="none" stroke="#c8f45c" stroke-width="1.5" marker-end="url(#ar2)"/></g><g data-z="rotext"><rect class="zn" x="450" y="280" width="190" height="190" rx="12"/><circle cx="545" cy="320" r="11" fill="#232c23" stroke="#53634f" stroke-width="1"/><rect x="529" y="334" width="32" height="56" rx="7" fill="#232c23" stroke="#53634f" stroke-width="1"/><line x1="537" y1="390" x2="535" y2="416" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="553" y1="390" x2="555" y2="416" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="529" y1="342" x2="519" y2="388" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round"/><line x1="561" y1="342" x2="563" y2="378" stroke="#c8f45c" stroke-width="3.5" stroke-linecap="round"/><line x1="563" y1="378" x2="587" y2="394" stroke="#8c9a8c" stroke-width="3" stroke-linecap="round" opacity=".3" stroke-dasharray="4 4"/><line x1="563" y1="378" x2="614" y2="372" stroke="#c8f45c" stroke-width="3.5" stroke-linecap="round"/><path d="M590 404 Q 614 398 616 384" fill="none" stroke="#c8f45c" stroke-width="1.5" marker-end="url(#ar2)"/></g></svg>',
+  z:[{k:"flexion",n:"la flexion",a:"le bras part vers l’avant"},
+     {k:"extension",n:"l’extension",a:"le bras part vers l’arrière"},
+     {k:"abduction",n:"l’abduction",a:"le bras s’éloigne du corps"},
+     {k:"adduction",n:"l’adduction",a:"le bras revient au corps"},
+     {k:"rotint",n:"la rotation interne",a:"la main va vers le ventre"},
+     {k:"rotext",n:"la rotation externe",a:"la main va vers l’extérieur"}]}
+];
+var SXI=0,SQ=null,SMSG="";
+function schFound(sc,k){return !!S.c5[sc.id+":"+k]}
+function schBuild(){
+  var sc=SCHX[SXI],q=[],i;
+  for(i=0;i<sc.z.length;i++)if(!schFound(sc,sc.z[i].k))q.push(sc.z[i].k);
+  for(i=q.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=q[i];q[i]=q[j];q[j]=t}
+  SQ=q;
+}
+function schName(sc,k){for(var i=0;i<sc.z.length;i++)if(sc.z[i].k===k)return sc.z[i];return null}
+function renderC5(){
+  var sc=SCHX[SXI],i;
+  if(!SQ)schBuild();
+  var tot=sc.z.length,got=0;
+  for(i=0;i<sc.z.length;i++)if(schFound(sc,sc.z[i].k))got++;
+  var h='<h1>3 · Placer</h1><p class="sub">Des schémas à remplir, comme à l’épreuve. On te donne le nom, tu cliques l’endroit.</p>';
+  h+='<div class="chips">';
+  for(i=0;i<SCHX.length;i++)h+='<button class="chip'+(i===SXI?" on":"")+'" data-s2="'+i+'">'+esc(SCHX[i].t)+'</button>';
+  h+='</div>';
+  h+='<div class="ok" style="margin-top:12px">'+sc.h+'</div>';
+  if(SQ.length){
+    var cur=schName(sc,SQ[0]);
+    h+='<div class="ask">Clique sur <em>'+cur.n+'</em></div>';
+    h+='<div class="pct">'+got+' / '+tot+' placés</div>';
+  }else{
+    h+='<div class="ask">Terminé, <em>'+tot+' / '+tot+'</em></div>';
+    h+='<div class="pct">Tu peux recommencer, les positions ne changent pas mais l’ordre si.</div>';
+  }
+  h+='<div class="svgbox">'+sc.svg+'</div>';
+  if(SMSG)h+='<div class="warn" style="margin-top:12px">'+SMSG+'</div>';
+  h+='<div class="row" style="margin-top:12px"><button class="btn" id="srz">Recommencer</button></div>';
+  $("p-c5").innerHTML=h;
+  var zs=$("p-c5").querySelectorAll("[data-z]");
+  for(i=0;i<zs.length;i++){
+    var k=zs[i].getAttribute("data-z"),sh=zs[i].querySelector(".zn");
+    if(sh&&schFound(sc,k))sh.className.baseVal="zn ok";
+    zs[i].onclick=function(){schClick(this.getAttribute("data-z"))};
+  }
+  var cs=$("p-c5").querySelectorAll("[data-s2]");
+  for(i=0;i<cs.length;i++)cs[i].onclick=function(){SXI=+this.getAttribute("data-s2");SQ=null;SMSG="";renderC5()};
+  $("srz").onclick=function(){
+    var sc2=SCHX[SXI];
+    for(var j=0;j<sc2.z.length;j++)delete S.c5[sc2.id+":"+sc2.z[j].k];
+    SQ=null;SMSG="";save();renderC5();renderHome();
+  };
+}
+function schClick(k){
+  var sc=SCHX[SXI];
+  if(!SQ||!SQ.length)return;
+  var target=SQ[0];
+  if(k===target){
+    S.c5[sc.id+":"+k]=1;SQ.shift();
+    var z=schName(sc,k);
+    SMSG='<b>Oui.</b> '+z.n.charAt(0).toUpperCase()+z.n.slice(1)+' · '+z.a;
+    save();renderC5();renderHome();
+  }else{
+    var z2=schName(sc,k),z3=schName(sc,target);
+    SMSG='<b>Non, ça c’est '+z2.n+'</b> ('+z2.a+'). On cherche '+z3.n+'.';
+    renderC5();
+    var el=$("p-c5").querySelector('[data-z="'+k+'"] .zn');
+    if(el){el.className.baseVal="zn ko";setTimeout(function(){if(el)el.className.baseVal="zn"},900)}
+  }
+}
+
 /* ============================ ★ PAR CŒUR ============================ */
 function renderC4(){
   var done=0,i;for(i=0;i<COEUR.length;i++)if(S.c4[i]===2)done++;
@@ -528,7 +622,7 @@ function renderC4(){
 }
 
 /* ============================ NAVIGATION ============================ */
-var R={home:renderHome,c2:renderC2,c3:renderC3,c4:renderC4};
+var R={home:renderHome,c2:renderC2,c3:renderC3,c5:renderC5,c4:renderC4};
 function go(t){
   if(!R[t])t="home";
   S.tab=t;save();
@@ -542,7 +636,7 @@ function go(t){
 (function(){
   var bs=document.querySelectorAll("[data-t]");
   for(var i=0;i<bs.length;i++)bs[i].onclick=function(){go(this.getAttribute("data-t"))};
-  renderHome();renderC2();renderC3();renderC4();
+  renderHome();renderC2();renderC3();renderC5();renderC4();
   go(S.tab||"home");
   tick();setInterval(tick,30000);
 })();
