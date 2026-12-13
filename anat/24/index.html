@@ -317,7 +317,7 @@ var COEUR=[{"q": "Les 4 muscles de la coiffe des rotateurs et leur action", "a":
 
 /* ============================ ÉTAT ============================ */
 var KEY="anat24_v1";
-var S={tab:"home",c1:{},c2:{},c3:{},c4:{},c5:{},mi:0,reg:"all"};
+var S={tab:"home",c1:{},c2:{},c3:{},c4:{},c5:{},mi:0,reg:"all",po:true};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
@@ -395,7 +395,8 @@ function renderC2(){
   h+='<div class="row" style="margin:13px 0 0"><button class="btn'+(TXMODE==="etude"?" pri":"")+'" data-m="etude">Étude</button>'+
      '<button class="btn'+(TXMODE==="listes"?" pri":"")+'" data-m="listes">Par mouvement</button>'+
      '<button class="btn'+(TXMODE==="test"?" pri":"")+'" data-m="test">Test</button>'+
-     '<span style="color:var(--mut);font-size:12.5px;flex:1;min-width:160px">'+(TXMODE==="etude"?"Tu lis la grille remplie.":TXMODE==="listes"?"Six listes courtes à réciter, au lieu d’un tableau.":"Tu remplis, puis tu corriges.")+'</span></div>';
+     (TXMODE==="test"?'<button class="btn'+(S.po!==false?" pri":"")+'" id="tpo">'+(S.po!==false?"◆ P seulement":"P et A")+'</button>':"")+
+     '<span style="color:var(--mut);font-size:12.5px;flex:1;min-width:160px">'+(TXMODE==="etude"?"Tu lis la grille remplie.":TXMODE==="listes"?"Six listes courtes à réciter, au lieu d’un tableau.":S.po!==false?"Seuls les P comptent. Les A sont ignorés.":"Tout compte, P et A.")+'</span></div>';
   h+='<div class="card" style="margin-top:12px;padding:12px 14px"><div class="lbl">'+esc(t.j)+'</div><div style="font-weight:800;margin-top:5px">'+esc(t.t)+'</div><div style="color:var(--mut);font-size:12px;margin-top:4px">'+esc(t.src)+'</div></div>';
   if(TXMODE==="listes"){
     h+='<div class="ok" style="margin-top:12px">Un tableau de '+t.rows.length+' lignes sur '+t.cols.length+' colonnes, ça ne s’apprend pas. Six listes de trois, oui. Récite-les à voix haute, colonne par colonne, puis passe au test.</div>';
@@ -430,9 +431,13 @@ function renderC2(){
       if(TXMODE==="etude"){
         h+='<td><span class="txc '+(good==="P"?"p":good==="A"?"a":"")+'" style="display:block;line-height:36px">'+(good||"·")+'</span></td>';
       }else if(TXSHOW){
+        if(S.po!==false&&good==="A"&&mine!=="P"){
+          h+='<td><span class="txc" style="display:block;line-height:36px;font-size:11px;opacity:.3">A</span></td>';
+        }else{
         var cl=mine===good&&good?"p":(!mine&&!good?"":(mine&&mine!==good?"ko":"mis"));
         var lab=mine||"·";if(mine!==good)lab=(mine||"·")+" → "+(good||"·");
         h+='<td><span class="txc '+cl+'" style="display:block;line-height:36px;font-size:11.5px">'+lab+'</span></td>';
+        }
       }else{
         h+='<td><button class="txc '+(mine==="P"?"p":mine==="A"?"a":"")+'" data-r="'+r+'" data-c="'+c+'">'+(mine||"·")+'</button></td>';
       }
@@ -451,6 +456,7 @@ function renderC2(){
     var tot=0,ok=0,ko=0;
     for(r=0;r<t.rows.length;r++)for(c=0;c<t.rows[r].v.length;c++){
       var g2=t.rows[r].v[c],m2=TXANS[txKey(TXI,r,c)]||"";
+      if(S.po!==false&&g2==="A")continue;
       if(g2)tot++;
       if(g2&&m2===g2)ok++;
       if(!g2&&m2)ko++;
@@ -458,7 +464,7 @@ function renderC2(){
     var n20=Math.max(0,Math.round((ok-ko)/tot*200)/10);
     if(!S.c2[t.id]||n20>S.c2[t.id]){S.c2[t.id]=n20;save();renderHome()}
     h+='<div class="card" style="text-align:center;margin-top:13px"><div class="score">'+String(n20).replace(".",",")+' / 20</div>'+
-       '<div class="pct">'+ok+' case'+(ok>1?"s":"")+' juste'+(ok>1?"s":"")+' sur '+tot+' à remplir'+(ko?' · '+ko+' faux positif'+(ko>1?"s":""):"")+'</div>'+
+       '<div class="pct">'+ok+' case'+(ok>1?"s":"")+' juste'+(ok>1?"s":"")+' sur '+tot+(S.po!==false?" principaux":" à remplir")+(ko?' · '+ko+' faux positif'+(ko>1?"s":""):"")+'</div>'+
        '<div class="row" style="justify-content:center;margin-top:13px"><button class="btn" id="trv">Revoir en étude</button><button class="btn pri" id="trt">Refaire</button></div></div>';
   }
   if(TXMU){var mi=muscInfo(TXMU);if(mi)h+='<div class="card mcard"><div class="lbl">Dictionnaire · clique un autre nom pour changer</div><div style="font-weight:800;font-size:16px;margin:6px 0 2px">'+esc(mi.n)+'</div><div style="color:var(--mut);font-size:12.5px;margin-bottom:9px">'+esc(mi.d)+'</div><p style="margin:0 0 7px"><b style="color:var(--acc)">Action</b> · '+esc(mi.o)+'</p><p style="margin:0"><b style="color:var(--acc)">Détail</b> · '+esc(mi.i)+'</p><div class="row" style="margin-top:11px"><button class="btn sm" id="mclose">Fermer</button></div></div>';}
@@ -478,6 +484,7 @@ function renderC2(){
   };
   if($("tli"))$("tli").onclick=function(){TXMODE="listes";renderC2()};
   if($("tot"))$("tot").onclick=function(){TXMODE="test";TXSHOW=false;renderC2()};
+  if($("tpo"))$("tpo").onclick=function(){S.po=(S.po===false);save();renderC2()};
   if($("tck"))$("tck").onclick=function(){TXSHOW=true;renderC2()};
   if($("trz"))$("trz").onclick=function(){TXANS={};renderC2()};
   if($("trv"))$("trv").onclick=function(){TXMODE="etude";TXSHOW=false;renderC2()};
