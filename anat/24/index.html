@@ -78,6 +78,9 @@ table.tx td:first-child{text-align:left;padding:8px 9px;background:var(--bg2);po
 .txc.a{background:rgba(143,217,58,.1);color:var(--acc2)}
 .txc.ko{background:rgba(255,107,107,.17);color:var(--bad)}
 .txc.mis{background:rgba(255,184,92,.14);color:var(--warn)}
+.mlink{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.mlink:hover{color:var(--acc)}
+.mcard{margin-top:12px;border-color:var(--line2)}
 .txnote{font-size:12px;color:var(--mut);padding:7px 9px;border-top:1px dashed var(--line2)}
 .score{font-size:30px;font-weight:800}
 /* C3 gestes */
@@ -109,16 +112,14 @@ footer{text-align:center;color:var(--mut);font-family:var(--fm);font-size:10.5px
   <div class="hrow"><div class="logo">SALLE <span>24 H</span></div><div class="cd" id="cd"></div></div>
   <nav id="nav">
     <button data-t="home" class="on">Cockpit</button>
-    <button data-t="c1">1 · Nommer</button>
-    <button data-t="c2">2 · Faire bouger</button>
-    <button data-t="c3">3 · Analyser</button>
+    <button data-t="c2">1 · Faire bouger</button>
+    <button data-t="c3">2 · Analyser</button>
     <button data-t="c4">Par cœur</button>
   </nav>
 </div></header>
 
 <main class="wrap">
   <section class="panel on" id="p-home"></section>
-  <section class="panel" id="p-c1"></section>
   <section class="panel" id="p-c2"></section>
   <section class="panel" id="p-c3"></section>
   <section class="panel" id="p-c4"></section>
@@ -127,9 +128,8 @@ footer{text-align:center;color:var(--mut);font-family:var(--fm);font-size:10.5px
 
 <div class="tabbar" id="tabbar">
   <button data-t="home" class="on"><span class="ic">◉</span>Cockpit</button>
-  <button data-t="c1"><span class="ic">①</span>Nommer</button>
-  <button data-t="c2"><span class="ic">②</span>Bouger</button>
-  <button data-t="c3"><span class="ic">③</span>Analyser</button>
+  <button data-t="c2"><span class="ic">①</span>Bouger</button>
+  <button data-t="c3"><span class="ic">②</span>Analyser</button>
   <button data-t="c4"><span class="ic">★</span>Par cœur</button>
 </div>
 
@@ -322,16 +322,14 @@ function tick(){
 }
 
 /* ============================ PROGRESSION ============================ */
-function pc1(){var n=0,i;for(i=0;i<MUSC.length;i++)if(S.c1[MUSC[i].n]===2)n++;return MUSC.length?n/MUSC.length:0}
 function pc2(){var t=0,i;for(i=0;i<TABX.length;i++){var b=S.c2[TABX[i].id]||0;t+=Math.min(1,b/16)}return TABX.length?t/TABX.length:0}
 function pc3(){var tot=0,ok=0,i,j;for(i=0;i<GESTES.length;i++){var g=GESTES[i];for(j=0;j<g.att.length;j++){tot++;if((S.c3[g.id]||{})[j])ok++}}return tot?ok/tot:0}
 function pc4(){var n=0,i;for(i=0;i<COEUR.length;i++)if(S.c4[i]===2)n++;return COEUR.length?n/COEUR.length:0}
 
 /* ============================ COCKPIT ============================ */
 var GOALS=[
- {t:"1 · Nommer",k:"c1",f:pc1,s:"Les muscles du programme : action, composition, insertions. Diapos 96 à 205."},
- {t:"2 · Faire bouger",k:"c2",f:pc2,s:"Qui est principal, qui est accessoire, à chaque articulation. Le format des TD."},
- {t:"3 · Analyser",k:"c3",f:pc3,s:"Un geste → les mouvements, les muscles, le régime de contraction."},
+ {t:"1 · Faire bouger",k:"c2",f:pc2,s:"Qui est principal, qui est accessoire, à chaque articulation. Le format des TD, et les noms des muscles au passage."},
+ {t:"2 · Analyser",k:"c3",f:pc3,s:"Un geste → les mouvements, les muscles, le régime de contraction."},
  {t:"★ Par cœur",k:"c4",f:pc4,s:"ASIA, plexus, coiffe, EMG. Du bachotage pur qui rapporte en QCM."}
 ];
 function renderHome(){
@@ -339,7 +337,7 @@ function renderHome(){
   var ms=EXAM_DATE-new Date(),hh=Math.max(0,Math.floor(ms/3600000));
   var h='<div class="hero"><div class="lbl">Contrôle terminal · lundi 14 décembre · 9h15 · S 009</div>'+
    '<div class="big" style="margin-top:9px">Trois choses à savoir <em>faire</em>.<br>Pas un chapitre à relire.</div>'+
-   '<p class="sub" style="margin:12px 0 0">La diapo 5 annonce les compétences évaluées : nommer les muscles, connaître les mouvements qu’ils favorisent, et déterminer les muscles sollicités dans une activité avec leur mode de contraction. Cette app ne contient que ça.</p>'+
+   '<p class="sub" style="margin:12px 0 0">La diapo 5 annonce trois compétences : nommer les muscles, connaître les mouvements qu’ils favorisent, et déterminer les muscles sollicités dans une activité avec leur mode de contraction. La première ne se révise pas à part : les grilles nomment les muscles en face de ce qu’ils font. Clique un nom dans une grille pour ses insertions.</p>'+
    '<div class="bar" style="margin-top:16px"><i style="width:'+Math.round(g*100)+'%"></i></div>'+
    '<div class="pct">prêt à '+Math.round(g*100)+' % · il reste '+hh+' h</div></div>';
   h+='<div class="goal">';
@@ -353,51 +351,25 @@ function renderHome(){
    '<h2 style="margin:8px 0 10px">Si tu ne fais qu’une chose</h2>'+
    '<p style="margin:0 0 10px">Commence par <b>2 · Faire bouger</b>. C’est la grille de la prof, c’est le format de tes TD, et c’est ce qui se transforme directement en points sur un schéma à remplir ou une question à trou.</p>'+
    '<p style="margin:0 0 10px">Puis <b>3 · Analyser</b> : six gestes, six corrigés. La troisième compétence est celle que personne ne révise.</p>'+
-   '<p style="margin:0">Garde <b>1 · Nommer</b> pour les temps morts, et <b>★ Par cœur</b> pour ce soir, ça rentre vite et ça ressort intact.</p></div>';
+   '<p style="margin:0">Garde <b>★ Par cœur</b> pour ce soir, ça rentre vite et ça ressort intact. Et si un nom de muscle ne t’évoque rien dans une grille, <b>clique dessus</b> : ses insertions s’ouvrent sous le tableau, tu lis trente secondes et tu continues.</p></div>';
   h+='<div class="warn"><b>Ce que l’app ne contient pas</b> : les diapos 1 à 66, tombées au contrôle intermédiaire du 23/10. Si tu veux tout le cours, la grande app est sur <b>getsnexora.com/anat/</b>.</div>';
   $("p-home").innerHTML=h;
   var cs=$("p-home").querySelectorAll("[data-go]");
   for(i=0;i<cs.length;i++)cs[i].onclick=function(){go(this.getAttribute("data-go"))};
 }
 
-/* ============================ 1 · NOMMER ============================ */
-function regions(){var r={},i;for(i=0;i<MUSC.length;i++)r[MUSC[i].d]=1;var o=[];for(var k in r)o.push(k);return o.sort()}
-function poolC1(){var o=[],i;for(i=0;i<MUSC.length;i++)if(S.reg==="all"||MUSC[i].d===S.reg)o.push(i);return o}
-function renderC1(){
-  var pool=poolC1();
-  if(S.mi>=pool.length)S.mi=0;
-  var regs=regions();
-  var h='<h1>1 · Nommer</h1><p class="sub">Le nom tombe, tu récites l’action et les insertions, puis tu te notes. Ce que tu rates revient.</p>';
-  h+='<div class="chips"><button class="chip'+(S.reg==="all"?" on":"")+'" data-r="all">Tout <i>('+MUSC.length+')</i></button>';
-  for(var i=0;i<regs.length;i++){
-    var n=0;for(var j=0;j<MUSC.length;j++)if(MUSC[j].d===regs[i])n++;
-    h+='<button class="chip'+(S.reg===regs[i]?" on":"")+'" data-r="'+esc(regs[i])+'">'+esc(regs[i])+' <i>('+n+')</i></button>';
-  }
-  h+='</div>';
-  if(!pool.length){h+='<div class="card">Rien ici.</div>';$("p-c1").innerHTML=h;wireChips();return}
-  var m=MUSC[pool[S.mi]];
-  var st=S.c1[m.n];
-  h+='<div class="prog">'+(S.mi+1)+' / '+pool.length+' · '+(st===2?"su":st===1?"à revoir":"pas encore vu")+'</div>';
-  h+='<div class="dcard"><div class="dname">'+esc(m.n)+'</div><div class="ddom">'+esc(m.d)+'</div>'+
-      '<div class="dans reveal" id="rev"><p><b>Action</b> · '+esc(m.o)+'</p><p><b>Détail</b> · '+esc(m.i)+'</p></div></div>';
-  h+='<div class="row" style="margin-top:13px;justify-content:center" id="acts">'+
-      '<button class="btn pri" id="show">Voir la réponse</button></div>';
-  $("p-c1").innerHTML=h;wireChips();
-  $("show").onclick=function(){
-    $("rev").className="dans reveal on";
-    $("acts").innerHTML='<button class="btn" id="ko">À revoir</button><button class="btn pri" id="okb">Je savais</button>';
-    $("ko").onclick=function(){S.c1[m.n]=1;next()};
-    $("okb").onclick=function(){S.c1[m.n]=2;next()};
-  };
-  function next(){S.mi=(S.mi+1)%pool.length;save();renderC1();renderHome()}
-}
-function wireChips(){
-  var cs=document.querySelectorAll("#p-c1 .chip");
-  for(var i=0;i<cs.length;i++)cs[i].onclick=function(){S.reg=this.getAttribute("data-r");S.mi=0;save();renderC1()};
-}
-
 /* ============================ 2 · FAIRE BOUGER ============================ */
-var TXI=0,TXMODE="etude",TXANS={},TXSHOW=false;
+var TXI=0,TXMODE="etude",TXANS={},TXSHOW=false,TXMU=null;
+function nrm(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g," ").replace(/\s+/g," ").trim()}
+function muscInfo(name){
+  var n=nrm(name),i,best=null;
+  for(i=0;i<MUSC.length;i++){
+    var m=nrm(MUSC[i].n);
+    if(m===n)return MUSC[i];
+    if(!best&&(n.indexOf(m)===0||m.indexOf(n)===0))best=MUSC[i];
+  }
+  return best;
+}
 function txKey(t,r,c){return t+"-"+r+"-"+c}
 function renderC2(){
   var t=TABX[TXI];
@@ -417,7 +389,7 @@ function renderC2(){
   h+='</tr></thead><tbody>';
   for(var r=0;r<t.rows.length;r++){
     var row=t.rows[r];
-    h+='<tr><td>'+esc(row.m)+'</td>';
+    h+='<tr><td'+(muscInfo(row.m)?' class="mlink" data-mu="'+esc(row.m)+'"':'')+'>'+esc(row.m)+'</td>';
     for(var c=0;c<row.v.length;c++){
       var good=row.v[c],mine=TXANS[txKey(TXI,r,c)]||"";
       if(TXMODE==="etude"){
@@ -454,7 +426,11 @@ function renderC2(){
        '<div class="pct">'+ok+' case'+(ok>1?"s":"")+' juste'+(ok>1?"s":"")+' sur '+tot+' à remplir'+(ko?' · '+ko+' faux positif'+(ko>1?"s":""):"")+'</div>'+
        '<div class="row" style="justify-content:center;margin-top:13px"><button class="btn" id="trv">Revoir en étude</button><button class="btn pri" id="trt">Refaire</button></div></div>';
   }
+  if(TXMU){var mi=muscInfo(TXMU);if(mi)h+='<div class="card mcard"><div class="lbl">Dictionnaire · clique un autre nom pour changer</div><div style="font-weight:800;font-size:16px;margin:6px 0 2px">'+esc(mi.n)+'</div><div style="color:var(--mut);font-size:12.5px;margin-bottom:9px">'+esc(mi.d)+'</div><p style="margin:0 0 7px"><b style="color:var(--acc)">Action</b> · '+esc(mi.o)+'</p><p style="margin:0"><b style="color:var(--acc)">Détail</b> · '+esc(mi.i)+'</p><div class="row" style="margin-top:11px"><button class="btn sm" id="mclose">Fermer</button></div></div>';}
   $("p-c2").innerHTML=h;
+  var ml=$("p-c2").querySelectorAll("[data-mu]");
+  for(i=0;i<ml.length;i++)ml[i].onclick=function(){TXMU=this.getAttribute("data-mu");renderC2();};
+  if($("mclose"))$("mclose").onclick=function(){TXMU=null;renderC2()};
   var cs=$("p-c2").querySelectorAll("[data-x]");
   for(i=0;i<cs.length;i++)cs[i].onclick=function(){TXI=+this.getAttribute("data-x");TXSHOW=false;renderC2()};
   cs=$("p-c2").querySelectorAll("[data-m]");
@@ -528,8 +504,9 @@ function renderC4(){
 }
 
 /* ============================ NAVIGATION ============================ */
-var R={home:renderHome,c1:renderC1,c2:renderC2,c3:renderC3,c4:renderC4};
+var R={home:renderHome,c2:renderC2,c3:renderC3,c4:renderC4};
 function go(t){
+  if(!R[t])t="home";
   S.tab=t;save();
   var ps=document.querySelectorAll(".panel"),i;
   for(i=0;i<ps.length;i++)ps[i].className="panel"+(ps[i].id==="p-"+t?" on":"");
@@ -541,7 +518,7 @@ function go(t){
 (function(){
   var bs=document.querySelectorAll("[data-t]");
   for(var i=0;i<bs.length;i++)bs[i].onclick=function(){go(this.getAttribute("data-t"))};
-  renderHome();renderC1();renderC2();renderC3();renderC4();
+  renderHome();renderC2();renderC3();renderC4();
   go(S.tab||"home");
   tick();setInterval(tick,30000);
 })();
