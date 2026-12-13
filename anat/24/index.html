@@ -381,9 +381,32 @@ function renderC2(){
   }
   h+='</div>';
   h+='<div class="row" style="margin:13px 0 0"><button class="btn'+(TXMODE==="etude"?" pri":"")+'" data-m="etude">Étude</button>'+
+     '<button class="btn'+(TXMODE==="listes"?" pri":"")+'" data-m="listes">Par mouvement</button>'+
      '<button class="btn'+(TXMODE==="test"?" pri":"")+'" data-m="test">Test</button>'+
-     '<span style="color:var(--mut);font-size:12.5px;flex:1;min-width:160px">'+(TXMODE==="etude"?"Tu lis la grille remplie.":"Tu remplis, puis tu corriges.")+'</span></div>';
+     '<span style="color:var(--mut);font-size:12.5px;flex:1;min-width:160px">'+(TXMODE==="etude"?"Tu lis la grille remplie.":TXMODE==="listes"?"Six listes courtes à réciter, au lieu d’un tableau.":"Tu remplis, puis tu corriges.")+'</span></div>';
   h+='<div class="card" style="margin-top:12px;padding:12px 14px"><div class="lbl">'+esc(t.j)+'</div><div style="font-weight:800;margin-top:5px">'+esc(t.t)+'</div><div style="color:var(--mut);font-size:12px;margin-top:4px">'+esc(t.src)+'</div></div>';
+  if(TXMODE==="listes"){
+    h+='<div class="ok" style="margin-top:12px">Un tableau de '+t.rows.length+' lignes sur '+t.cols.length+' colonnes, ça ne s’apprend pas. Six listes de trois, oui. Récite-les à voix haute, colonne par colonne, puis passe au test.</div>';
+    for(var ci=0;ci<t.cols.length;ci++){
+      var pp=[],aa=[];
+      for(var ri=0;ri<t.rows.length;ri++){
+        if(t.rows[ri].v[ci]==="P")pp.push(t.rows[ri].m);
+        else if(t.rows[ri].v[ci]==="A")aa.push(t.rows[ri].m);
+      }
+      h+='<div class="card" style="padding:14px 16px"><div class="lbl">Mouvement</div><div style="font-weight:800;font-size:16px;margin:5px 0 10px">'+esc(t.cols[ci])+'</div>';
+      h+='<p style="margin:0 0 7px"><b style="color:var(--acc)">Principaux ('+pp.length+')</b> · '+(pp.length?esc(pp.join(" · ")):"aucun")+'</p>';
+      h+='<p style="margin:0;color:var(--mut)"><b>Accessoires ('+aa.length+')</b> · '+(aa.length?esc(aa.join(" · ")):"aucun")+'</p></div>';
+    }
+    h+='<div class="row" style="margin-top:4px"><button class="btn pri" id="tot">Passer au test</button><button class="btn" id="tet">Revoir la grille</button></div>';
+    $("p-c2").innerHTML=h;
+    var ms=$("p-c2").querySelectorAll("[data-x]");
+    for(i=0;i<ms.length;i++)ms[i].onclick=function(){TXI=+this.getAttribute("data-x");TXSHOW=false;renderC2()};
+    ms=$("p-c2").querySelectorAll("[data-m]");
+    for(i=0;i<ms.length;i++)ms[i].onclick=function(){TXMODE=this.getAttribute("data-m");TXSHOW=false;renderC2()};
+    $("tot").onclick=function(){TXMODE="test";TXSHOW=false;renderC2()};
+    $("tet").onclick=function(){TXMODE="etude";renderC2()};
+    return;
+  }
   h+='<div class="txwrap"><table class="tx"><thead><tr><th>Muscle</th>';
   for(i=0;i<t.cols.length;i++)h+='<th>'+esc(t.cols[i])+'</th>';
   h+='</tr></thead><tbody>';
@@ -409,7 +432,7 @@ function renderC2(){
     var notes="";
     for(r=0;r<t.rows.length;r++)if(t.rows[r].nt)notes+='<div class="txnote"><b>'+esc(t.rows[r].m)+'</b> · '+esc(t.rows[r].nt)+'</div>';
     if(notes)h+='<div class="card" style="padding:0;margin-top:12px">'+notes+'</div>';
-    h+='<div class="row" style="margin-top:13px"><button class="btn pri" id="tot">Passer au test</button></div>';
+    h+='<div class="row" style="margin-top:13px"><button class="btn pri" id="tli">Voir les 6 listes</button><button class="btn" id="tot">Passer au test</button></div>';
   }else if(!TXSHOW){
     h+='<div class="row" style="margin-top:13px"><button class="btn pri" id="tck">Corriger</button><button class="btn" id="trz">Tout effacer</button></div>';
   }else{
@@ -441,6 +464,7 @@ function renderC2(){
     TXANS[k]=v===""?"P":v==="P"?"A":"";
     renderC2();
   };
+  if($("tli"))$("tli").onclick=function(){TXMODE="listes";renderC2()};
   if($("tot"))$("tot").onclick=function(){TXMODE="test";TXSHOW=false;renderC2()};
   if($("tck"))$("tck").onclick=function(){TXSHOW=true;renderC2()};
   if($("trz"))$("trz").onclick=function(){TXANS={};renderC2()};
