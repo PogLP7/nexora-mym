@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c0a">
+<title>Salle 24 h — Anatomie</title>
+<style>
+:root{
+  --bg:#0a0c0a; --bg2:#101310; --card:#14181400; --line:#1f261f; --line2:#2a332a;
+  --txt:#e8efe6; --mut:#8c9a8c; --acc:#c8f45c; --acc2:#8fd93a; --bad:#ff6b6b; --warn:#ffb85c;
+  --fm:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:70px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;background:rgba(10,12,10,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:11px 0}
+.logo{font-weight:800;letter-spacing:.02em;font-size:15px}
+.logo span{color:var(--acc)}
+.cd{margin-left:auto;font-family:var(--fm);font-size:12px;color:var(--mut)}
+.cd b{color:var(--acc);font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;border:1px solid var(--line2);color:var(--mut);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#0a0c0a}
+main{padding-top:18px}
+.panel{display:none}
+.panel.on{display:block}
+h1{font-size:clamp(21px,4.4vw,27px);margin:4px 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:26px 0 10px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.lbl{font-family:var(--fm);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 17px;margin-bottom:12px}
+.btn{background:transparent;border:1px solid var(--line2);color:var(--txt);border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0a0c0a}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+/* cockpit */
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:11px;margin:16px 0 8px}
+.gc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .15s}
+.gc:hover{border-color:var(--acc2)}
+.gc .gt{font-size:14.5px;font-weight:800;margin:7px 0 3px}
+.gc .gs{font-size:12.5px;color:var(--mut);min-height:34px}
+.bar{height:6px;background:#1c231c;border-radius:4px;overflow:hidden;margin-top:11px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));width:0;transition:width .4s}
+.pct{font-family:var(--fm);font-size:11px;color:var(--mut);margin-top:6px}
+.hero{background:linear-gradient(140deg,#141a12,#0e110e);border:1px solid var(--line2);border-radius:16px;padding:19px;margin-bottom:6px}
+.hero .big{font-size:clamp(26px,6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hero .big em{color:var(--acc);font-style:normal}
+.warn{background:rgba(255,184,92,.08);border-left:3px solid var(--warn);padding:10px 13px;border-radius:0 9px 9px 0;font-size:13.5px;margin:12px 0}
+.ok{background:rgba(200,244,92,.08);border-left:3px solid var(--acc);padding:10px 13px;border-radius:0 9px 9px 0;font-size:13.5px;margin:12px 0}
+/* C1 drill */
+.dcard{background:var(--bg2);border:1px solid var(--line2);border-radius:16px;padding:22px 19px;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.dname{font-size:clamp(19px,4.2vw,25px);font-weight:800;text-align:center;letter-spacing:-.01em}
+.ddom{text-align:center;color:var(--mut);font-size:12.5px;margin-top:6px}
+.dans{margin-top:18px;border-top:1px solid var(--line);padding-top:15px;font-size:14.5px}
+.dans b{color:var(--acc)}
+.dans p{margin:0 0 9px}
+.prog{font-family:var(--fm);font-size:11.5px;color:var(--mut);text-align:center;margin:12px 0}
+/* C2 tableaux */
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--bg2);border:1px solid var(--line2);color:var(--mut);border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#0a0c0a}
+.chip i{font-style:normal;opacity:.75;font-size:11px}
+.txwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+table.tx{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+table.tx th{position:sticky;top:0;background:#151a15;padding:9px 8px;text-align:center;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);white-space:nowrap;border-bottom:1px solid var(--line2)}
+table.tx th:first-child{text-align:left;left:0;z-index:2;min-width:168px}
+table.tx td{padding:0;border-bottom:1px solid #171d17;text-align:center}
+table.tx td:first-child{text-align:left;padding:8px 9px;background:var(--bg2);position:sticky;left:0;font-weight:600;font-size:12.8px}
+.txc{width:100%;height:36px;border:none;background:transparent;color:var(--txt);font:700 13px var(--fm);cursor:pointer}
+.txc:hover{background:#1a211a}
+.txc.p{background:rgba(200,244,92,.17);color:var(--acc)}
+.txc.a{background:rgba(143,217,58,.1);color:var(--acc2)}
+.txc.ko{background:rgba(255,107,107,.17);color:var(--bad)}
+.txc.mis{background:rgba(255,184,92,.14);color:var(--warn)}
+.txnote{font-size:12px;color:var(--mut);padding:7px 9px;border-top:1px dashed var(--line2)}
+.score{font-size:30px;font-weight:800}
+/* C3 gestes */
+.gstep{border-left:2px solid var(--line2);padding:0 0 4px 15px;margin:0 0 4px}
+.gstep h4{margin:12px 0 5px;font-size:14.5px}
+.gq{color:var(--mut);font-size:13.5px;margin:0 0 9px}
+.reveal{display:none}
+.reveal.on{display:block}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:13.8px}
+.chk input{width:17px;height:17px;margin-top:2px;accent-color:var(--acc);cursor:pointer;flex:0 0 auto}
+.chk.done{color:var(--mut);text-decoration:line-through}
+/* C4 */
+.qa{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px;background:var(--bg2)}
+.qa .qq{font-weight:700;font-size:14.5px}
+.qa .ra{display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--line);font-size:14px;color:var(--txt)}
+.qa.open .ra{display:block}
+.qa .ra b{color:var(--acc)}
+footer{text-align:center;color:var(--mut);font-family:var(--fm);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;padding:34px 0 18px}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,12,10,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;z-index:40}
+.tabbar button{flex:1;background:none;border:none;color:var(--mut);padding:9px 2px 11px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar button.on{color:var(--acc)}
+.tabbar .ic{font-size:16px;line-height:1}
+@media(min-width:720px){.tabbar{display:none}body{padding-bottom:0}}
+@media(max-width:719px){nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="hrow"><div class="logo">SALLE <span>24 H</span></div><div class="cd" id="cd"></div></div>
+  <nav id="nav">
+    <button data-t="home" class="on">Cockpit</button>
+    <button data-t="c1">1 · Nommer</button>
+    <button data-t="c2">2 · Faire bouger</button>
+    <button data-t="c3">3 · Analyser</button>
+    <button data-t="c4">Par cœur</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="panel on" id="p-home"></section>
+  <section class="panel" id="p-c1"></section>
+  <section class="panel" id="p-c2"></section>
+  <section class="panel" id="p-c3"></section>
+  <section class="panel" id="p-c4"></section>
+  <footer>Contrôle terminal · lundi 14/12 · 9h15 · salle S 009 · 1 h · coef 0,6</footer>
+</main>
+
+<div class="tabbar" id="tabbar">
+  <button data-t="home" class="on"><span class="ic">◉</span>Cockpit</button>
+  <button data-t="c1"><span class="ic">①</span>Nommer</button>
+  <button data-t="c2"><span class="ic">②</span>Bouger</button>
+  <button data-t="c3"><span class="ic">③</span>Analyser</button>
+  <button data-t="c4"><span class="ic">★</span>Par cœur</button>
+</div>
+
+<script>
+/* ============================ DONNÉES ============================ */
+var TABX=[
+ {id:"ep",t:"Épaule · mouvements de l’humérus",j:"Articulation gléno-humérale",src:"CM diapos 139 à 150 (P4) et 153 à 157 (P5), recoupé avec le TD épaule",cols:["Flexion", "Extension", "Abduction", "Adduction", "Rot. interne", "Rot. externe"],rows:[
+ {m:"Deltoïde antérieur",v:["P", "", "", "", "P", ""],nt:"La diapo 140 écrit « rotation ext. » et « adduction horizontale » dans sa fiche ; la liste des principaux de la diapo 153 le classe en rotateur interne. Retiens la liste."},
+ {m:"Grand pectoral",v:["P", "", "", "P", "P", ""],nt:"Trois parties : claviculaire, sterno-costale, abdominale. Respiration forcée : augmente le volume thoracique."},
+ {m:"Coraco-brachial",v:["P", "", "", "A", "", ""],nt:"Agit aussi sur la scapula : bascule antérieure."},
+ {m:"Chef long du biceps brachial",v:["A", "", "A", "", "", ""],nt:"Bi-articulaire : origine sur la scapula."},
+ {m:"Subscapulaire",v:["A", "", "", "", "P", ""],nt:"Coiffe des rotateurs. Centre la tête humérale dans la cavité glénoïde."},
+ {m:"Deltoïde postérieur",v:["", "P", "", "", "", "P"]},
+ {m:"Grand rond",v:["", "P", "", "A", "P", ""]},
+ {m:"Grand dorsal",v:["", "P", "", "P", "P", ""],nt:"Trois parties : vertébrale, costale, iliaque. Action sur le pelvis : inclinaison latérale du tronc. Le muscle du grimpeur."},
+ {m:"Supra-épineux",v:["", "", "P", "", "", ""],nt:"Abduction de 0 à 15 degrés. Coiffe des rotateurs."},
+ {m:"Deltoïde médian",v:["", "", "P", "", "", ""],nt:"Abduction au-delà des 15 premiers degrés."},
+ {m:"Dentelé antérieur",v:["", "", "A", "", "", ""],nt:"Secteur 90 à 150 degrés, par glissement scapulo-thoracique."},
+ {m:"Trapèze",v:["", "", "A", "", "", ""],nt:"Secteur 90 à 150 degrés, par glissement scapulo-thoracique."},
+ {m:"Triceps brachial",v:["", "", "", "P", "", ""]},
+ {m:"Biceps brachial",v:["", "", "", "P", "", ""]},
+ {m:"Petit rond",v:["", "", "", "", "", "P"],nt:"Coiffe des rotateurs."},
+ {m:"Infra-épineux",v:["", "", "", "", "", "P"],nt:"Coiffe des rotateurs."}]},
+ {id:"cs",t:"Ceinture scapulaire",j:"Scapula et clavicule",src:"CM diapos 133 à 137 (P4)",cols:["Élévation", "Abaissement", "Abduction", "Adduction", "Rot. vers le haut", "Rot. vers le bas"],rows:[
+ {m:"Élévateur de la scapula",v:["P", "", "", "", "", "P"],nt:"Origine C1 à C4 ou C5."},
+ {m:"Grand rhomboïde",v:["P", "", "", "P", "", "P"],nt:"Stabilise la scapula. Origine T2 à T5."},
+ {m:"Petit rhomboïde",v:["P", "", "", "P", "", "P"],nt:"Origine C7 et T1."},
+ {m:"Trapèze, partie descendante",v:["P", "", "", "", "", ""],nt:"Fibres supérieures. Aussi extension de la tête et du cou."},
+ {m:"Trapèze, partie transversale",v:["", "", "", "P", "", ""],nt:"Fibres moyennes."},
+ {m:"Trapèze, partie ascendante",v:["", "P", "", "", "", ""],nt:"Fibres inférieures : elle baisse la scapula."},
+ {m:"Subclavier",v:["", "P", "", "", "", ""],nt:"Abaisse la clavicule et la porte vers l’avant."},
+ {m:"Petit pectoral",v:["", "", "P", "", "", "P"],nt:"Élève les côtes quand la scapula est immobilisée."},
+ {m:"Dentelé antérieur",v:["", "", "P", "", "P", ""],nt:"Élève les côtes quand la scapula est immobilisée."}]},
+ {id:"co",t:"Coude · mouvements de l’avant-bras",j:"Huméro-radiale, huméro-ulnaire, radio-ulnaire",src:"CM diapos 159 à 165 (P5) ; la prono-supination vient du TD, les diapos ne nomment pas ces muscles",cols:["Flexion", "Extension", "Pronation", "Supination"],rows:[
+ {m:"Biceps brachial",v:["P", "", "", "P"],nt:"Bi-articulaire : il fléchit aussi l’humérus. Chef court sur le processus coracoïde, chef long sur le tubercule supraglénoïdien."},
+ {m:"Brachial",v:["P", "", "", ""],nt:"Origine : moitié distale de la face antérieure de l’humérus."},
+ {m:"Brachioradial",v:["P", "", "", ""],nt:"Il ramène l’avant-bras en position neutre : supination s’il est en pronation, pronation s’il est en supination."},
+ {m:"Triceps brachial",v:["", "P", "", ""],nt:"Trois chefs. Le chef long est aussi extenseur et adducteur du bras."},
+ {m:"Anconé",v:["", "P", "", ""],nt:"Stabilise l’articulation du coude."},
+ {m:"Rond pronateur",v:["", "", "P", ""],nt:"Source TD, hors diapos."},
+ {m:"Carré pronateur",v:["", "", "P", ""],nt:"Source TD, hors diapos."},
+ {m:"Supinateur",v:["", "", "", "P"],nt:"Source TD, hors diapos."}]},
+ {id:"po",t:"Poignet et main",j:"Radio-carpienne et carpe",src:"CM diapos 169 à 176 (P5)",cols:["Flexion", "Extension", "Déviation radiale", "Déviation ulnaire"],rows:[
+ {m:"Fléchisseur radial du carpe",v:["P", "", "P", ""],nt:"Fléchisseur principal du poignet et du carpe. Origine : épicondyle médial de l’humérus."},
+ {m:"Long palmaire",v:["P", "", "", ""],nt:"Absent chez environ 30 % de la population d’après la diapo 170. Le TD disait 14 % : la diapo fait foi."},
+ {m:"Fléchisseur ulnaire du carpe",v:["P", "", "", "P"],nt:"Insertion : pisiforme, hamatum, base du 5e métacarpien."},
+ {m:"Fléchisseurs des doigts",v:["A", "", "", ""]},
+ {m:"Long extenseur radial du carpe",v:["", "P", "P", ""],nt:"Un peu fléchisseur du coude. Origine : crête supracondylaire latérale."},
+ {m:"Court extenseur radial du carpe",v:["", "P", "P", ""],nt:"Origine : épicondyle latéral de l’humérus."},
+ {m:"Extenseur ulnaire du carpe",v:["", "P", "", "P"],nt:"Insertion : base du 5e métacarpien."},
+ {m:"Extenseurs des doigts",v:["", "A", "", ""]}]},
+ {id:"ha",t:"Hanche · mouvements du fémur",j:"Articulation coxo-fémorale",src:"CM diapos 180 à 191 (P5), recoupé avec le TD hanche",cols:["Flexion", "Extension", "Abduction", "Adduction", "Rot. interne", "Rot. externe"],rows:[
+ {m:"Ilio-psoas",v:["P", "", "", "", "", ""],nt:"Déjà vu au chapitre du tronc. Jambe au sol il tire les lombaires, allongé il tire le fémur."},
+ {m:"Droit fémoral",v:["P", "", "", "", "", ""],nt:"Bi-articulaire : extenseur du genou. Origine : épine iliaque antéro-inférieure."},
+ {m:"Pectiné",v:["A", "", "", "A", "", ""]},
+ {m:"Tenseur du fascia lata",v:["A", "", "A", "", "A", ""],nt:"Au genou : fléchi il fléchit, étendu il étend."},
+ {m:"Sartorius",v:["A", "", "A", "", "", "A"],nt:"Le muscle le plus long du corps. Au genou : flexion et rotation interne."},
+ {m:"Grand glutéal",v:["", "P", "", "", "", "P"],nt:"Fibres supérieures : abduction. Fibres inférieures : adduction."},
+ {m:"Biceps fémoral",v:["", "P", "", "", "", ""],nt:"Chef long seulement. Ischio-jambier."},
+ {m:"Semi-tendineux",v:["", "P", "", "", "", ""],nt:"Extension pied au sol. Ischio-jambier."},
+ {m:"Semi-membraneux",v:["", "P", "", "", "A", ""],nt:"Rotateur interne de la hanche quand le bassin est neutre. Ischio-jambier."},
+ {m:"Grand adducteur",v:["", "A", "", "P", "", ""],nt:"Chef antérieur : flexion. Chef postérieur : extension. Aussi rotation externe."},
+ {m:"Moyen glutéal",v:["", "", "P", "", "P", ""],nt:"Origine : surface glutéale de l’ilion."},
+ {m:"Petit glutéal",v:["", "", "P", "", "P", ""],nt:"Insertion : face antérieure du grand trochanter."},
+ {m:"Piriforme",v:["", "", "A", "", "", "P"]},
+ {m:"Long adducteur",v:["", "", "", "P", "", "A"],nt:"Un peu fléchisseur de hanche."},
+ {m:"Court adducteur",v:["", "", "", "P", "", "A"],nt:"Un peu fléchisseur de hanche."},
+ {m:"Gracile",v:["A", "", "", "P", "", ""],nt:"Au genou : flexion et rotation interne. Insertion à la patte d’oie."},
+ {m:"Obturateur interne",v:["", "", "", "", "", "P"]},
+ {m:"Jumeau supérieur",v:["", "", "", "", "", "P"]},
+ {m:"Jumeau inférieur",v:["", "", "", "", "", "P"]},
+ {m:"Carré du fémur",v:["", "", "", "A", "", "P"]},
+ {m:"Obturateur externe",v:["", "", "", "", "", "A"]}]},
+ {id:"ge",t:"Genou · mouvements du tibia et de la fibula",j:"Fémoro-tibiale et fémoro-patellaire",src:"CM diapos 192 à 197 (P5)",cols:["Flexion", "Extension", "Rot. interne", "Rot. externe"],rows:[
+ {m:"Biceps fémoral",v:["P", "", "", "P"],nt:"Chef long sur la tubérosité ischiatique, insertion sur la tête de la fibula."},
+ {m:"Semi-tendineux",v:["P", "", "P", ""],nt:"Flexion et rotation interne pied décollé."},
+ {m:"Semi-membraneux",v:["P", "", "P", ""],nt:"Rotation interne jambe fléchie."},
+ {m:"Poplité",v:["P", "", "P", ""],nt:"Du condyle latéral à la face postérieure du tibia proximal. C’est lui qui initie la flexion."},
+ {m:"Sartorius",v:["A", "", "A", ""]},
+ {m:"Gracile",v:["A", "", "A", ""]},
+ {m:"Gastrocnémiens",v:["A", "", "", ""],nt:"Bi-articulaires : fléchisseurs plantaires principaux à la cheville."},
+ {m:"Droit fémoral",v:["", "P", "", ""],nt:"Quadriceps. Bi-articulaire : fléchisseur de hanche."},
+ {m:"Vaste médial",v:["", "P", "", ""],nt:"Quadriceps."},
+ {m:"Vaste latéral",v:["", "P", "", ""],nt:"Quadriceps."},
+ {m:"Vaste intermédiaire",v:["", "P", "", ""],nt:"Quadriceps. Origine : face antérieure de la diaphyse fémorale."},
+ {m:"Tenseur du fascia lata",v:["", "A", "", ""],nt:"Genou déjà fléchi il fléchit, déjà étendu il étend."}]},
+ {id:"ch",t:"Cheville et pied",j:"Talo-crurale et subtalaire",src:"CM diapos 198 à 203 (P5), recoupé avec ton TD cheville",cols:["Flexion dorsale", "Flexion plantaire", "Inversion", "Éversion"],rows:[
+ {m:"Tibial antérieur",v:["P", "", "A", ""],nt:"Insertion : cunéiforme médial, base du 1er métatarsien. Inverseur accessoire."},
+ {m:"Long extenseur des orteils",v:["P", "", "", "A"],nt:"Diapo 199 : éversion aux articulations tarsiennes. Ton TD lui mettait l’inversion, c’est à corriger."},
+ {m:"Long extenseur de l’hallux",v:["P", "", "", "A"],nt:"Il manquait dans ton TD, alors que c’est un fléchisseur dorsal principal."},
+ {m:"Troisième fibulaire",v:["A", "", "", "A"]},
+ {m:"Gastrocnémiens",v:["", "P", "", ""],nt:"Deux chefs sur les condyles fémoraux, bi-articulaires. Triceps sural avec le soléaire."},
+ {m:"Soléaire",v:["", "P", "", ""],nt:"Origine sur le tibia et la fibula : non bi-articulaire."},
+ {m:"Tibial postérieur",v:["", "A", "P", ""],nt:"Le seul inverseur principal."},
+ {m:"Long fléchisseur des orteils",v:["", "A", "", ""]},
+ {m:"Long fléchisseur de l’hallux",v:["", "A", "A", ""]},
+ {m:"Long fibulaire",v:["", "A", "", "P"],nt:"Insertion sur le 1er métatarsien."},
+ {m:"Court fibulaire",v:["", "A", "", "P"],nt:"Insertion sur le 5e métatarsien."}]},
+];
+var MUSC=[
+{n:"Érecteurs du rachis",d:"Tronc · rachis",o:"Bilat : extension de la zone du rachis · Unilat : inclinaison latérale",i:"Iliocostal + longissimus + épineux · subdivisés en régions lombaire, thoracique, cervicale, tête"},
+{n:"Splénius (tête et cou)",d:"Tronc · rachis",o:"Bilat : extension de la tête et du cou · Unilat : inclinaison latérale + rotation",i:"Groupe postérieur du cou (pour information au CM)"},
+{n:"Scalènes",d:"Tronc · cou",o:"Bilat : flexion de la tête et du cou + élévation des côtes · Unilat : inclinaison + rotation",i:"Scalènes antérieur, moyen et postérieur"},
+{n:"Transversaires épineux",d:"Tronc · profond",o:"Bilat : extension de la tête et du cou · Unilat : inclinaison latérale + rotation",i:"Semi-épineux (tête, cou, thorax) + multifides + rotateurs · des processus transverses vers les épineux"},
+{n:"Segmentaires",d:"Tronc · profond",o:"Intertransversaires : extension + rotation + stabilisation · Interépineux : extension + inclinaison + stabilisation",i:"Intertransversaires + interépineux"},
+{n:"Carré des lombes",d:"Paroi abdominale postérieure",o:"Bilat : extension du tronc (immobilise la 12e côte) · Unilat : inclinaison latérale du tronc",i:"O : bord inférieur de la 12e côte, processus transverses L1-L4 → I : crête iliaque, ligament iliolombaire"},
+{n:"Iliaque (chef latéral de l’ilio-psoas)",d:"Paroi abdominale postérieure",o:"Antéversion du bassin · flexion de hanche",i:"O : fosse iliaque, épine iliaque antéro-inférieure, ligaments sacro-iliaque et iliolombaire antérieurs, base du sacrum → I : petit trochanter"},
+{n:"Grand psoas (chef médial de l’ilio-psoas)",d:"Paroi abdominale postérieure",o:"Flexion de hanche (+ rotation externe du fémur) · flexion du tronc · favorise la lordose lombaire",i:"O : corps vertébraux T12-L5, disques T12-L5, processus transverses L1-L5 → I : petit trochanter"},
+{n:"Transverse de l’abdomen",d:"Abdomen · le plus profond",o:"Comprime et soutient les viscères · expiration forcée · stabilité et posture du tronc",i:"O : ligne blanche → I : cartilages costaux 7-12, L1-L5 via le fascia thoraco-lombal, crête iliaque, ligament inguinal"},
+{n:"Oblique interne",d:"Abdomen · intermédiaire",o:"Unilat : ROTATION EXTERNE du tronc / pelvis + flexion latérale · Bilat : fléchisseur et statique du tronc",i:"O : cartilage des 3 ou 4 dernières côtes + ligne blanche → I : crête iliaque, ligament inguinal, fascia thoraco-lombaire"},
+{n:"Oblique externe",d:"Abdomen · superficiel",o:"Unilat : ROTATION INTERNE du tronc / pelvis · Bilat : fléchisseur et statique du tronc",i:"O : 7 dernières côtes (face externe) → I : crête iliaque, ligne blanche, ligament inguinal, pubis"},
+{n:"Droit de l’abdomen",d:"Abdomen · paroi antérieure",o:"Fléchisseur du tronc / pelvis · statique du tronc (son relâchement accentue la lordose lombaire)",i:"O : cartilages costaux 5-7, processus xiphoïde → I : pubis"},
+{n:"Élévateur de la scapula",d:"Ceinture scapulaire · postérieur",o:"Élévation et rotation vers le bas de la scapula",i:"O : C1-C4 ou C5 → I : bord médial supérieur de la scapula"},
+{n:"Grand rhomboïde",d:"Ceinture scapulaire · postérieur",o:"Élévation, adduction et rotation vers le bas de la scapula · stabilise la scapula",i:"O : processus épineux T2-T5 → I : bord médial de la scapula"},
+{n:"Petit rhomboïde",d:"Ceinture scapulaire · postérieur",o:"Élévation, adduction et rotation vers le bas de la scapula",i:"O : processus épineux C7 et T1 → I : bord médial de la scapula"},
+{n:"Trapèze — partie descendante",d:"Ceinture scapulaire · postérieur",o:"Élève la scapula (et extension de la tête et du cou)",i:"O : tiers médial de la ligne nuchale supérieure, protubérance occipitale externe, ligament nuchal → I : tiers latéral de la clavicule"},
+{n:"Trapèze — partie transversale",d:"Ceinture scapulaire · postérieur",o:"Adduction de la scapula",i:"O : processus épineux T1-T4 (ou C7-T3) → I : marge acromiale médiale, crête supérieure de l’épine de la scapula"},
+{n:"Trapèze — partie ascendante",d:"Ceinture scapulaire · postérieur",o:"Baisse la scapula",i:"O : processus épineux T4-T12 → I : apex latéral de l’extrémité médiale de l’épine de la scapula"},
+{n:"Subclavier",d:"Ceinture scapulaire · antérieur",o:"Abaissement",i:"O : clavicule → I : 1re côte"},
+{n:"Petit pectoral",d:"Ceinture scapulaire · antérieur",o:"Abduction et rotation vers le BAS de la scapula · élève les côtes si la scapula est immobilisée",i:"O : processus coracoïde de la scapula → I : 3e à 5e côtes"},
+{n:"Dentelé antérieur",d:"Ceinture scapulaire · antérieur",o:"Abduction et rotation vers le HAUT de la scapula · élève les côtes si la scapula est immobilisée",i:"O : bord médial et angle inférieur de la scapula → I : 8 ou 9 premières côtes"},
+{n:"Deltoïde antérieur",d:"Épaule · fléchisseur",o:"Flexion · adduction horizontale · rotation interne (classé rotateur médial au CM)",i:"O : corps et extrémité latérale de la clavicule → I : tubérosité deltoïdienne"},
+{n:"Deltoïde médian",d:"Épaule · abducteur",o:"Abduction du bras au-delà des 15 degrés initiaux",i:"O : acromion → I : tubérosité deltoïdienne"},
+{n:"Deltoïde postérieur",d:"Épaule · extenseur",o:"Extension · rotation externe",i:"O : épine de la scapula → I : tubérosité deltoïdienne"},
+{n:"Coraco-brachial",d:"Épaule · fléchisseur",o:"Flexion · adduction (bascule antérieure de la scapula)",i:"O : processus coracoïde de la scapula → I : face antérieure de l’humérus"},
+{n:"Grand pectoral",d:"Épaule · fléchisseur / adducteur",o:"Flexion · adduction · rotation interne de l’humérus · respiration forcée",i:"O : partie claviculaire (moitié médiale du bord antérieur de la clavicule), sterno-costale (moitié supérieure du sternum, cartilages costaux 2 à 6), abdominale (gaine du droit de l’abdomen) → I : humérus"},
+{n:"Grand dorsal",d:"Épaule · extenseur",o:"Extension · adduction · rotation interne · sur le pelvis : inclinaison latérale du tronc",i:"O : partie vertébrale (épineuses T7-T12 + fascia thoraco-lombaire), costale (côtes 9-12), iliaque (crête du sacrum et de l’ilium) → I : sillon intertuberculaire de l’humérus"},
+{n:"Grand rond",d:"Épaule · extenseur",o:"Extension · adduction · rotation interne",i:"O : bord latéral de la scapula → I : sillon intertuberculaire de l’humérus"},
+{n:"Supra-épineux",d:"Coiffe des rotateurs",o:"Abduction du bras principalement de 0 à 15 degrés",i:"O : fosse supra-épineuse (face supérieure de la scapula) → I : facette supérieure du tubercule majeur de l’humérus"},
+{n:"Infra-épineux",d:"Coiffe des rotateurs",o:"Rotation externe · stabilisation de la tête humérale dans la cavité glénoïde",i:"O : fosse infra-épineuse de la scapula → I : grand tubercule de l’humérus"},
+{n:"Petit rond",d:"Coiffe des rotateurs",o:"Rotation externe · stabilisation gléno-humérale",i:"O : bord latéral de la scapula → I : grand tubercule de l’humérus"},
+{n:"Subscapulaire",d:"Coiffe des rotateurs",o:"Rotation interne du bras · stabilisation de la tête humérale dans la cavité glénoïde",i:"O : deux tiers médiaux de la fosse subscapulaire → I : tubercule mineur de l’humérus"},
+{n:"Biceps brachial",d:"Bras · bi-articulaire",o:"Flexion de l’avant-bras · supination de l’avant-bras · participe à la flexion de l’épaule",i:"O : chef court sur le processus coracoïde, chef long sur le tubercule supraglénoïdien → I : tubérosité radiale du radius, fascia profond de l’avant-bras"},
+{n:"Brachial",d:"Bras · fléchisseur du coude",o:"Flexion de l’avant-bras",i:"O : moitié distale de la face antérieure de l’humérus → I : processus coronoïde de l’ulna"},
+{n:"Brachioradial",d:"Bras · fléchisseur du coude",o:"Flexion de l’avant-bras · ramène l’avant-bras en position neutre de prono-supination",i:"O : bord latéral de l’humérus → I : processus styloïde du radius"},
+{n:"Triceps brachial",d:"Bras · extenseur du coude",o:"Extension de l’avant-bras · chef long : extenseur et adducteur du bras",i:"O : chef long sur le tubercule infraglénoïdal de la scapula, chefs médial et latéral sur la face postérieure de l’humérus → I : olécrâne"},
+{n:"Anconé",d:"Bras · extenseur du coude",o:"Extension de l’avant-bras",i:"O : épicondyle latéral → I : face latérale de l’olécrâne"},
+{n:"Rond pronateur",d:"Avant-bras · pronateur",o:"Pronation (+ flexion du coude pour le chef huméral)",i:"O : chef huméral sur l’épicondyle médial, chef ulnaire sur le processus coronoïde → I : tiers supérieur et latéral du radius"},
+{n:"Carré pronateur",d:"Avant-bras · pronateur",o:"Pronation",i:"O : tiers distal de la face antérieure de l’ulna → I : tiers distal de la face antérieure du radius"},
+{n:"Supinateur",d:"Avant-bras · supinateur",o:"Supination",i:"O : épicondyle latéral de l’humérus, crête supinatrice de l’ulna → I : faces latérale, postérieure et antérieure du tiers proximal du radius"},
+{n:"Fléchisseur radial du carpe",d:"Poignet · fléchisseur",o:"Fléchisseur principal du poignet et du carpe · abduction de la main",i:"O : épicondyle médial de l’humérus → I : bases du 2e et du 3e métacarpiens"},
+{n:"Fléchisseur ulnaire du carpe",d:"Poignet · fléchisseur",o:"Flexion du poignet avec déviation ulnaire",i:"O : épicondyle médial de l’humérus → I : os pisiforme, os hamatum, base du 5e métacarpien"},
+{n:"Long palmaire",d:"Poignet · fléchisseur",o:"Fléchisseur du carpe · absent chez environ 30 % de la population",i:"I : aponévrose palmaire et rétinaculum des fléchisseurs"},
+{n:"Long extenseur radial du carpe",d:"Poignet · extenseur",o:"Extension du poignet (+ abduction du poignet, + flexion du coude)",i:"O : crête supracondylaire latérale de l’humérus → I : base du 2e métacarpien"},
+{n:"Court extenseur radial du carpe",d:"Poignet · extenseur",o:"Extension du poignet (+ abduction du poignet)",i:"I : base du 3e métacarpien"},
+{n:"Extenseur ulnaire du carpe",d:"Poignet · extenseur",o:"Extension du poignet · adduction de la main",i:"I : base du 5e métacarpien"},
+{n:"Droit fémoral",d:"Hanche / genou · bi-articulaire",o:"Hanche : flexion de la cuisse · Genou : extension de la jambe",i:"O : épine iliaque antéro-inférieure, sillon supra-acétabulaire → I : tubérosité tibiale via le ligament patellaire, patella"},
+{n:"Grand glutéal",d:"Hanche · extenseur",o:"Extension et rotation externe de la hanche · fibres supérieures : abduction · fibres inférieures : adduction",i:"O : face externe de la fosse iliaque, crête sacrée, coccyx, fascia thoraco-lombaire, ligament sacro-tubéral → I : tubérosité glutéale du fémur, tractus ilio-tibial"},
+{n:"Moyen glutéal",d:"Hanche · abducteur",o:"Abduction et rotation interne de la hanche",i:"I : face latérale du grand trochanter du fémur"},
+{n:"Petit glutéal",d:"Hanche · abducteur",o:"Abduction et rotation interne de la hanche",i:"I : face antérieure du grand trochanter du fémur"},
+{n:"Biceps fémoral",d:"Ischio-jambier",o:"Extension de la hanche (chef long) · flexion du genou · rotation externe du genou",i:"O : chef long sur la tubérosité ischiatique → I : tête de la fibula"},
+{n:"Semi-tendineux",d:"Ischio-jambier",o:"Extension de la hanche (pied au sol) · flexion du genou (pied décollé) · rotation interne du genou",i:"O : tubérosité ischiatique → I : face supérieure et médiale du tibia"},
+{n:"Semi-membraneux",d:"Ischio-jambier",o:"Extension de la hanche (bassin en antéversion) · rotateur interne de la hanche (bassin neutre) · flexion et rotation interne du genou",i:"O : tubérosité ischiatique → I : condyle médial tibial"},
+{n:"Long adducteur",d:"Hanche · adducteur",o:"Adduction · rotation externe de la hanche (+ flexion)",i:"O : face antérieure du pubis → I : tiers moyen de la ligne âpre du fémur"},
+{n:"Court adducteur",d:"Hanche · adducteur",o:"Adduction · rotation externe de la hanche (+ flexion)",i:"O : face externe de la branche ischio-pubienne → I : tiers moyen de la ligne âpre du fémur"},
+{n:"Grand adducteur",d:"Hanche · adducteur",o:"Adduction · rotation externe · chef antérieur : flexion · chef postérieur : extension",i:"O : tubérosité ischiatique, branche inférieure du pubis → I : chef antérieur sur le tiers inférieur de la ligne âpre, chef postérieur sur le tubercule de l’adducteur"},
+{n:"Gracile",d:"Hanche · adducteur",o:"Adduction · flexion de la hanche · flexion et rotation interne du genou",i:"O : bord inférieur de la branche ischio-pubienne → I : face antéro-médiale du tibia"},
+{n:"Vaste médial",d:"Genou · quadriceps",o:"Extension du genou",i:"O : ligne intertrochantérique, ligne pectinée, ligne âpre, ligne supracondylaire médiale du fémur → I : tubérosité tibiale via le ligament patellaire, patella"},
+{n:"Vaste latéral",d:"Genou · quadriceps",o:"Extension du genou",i:"O : ligne intertrochantérique, grand trochanter, tubérosité glutéale, ligne âpre du fémur → I : tubérosité tibiale, patella"},
+{n:"Vaste intermédiaire",d:"Genou · quadriceps",o:"Extension du genou",i:"O : face antérieure de la diaphyse fémorale → I : tubérosité tibiale via le ligament patellaire, patella"},
+{n:"Poplité",d:"Genou · rotateur interne",o:"Rotation interne du genou · initiation de la flexion",i:"O : condyle latéral → I : surface postérieure du tibia proximal"},
+{n:"Sartorius",d:"Hanche / genou · bi-articulaire",o:"Hanche : flexion, abduction, rotation externe · Genou : flexion, rotation interne",i:"O : épine iliaque antéro-supérieure → I : extrémité proximale du tibia"},
+{n:"Tenseur du fascia lata",d:"Hanche / genou · bi-articulaire",o:"Hanche : flexion, abduction, rotation interne · Genou : déjà fléchi → flexion, déjà étendu → extension",i:"O : épine iliaque antéro-supérieure, crête iliaque → I : fascia lata, condyle latéral du tibia"},
+{n:"Tibial antérieur",d:"Cheville · fléchisseur dorsal",o:"Cheville : flexion dorsale du pied · Subtalaire : inversion du pied",i:"O : condyle et face latérale du tibia, membrane interosseuse → I : os cunéiforme médial, base du 1er métatarsien"},
+{n:"Long extenseur des orteils",d:"Cheville · fléchisseur dorsal",o:"Extension des orteils 2 à 5 · flexion dorsale du pied · éversion du pied",i:"O : face médiale en antérieur de la fibula → I : face dorsale des orteils 2 à 5"},
+{n:"Long extenseur de l’hallux",d:"Cheville · fléchisseur dorsal",o:"Extension de l’hallux · flexion dorsale · éversion du pied",i:"O : milieu de la face antérieure du tibia → I : hallux"},
+{n:"Gastrocnémiens",d:"Cheville · fléchisseur plantaire",o:"Cheville : flexion plantaire · Genou : flexion (bi-articulaire)",i:"O : chef latéral sur le condyle fémoral latéral, chef médial sur le condyle fémoral médial → I : face postérieure du calcanéus via le tendon calcanéen"},
+{n:"Soléaire",d:"Cheville · fléchisseur plantaire",o:"Cheville : flexion plantaire uniquement (mono-articulaire)",i:"O : ligne du muscle soléaire et bord médial du tibia, tête et bord postérieur de la fibula → I : face postérieure du calcanéus via le tendon calcanéen"},
+{n:"Tibial postérieur",d:"Cheville · inverseur",o:"Inversion du pied (principal) · flexion plantaire accessoire",i:"O : faces postérieures du tibia et de la fibula → I : naviculaire, cunéiformes, cuboïde, bases des métatarsiens 2 à 4"},
+{n:"Long fibulaire",d:"Cheville · éverseur",o:"Éversion du pied · flexion plantaire accessoire",i:"O : fibula → I : 1er métatarsien"},
+{n:"Court fibulaire",d:"Cheville · éverseur",o:"Éversion du pied",i:"O : fibula → I : 5e métatarsien"}
+];
+var GESTES=[{"id": "foot", "src": "TD5 · exercice 1", "t": "La frappe au football", "q": "Images 1 à 5. Décris les mouvements du membre inférieur, les muscles qui les produisent, leur régime, et explique la blessure la plus fréquente.", "cor": "<h4>1. Les mouvements, plan sagittal</h4><p class='gq'>Hanche : <b>flexion</b>, d’environ -20° d’extension jusqu’à environ 90°. Genou : <b>extension</b>, d’environ 90° de flexion jusqu’à environ 5°. Cheville : <b>flexion plantaire</b> d’environ 30°, accentuée au contact du ballon.</p><h4>2. Les muscles et leur régime</h4><p class='gq'>La flexion de hanche est produite par l’<b>ilio-psoas</b> et le <b>droit fémoral</b> en <b>concentrique</b>, puis freinée par les <b>ischio-jambiers</b> et le <b>grand glutéal</b> en <b>excentrique</b>. L’extension du genou est produite par les <b>quadriceps</b> en concentrique, puis freinée par les ischio-jambiers en excentrique. À la cheville, la flexion dorsale vient du tibial antérieur et des longs extenseurs, la flexion plantaire finale du <b>triceps sural</b>, aidée par le contact avec le ballon.</p><h4>3. La blessure</h4><p class='gq'>La <b>déchirure des ischio-jambiers</b>. En fin de frappe ils sont <b>fortement allongés</b> (jambe tendue) et doivent pourtant se contracter pour freiner, donc en <b>excentrique</b>, et très vite. Quand la force dépasse la résistance des fibres : élongation, puis rupture partielle ou complète. Aussi fréquents : l’<b>entorse de cheville</b> du pied d’appui (ligament collatéral latéral) et les <b>fractures de fatigue</b> du 5<sup>e</sup> métatarsien et des phalanges.</p>", "att": ["Flexion de hanche de -20° à environ 90°", "Extension du genou de 90° à environ 5°", "Flexion plantaire accentuée au contact", "Ilio-psoas et droit fémoral en concentrique", "Ischio-jambiers et grand glutéal freinent en excentrique", "Quadriceps en concentrique pour le genou", "Triceps sural pour la flexion plantaire finale", "Déchirure des ischio-jambiers : allongés + excentrique rapide", "Entorse de cheville, ligament collatéral latéral", "Fracture de fatigue du 5e métatarsien"]}, {"id": "marche", "src": "TD3 · exercice 1", "t": "Le cycle de marche", "q": "Découpe le cycle en phases, donne les amplitudes dans le plan sagittal, et dis ce qui empêche de déduire l’activité musculaire de la seule cinématique.", "cor": "<h4>1. Les phases</h4><p class='gq'><b>Phase d’appui</b>, environ 60 % du cycle : elle commence et se termine par un <b>double appui</b>, avec un <b>simple appui</b> au milieu. Puis <b>phase d’oscillation</b>, environ 40 %. Repères : PPD et PPG (pose du pied), DPD et DPG (décollement).</p><h4>2. Les amplitudes</h4><p class='gq'>Hanche de <b>-20° d’extension à +40° de flexion</b>. Genou de <b>0° à environ 60° de flexion</b>. Cheville entre <b>20° de flexion plantaire et 20° de flexion dorsale</b>.</p><h4>3. Le piège</h4><p class='gq'>Écrit noir sur blanc par la prof : <b>certains mouvements ne sont pas créés par les muscles</b> mais par les forces extérieures, le <b>poids</b> et la <b>réaction du sol</b>. Les muscles ne font souvent que <b>contrôler</b> ces mouvements. On ne prédit donc pas l’EMG à partir de la seule cinématique.</p>", "att": ["Phase d’appui environ 60 %, oscillation environ 40 %", "Deux doubles appuis encadrant un simple appui", "Hanche de -20° à +40°", "Genou de 0° à 60° de flexion", "Cheville entre -20° et +20°", "Les forces extérieures créent une partie des mouvements", "Les muscles contrôlent plus qu’ils ne produisent"]}, {"id": "course", "src": "TD3 · exercice 1", "t": "La course, muscle par muscle", "q": "Donne le rôle et le régime de contraction des six muscles du corrigé, puis la différence entre sprint et marathon.", "cor": "<h4>Les six muscles</h4><p class='gq'><b>Gastrocnémiens</b> : <b>isométrique</b> avant la pose du pied pour le stabiliser, <b>excentrique</b> pour décélérer l’avancée du tibia, <b>concentrique</b> en fin d’appui. Actifs à plus de 25 % de la force maximale volontaire pendant 30 à 35 % du cycle.<br><b>Tibial antérieur</b> : actif jusqu’à 90 % du cycle, <b>pic au poser du talon</b>, excentrique pendant que l’avant-pied descend puis concentrique.<br><b>Biceps fémoral</b> : en début d’oscillation la flexion du genou vient de l’accélération de la cuisse, sans lui ; puis excentrique pour décélérer la flexion de hanche, puis concentrique pour étendre la hanche.<br><b>Vaste latéral</b> : stabilise le genou à l’appui, excentrique puis isométrique puis concentrique.<br><b>Droit fémoral</b> : un cinquième de la force du quadriceps, <b>bi-articulaire</b>, son rôle essentiel reste fléchisseur de hanche.<br><b>Grand glutéal</b> : le <b>principal muscle de l’accélération vers l’avant</b>, son effet abducteur étant neutralisé par le grand adducteur.</p><h4>Sprint contre marathon</h4><p class='gq'>Au sprint, l’attaque se fait plus souvent sur l’<b>avant du pied</b> et les impacts au sol sont plus élevés. Au marathon, le mouvement est répété bien plus longtemps. Les patterns d’activation restent <b>très similaires</b> entre marche et course.</p>", "att": ["Gastrocnémiens : isométrique, puis excentrique, puis concentrique", "Tibial antérieur : pic au poser du talon", "Biceps fémoral : excentrique puis concentrique", "Vaste latéral : stabilise le genou à l’appui", "Droit fémoral : bi-articulaire, surtout fléchisseur de hanche", "Grand glutéal : principal moteur de l’accélération", "Le grand adducteur neutralise son abduction", "Sprint : attaque avant-pied, impacts plus élevés"]}, {"id": "copen", "src": "TD2 · question 4", "t": "L’adduction de Copenhague", "q": "Quelle est la rotation la plus importante, et quels sont les régimes de contraction, des deux côtés ?", "cor": "<h4>La rotation</h4><p class='gq'>À la <b>hanche droite</b> : une phase d’<b>abduction</b> suivie d’une phase d’<b>adduction</b>.</p><h4>Les régimes</h4><p class='gq'>Phase d’abduction : c’est la <b>gravité</b> qui crée le mouvement, les <b>adducteurs</b> le freinent, donc en <b>excentrique</b>. Phase d’adduction : les adducteurs créent le mouvement contre le poids, donc en <b>concentrique</b>. Et la hanche gauche n’est pas au repos : ses <b>abducteurs</b> maintiennent la posture, sans mouvement, donc en <b>isométrique</b>.</p>", "att": ["La rotation dominante est à la hanche droite", "Abduction puis adduction", "Abduction : gravité, adducteurs en excentrique", "Adduction : adducteurs en concentrique contre le poids", "Hanche gauche : abducteurs en isométrique"]}, {"id": "situp", "src": "TD2 · questions 1 et 2", "t": "Le tronc et le sit-up", "q": "Nomme les quatre mouvements du tronc avec leurs muscles, puis dis quel muscle travaille dans chaque phase d’un sit-up.", "cor": "<h4>Les quatre mouvements</h4><p class='gq'><b>Inclinaison latérale</b> (unilatérale, homolatérale) : carré des lombes, obliques interne et externe, érecteurs du rachis.<br><b>Extension</b> (bilatérale) : érecteurs du rachis (longissimus, iliocostal, épineux), grand dorsal, trapèze.<br><b>Rotation</b> (unilatérale) : pour une rotation à gauche, <b>oblique interne droit</b> et <b>oblique externe gauche</b>, toujours en diagonale.<br><b>Flexion</b> (bilatérale) : grand droit de l’abdomen, obliques, psoas.</p><h4>Le sit-up</h4><p class='gq'>Première partie, flexion <b>thoracique et cervicale</b> : ce sont les <b>abdominaux</b>. Deuxième partie, flexion <b>lombaire</b> : c’est le <b>psoas</b> qui prend le relais. Mains derrière la nuque, on ajoute une contrainte cervicale. L’<b>élévation des membres inférieurs tendus</b> est à proscrire, traumatisante pour les lombaires.</p>", "att": ["Inclinaison latérale : unilatérale, homolatérale", "Extension : bilatérale, érecteurs du rachis", "Rotation : obliques en diagonale, interne opposé", "Flexion : grand droit, obliques, psoas", "Sit-up phase 1 : abdominaux, flexion thoracique", "Sit-up phase 2 : psoas, flexion lombaire", "Membres inférieurs tendus à proscrire"]}, {"id": "tir", "src": "TD5 · exercice 3", "t": "Le tir au-dessus de la ligne d’épaules", "q": "Donne les trois phases du geste : mouvement à l’épaule, muscles, régime. Puis explique le conflit sous-acromial.", "cor": "<h4>Les trois phases</h4><p class='gq'><b>1. Armé</b> · extension +, abduction ++, <b>rotation externe +++</b>. Grand rond, deltoïde postérieur, grand dorsal, plus dentelé antérieur et trapèze au-delà de 90°, supra-épineux, deltoïde médian, infra-épineux, petit rond. Régime <b>concentrique</b>.<br><b>2. Accélération</b> · flexion +, <b>rotation interne +++</b>. Deltoïde antérieur, grand pectoral, coraco-brachial, subscapulaire, grand dorsal, grand rond. Régime <b>concentrique</b>.<br><b>3. Décélération</b> · les mêmes muscles qu’à l’armé, cette fois <b>antagonistes</b>, en <b>excentrique</b>.</p><h4>Le conflit sous-acromial</h4><p class='gq'>À l’élévation, le <b>deltoïde</b> tire la tête humérale vers le <b>haut</b>. La coiffe l’<b>abaisse et la recentre</b> dans la glène. Si la coiffe fatigue, ou le <b>dentelé antérieur</b> et le <b>trapèze inférieur</b> qui dégagent l’acromion, la tête remonte et <b>comprime le tendon du supra-épineux</b> sous la voûte acromio-coracoïdienne. Gestes concernés : tir au handball, smash volley ou tennis, lancer de javelot, crawl.</p>", "att": ["Armé : rotation externe +++, concentrique", "Accélération : rotation interne +++, concentrique", "Décélération : mêmes muscles, antagonistes, excentrique", "Le deltoïde tire la tête humérale vers le haut", "La coiffe abaisse et recentre la tête", "Déficit de coiffe → compression du supra-épineux", "Dentelé antérieur et trapèze inférieur dégagent l’acromion", "Handball, volley, tennis, javelot, crawl"]}, {"id": "tennis", "src": "TD5 · exercice 2", "t": "Le tennis elbow", "q": "Quels muscles, quel os, quel geste ? Et pourquoi les amateurs plutôt que les pros ?", "cor": "<h4>Le tendon et ses muscles</h4><p class='gq'>Le <b>tendon extenseur commun</b> s’insère sur la face latérale de l’humérus, sur l’<b>épicondyle latéral</b>. Six muscles s’y insèrent : <b>extenseur ulnaire du carpe</b> (extenseur et adducteur de la main), <b>long</b> et <b>court extenseurs radiaux du carpe</b> (extenseurs et abducteurs), <b>supinateur</b>, <b>extenseur des doigts</b>, <b>extenseur du petit doigt</b>.</p><h4>Le geste</h4><p class='gq'><b>Cinq des six</b> contribuent à l’<b>extension de la main</b> : c’est donc la répétition des <b>revers</b>, où l’extension du poignet est forte.</p><h4>Les amateurs</h4><p class='gq'>La charge dépasse la <b>capacité d’adaptation</b> du tendon : surcharge brutale non préparée, ou préparation insuffisante. Même bien préparé : changement de style ou de surface, nouveau cordage, nouvelle raquette, grip modifié, balles trop lourdes, ou addition d’autres contraintes (bricolage, peinture, jardinage).</p>", "att": ["Tendon extenseur commun sur l’épicondyle latéral", "Six muscles, dont cinq extenseurs de la main", "Extenseur ulnaire, long et court extenseurs radiaux du carpe", "Supinateur, extenseur des doigts, extenseur du petit doigt", "Le geste en cause est le revers", "Charge supérieure à la capacité d’adaptation du tendon"]}];
+var COEUR=[{"q": "Les 4 muscles de la coiffe des rotateurs et leur action", "a": "<b>Supra-épineux</b> : abduction initiale. <b>Infra-épineux</b> : rotation externe. <b>Petit rond</b> : rotation externe et adduction. <b>Subscapulaire</b> : rotation interne.<br>Tous naissent de la <b>scapula</b> et s’insèrent sur l’<b>humérus</b>. Rôle majeur : <b>centrer la tête humérale</b> dans la glène et resserrer la capsule."}, {"q": "L’échelle MRC, de 0 à 5", "a": "<b>0</b> aucune contraction. <b>1</b> contraction visible ou palpable, aucun mouvement. <b>2</b> mouvement complet <b>pesanteur éliminée</b>. <b>3</b> contre la pesanteur, sans résistance. <b>4</b> contre une résistance modérée. <b>5</b> force normale contre résistance maximale."}, {"q": "Le niveau moteur ASIA, c’est quoi exactement", "a": "Le segment médullaire le plus <b>caudal</b> dont un muscle clé est coté <b>sous 4/5</b> (lésion partielle) ou <b>0/5</b> (lésion totale), alors que le muscle clé <b>sus-jacent est à 5/5</b>."}, {"q": "Les muscles clés ASIA de C5 à T1", "a": "<b>C5</b> biceps brachial ou deltoïde, flexion du coude en supination ou abduction d’épaule, nerf musculo-cutané ou axillaire.<br><b>C6</b> extenseurs radiaux du carpe, extension du poignet, nerf radial.<br><b>C7</b> triceps, extension du coude, nerf radial.<br><b>C8</b> fléchisseur profond des doigts, flexion de l’IPD, nerf médian.<br><b>T1</b> abducteur du petit doigt et interosseux dorsaux, abduction des doigts, nerf ulnaire."}, {"q": "Les muscles clés ASIA de C2 et C4", "a": "<b>C2</b> trapèze supérieur ou muscles profonds du cou, flexion, extension et inclinaison cervicale, nerf accessoire (XI) et plexus cervical.<br><b>C4</b> diaphragme ou élévateur de la scapula, inspiration profonde ou élévation de la scapula, nerf phrénique (C3-C5) ou nerf dorsal de la scapula."}, {"q": "Dermatome et myotome", "a": "<b>Dermatome</b> : le territoire <b>cutané</b> innervé par les fibres sensitives d’une racine. <b>Myotome</b> : le <b>groupe de muscles</b> innervés par les axones moteurs d’une même racine."}, {"q": "L’organisation du plexus brachial", "a": "Rameaux antérieurs <b>C5 à T1</b> → <b>troncs</b> (supérieur, moyen, inférieur) → <b>divisions</b> (antérieures, postérieures) → <b>faisceaux</b> (latéral, postérieur, médial) → <b>cinq branches terminales</b> : musculo-cutané, axillaire, médian, radial, ulnaire."}, {"q": "À quoi correspond la racine C8", "a": "À l’espace intervertébral entre <b>C7 et T1</b>. Il n’y a que 7 vertèbres cervicales, et une racine sort <b>entre deux vertèbres</b> : C2 sort entre C1 et C2."}, {"q": "Syndrome de Déjerine-Klumpke", "a": "Atteinte de <b>C8 et T1</b> (tronc inférieur, faisceau médial). Paralysie des muscles <b>intrinsèques de la main</b> : interosseux palmaires (adduction des doigts), interosseux dorsaux (abduction), lombricaux, thénar et hypothénar. Nerf <b>ulnaire</b>."}, {"q": "Pourquoi le grand pectoral est un mauvais muscle clé", "a": "Parce qu’il est innervé de <b>C5 à T1</b> par les nerfs pectoraux latéral et médial : une lésion d’une seule racine n’abolit <b>jamais totalement</b> sa fonction."}, {"q": "Lésion isolée en C6 : pourquoi la flexion du coude reste à 3/5", "a": "Les trois fléchisseurs (<b>biceps</b>, <b>brachial</b>, <b>brachio-radial</b>) sont innervés <b>conjointement par C5 et C6</b> : il reste de l’innervation, avec perte de force. Le biceps est le plus efficace en <b>supination</b>, le brachio-radial en position <b>neutre</b>, et le brachial n’est <b>pas affecté</b> par la prono-supination."}, {"q": "Les 6 rôles d’un muscle dans un mouvement", "a": "<b>Moteur principal</b> : produit la force la plus importante. <b>Synergiste</b> : l’assiste. <b>Agoniste</b> : englobe les deux. <b>Neutralisateur</b> : s’oppose aux mouvements accessoires indésirables. <b>Fixateur</b> : empêche le mouvement des articulations voisines. <b>Stabilisateur</b> : maintient l’alignement des surfaces articulaires."}, {"q": "Les 3 étapes du traitement d’un signal EMG", "a": "<b>Rectification</b> (les négatifs deviennent positifs), <b>enveloppe linéaire</b> par lissage (moindres carrés, moyenne glissante) ou filtrage (<b>passe-bas de Butterworth</b>), puis <b>normalisation</b> sur la <b>contraction volontaire maximale</b>."}, {"q": "Le rythme scapulo-huméral", "a": "De 0 à environ <b>30°</b>, le mouvement se fait surtout à la <b>gléno-humérale</b>. Au-delà, mouvements <b>combinés</b> de l’humérus et de la scapula, dans un rapport d’environ <b>2 pour 1</b>."}, {"q": "Les chiffres des blessures au football", "a": "<b>70 %</b> des entorses et fractures touchent les membres inférieurs, dont <b>25 %</b> de lésions du genou et <b>25 %</b> d’entorses de cheville. Tête et visage jusqu’à <b>22 %</b> du total, dont environ 20 % de commotions. Les fractures ne font que <b>4 %</b> et touchent surtout les membres supérieurs. Plus de blessures en match qu’à l’entraînement."}, {"q": "Les 3 familles de blessures de surutilisation", "a": "<b>Squelettique</b> : fracture de fatigue, élongation des ligaments, arthrose. <b>Musculo-tendineux</b> : tendinite. <b>Fascia</b> : aponévrosite, par exemple plantaire. Elles ne surviennent pas à un instant, elles <b>s’accumulent</b>."}, {"q": "Les pièges de la Synthèse de la prof", "a": "Le <b>triceps brachial</b> est <b>adducteur +++</b> de l’épaule. Le <b>biceps</b> n’est que + en flexion d’épaule mais +++ en adduction. Le <b>brachio-radial</b> est + en pronation <i>et</i> + en supination. Le <b>biceps fémoral</b> est le seul rotateur <b>externe</b> du genou. Le <b>tibial postérieur</b> est l’inverseur +++, les <b>fibulaires</b> les éverseurs +++."}, {"q": "Les écarts entre tes TD et les diapos", "a": "<b>Long palmaire</b> absent chez <b>30 %</b> et non 14 % (diapo 170). <b>Long extenseur des orteils</b> : <b>éversion</b> et non inversion (diapo 199). <b>Long extenseur de l’hallux</b> oublié dans ton tableau cheville, c’est un fléchisseur dorsal principal. <b>Deltoïde antérieur</b> : la diapo 140 dit « rotation ext. », la 153 le classe en rotateur interne, c’est la <b>liste des principaux</b> qui fait foi."}];
+
+/* ============================ ÉTAT ============================ */
+var KEY="anat24_v1";
+var S={tab:"home",c1:{},c2:{},c3:{},c4:{},mi:0,reg:"all"};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+var EXAM_DATE=new Date(2026,11,14,9,15,0);
+function tick(){
+  var ms=EXAM_DATE-new Date();
+  if(ms<=0){$("cd").innerHTML="<b>C’est l’heure.</b>";return}
+  var h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);
+  $("cd").innerHTML="reste <b>"+h+" h "+(m<10?"0":"")+m+"</b>";
+}
+
+/* ============================ PROGRESSION ============================ */
+function pc1(){var n=0,i;for(i=0;i<MUSC.length;i++)if(S.c1[MUSC[i].n]===2)n++;return MUSC.length?n/MUSC.length:0}
+function pc2(){var t=0,i;for(i=0;i<TABX.length;i++){var b=S.c2[TABX[i].id]||0;t+=Math.min(1,b/16)}return TABX.length?t/TABX.length:0}
+function pc3(){var tot=0,ok=0,i,j;for(i=0;i<GESTES.length;i++){var g=GESTES[i];for(j=0;j<g.att.length;j++){tot++;if((S.c3[g.id]||{})[j])ok++}}return tot?ok/tot:0}
+function pc4(){var n=0,i;for(i=0;i<COEUR.length;i++)if(S.c4[i]===2)n++;return COEUR.length?n/COEUR.length:0}
+
+/* ============================ COCKPIT ============================ */
+var GOALS=[
+ {t:"1 · Nommer",k:"c1",f:pc1,s:"Les muscles du programme : action, composition, insertions. Diapos 96 à 205."},
+ {t:"2 · Faire bouger",k:"c2",f:pc2,s:"Qui est principal, qui est accessoire, à chaque articulation. Le format des TD."},
+ {t:"3 · Analyser",k:"c3",f:pc3,s:"Un geste → les mouvements, les muscles, le régime de contraction."},
+ {t:"★ Par cœur",k:"c4",f:pc4,s:"ASIA, plexus, coiffe, EMG. Du bachotage pur qui rapporte en QCM."}
+];
+function renderHome(){
+  var g=0,i;for(i=0;i<GOALS.length;i++)g+=GOALS[i].f();g=g/GOALS.length;
+  var ms=EXAM_DATE-new Date(),hh=Math.max(0,Math.floor(ms/3600000));
+  var h='<div class="hero"><div class="lbl">Contrôle terminal · lundi 14 décembre · 9h15 · S 009</div>'+
+   '<div class="big" style="margin-top:9px">Trois choses à savoir <em>faire</em>.<br>Pas un chapitre à relire.</div>'+
+   '<p class="sub" style="margin:12px 0 0">La diapo 5 annonce les compétences évaluées : nommer les muscles, connaître les mouvements qu’ils favorisent, et déterminer les muscles sollicités dans une activité avec leur mode de contraction. Cette app ne contient que ça.</p>'+
+   '<div class="bar" style="margin-top:16px"><i style="width:'+Math.round(g*100)+'%"></i></div>'+
+   '<div class="pct">prêt à '+Math.round(g*100)+' % · il reste '+hh+' h</div></div>';
+  h+='<div class="goal">';
+  for(i=0;i<GOALS.length;i++){
+    var p=Math.round(GOALS[i].f()*100);
+    h+='<div class="gc" data-go="'+GOALS[i].k+'"><div class="lbl">Compétence</div><div class="gt">'+GOALS[i].t+'</div>'+
+       '<div class="gs">'+GOALS[i].s+'</div><div class="bar"><i style="width:'+p+'%"></i></div><div class="pct">'+p+' %</div></div>';
+  }
+  h+='</div>';
+  h+='<div class="card"><div class="lbl">L’ordre conseillé</div>'+
+   '<h2 style="margin:8px 0 10px">Si tu ne fais qu’une chose</h2>'+
+   '<p style="margin:0 0 10px">Commence par <b>2 · Faire bouger</b>. C’est la grille de la prof, c’est le format de tes TD, et c’est ce qui se transforme directement en points sur un schéma à remplir ou une question à trou.</p>'+
+   '<p style="margin:0 0 10px">Puis <b>3 · Analyser</b> : six gestes, six corrigés. La troisième compétence est celle que personne ne révise.</p>'+
+   '<p style="margin:0">Garde <b>1 · Nommer</b> pour les temps morts, et <b>★ Par cœur</b> pour ce soir, ça rentre vite et ça ressort intact.</p></div>';
+  h+='<div class="warn"><b>Ce que l’app ne contient pas</b> : les diapos 1 à 66, tombées au contrôle intermédiaire du 23/10. Si tu veux tout le cours, la grande app est sur <b>getsnexora.com/anat/</b>.</div>';
+  $("p-home").innerHTML=h;
+  var cs=$("p-home").querySelectorAll("[data-go]");
+  for(i=0;i<cs.length;i++)cs[i].onclick=function(){go(this.getAttribute("data-go"))};
+}
+
+/* ============================ 1 · NOMMER ============================ */
+function regions(){var r={},i;for(i=0;i<MUSC.length;i++)r[MUSC[i].d]=1;var o=[];for(var k in r)o.push(k);return o.sort()}
+function poolC1(){var o=[],i;for(i=0;i<MUSC.length;i++)if(S.reg==="all"||MUSC[i].d===S.reg)o.push(i);return o}
+function renderC1(){
+  var pool=poolC1();
+  if(S.mi>=pool.length)S.mi=0;
+  var regs=regions();
+  var h='<h1>1 · Nommer</h1><p class="sub">Le nom tombe, tu récites l’action et les insertions, puis tu te notes. Ce que tu rates revient.</p>';
+  h+='<div class="chips"><button class="chip'+(S.reg==="all"?" on":"")+'" data-r="all">Tout <i>('+MUSC.length+')</i></button>';
+  for(var i=0;i<regs.length;i++){
+    var n=0;for(var j=0;j<MUSC.length;j++)if(MUSC[j].d===regs[i])n++;
+    h+='<button class="chip'+(S.reg===regs[i]?" on":"")+'" data-r="'+esc(regs[i])+'">'+esc(regs[i])+' <i>('+n+')</i></button>';
+  }
+  h+='</div>';
+  if(!pool.length){h+='<div class="card">Rien ici.</div>';$("p-c1").innerHTML=h;wireChips();return}
+  var m=MUSC[pool[S.mi]];
+  var st=S.c1[m.n];
+  h+='<div class="prog">'+(S.mi+1)+' / '+pool.length+' · '+(st===2?"su":st===1?"à revoir":"pas encore vu")+'</div>';
+  h+='<div class="dcard"><div class="dname">'+esc(m.n)+'</div><div class="ddom">'+esc(m.d)+'</div>'+
+      '<div class="dans reveal" id="rev"><p><b>Action</b> · '+esc(m.o)+'</p><p><b>Détail</b> · '+esc(m.i)+'</p></div></div>';
+  h+='<div class="row" style="margin-top:13px;justify-content:center" id="acts">'+
+      '<button class="btn pri" id="show">Voir la réponse</button></div>';
+  $("p-c1").innerHTML=h;wireChips();
+  $("show").onclick=function(){
+    $("rev").className="dans reveal on";
+    $("acts").innerHTML='<button class="btn" id="ko">À revoir</button><button class="btn pri" id="okb">Je savais</button>';
+    $("ko").onclick=function(){S.c1[m.n]=1;next()};
+    $("okb").onclick=function(){S.c1[m.n]=2;next()};
+  };
+  function next(){S.mi=(S.mi+1)%pool.length;save();renderC1();renderHome()}
+}
+function wireChips(){
+  var cs=document.querySelectorAll("#p-c1 .chip");
+  for(var i=0;i<cs.length;i++)cs[i].onclick=function(){S.reg=this.getAttribute("data-r");S.mi=0;save();renderC1()};
+}
+
+/* ============================ 2 · FAIRE BOUGER ============================ */
+var TXI=0,TXMODE="etude",TXANS={},TXSHOW=false;
+function txKey(t,r,c){return t+"-"+r+"-"+c}
+function renderC2(){
+  var t=TABX[TXI];
+  var h='<h1>2 · Faire bouger</h1><p class="sub">Les grilles muscle × mouvement de la prof. <b>P</b> = principal, <b>A</b> = accessoire, vide = ne fait pas le mouvement. Clique une case pour la faire tourner.</p>';
+  h+='<div class="chips">';
+  for(var i=0;i<TABX.length;i++){
+    var b=S.c2[TABX[i].id];
+    h+='<button class="chip'+(i===TXI?" on":"")+'" data-x="'+i+'">'+esc(TABX[i].t.split("·")[0].trim())+(b?' <i>'+b+'/20</i>':'')+'</button>';
+  }
+  h+='</div>';
+  h+='<div class="row" style="margin:13px 0 0"><button class="btn'+(TXMODE==="etude"?" pri":"")+'" data-m="etude">Étude</button>'+
+     '<button class="btn'+(TXMODE==="test"?" pri":"")+'" data-m="test">Test</button>'+
+     '<span style="color:var(--mut);font-size:12.5px;flex:1;min-width:160px">'+(TXMODE==="etude"?"Tu lis la grille remplie.":"Tu remplis, puis tu corriges.")+'</span></div>';
+  h+='<div class="card" style="margin-top:12px;padding:12px 14px"><div class="lbl">'+esc(t.j)+'</div><div style="font-weight:800;margin-top:5px">'+esc(t.t)+'</div><div style="color:var(--mut);font-size:12px;margin-top:4px">'+esc(t.src)+'</div></div>';
+  h+='<div class="txwrap"><table class="tx"><thead><tr><th>Muscle</th>';
+  for(i=0;i<t.cols.length;i++)h+='<th>'+esc(t.cols[i])+'</th>';
+  h+='</tr></thead><tbody>';
+  for(var r=0;r<t.rows.length;r++){
+    var row=t.rows[r];
+    h+='<tr><td>'+esc(row.m)+'</td>';
+    for(var c=0;c<row.v.length;c++){
+      var good=row.v[c],mine=TXANS[txKey(TXI,r,c)]||"";
+      if(TXMODE==="etude"){
+        h+='<td><span class="txc '+(good==="P"?"p":good==="A"?"a":"")+'" style="display:block;line-height:36px">'+(good||"·")+'</span></td>';
+      }else if(TXSHOW){
+        var cl=mine===good&&good?"p":(!mine&&!good?"":(mine&&mine!==good?"ko":"mis"));
+        var lab=mine||"·";if(mine!==good)lab=(mine||"·")+" → "+(good||"·");
+        h+='<td><span class="txc '+cl+'" style="display:block;line-height:36px;font-size:11.5px">'+lab+'</span></td>';
+      }else{
+        h+='<td><button class="txc '+(mine==="P"?"p":mine==="A"?"a":"")+'" data-r="'+r+'" data-c="'+c+'">'+(mine||"·")+'</button></td>';
+      }
+    }
+    h+='</tr>';
+  }
+  h+='</tbody></table></div>';
+  if(TXMODE==="etude"){
+    var notes="";
+    for(r=0;r<t.rows.length;r++)if(t.rows[r].nt)notes+='<div class="txnote"><b>'+esc(t.rows[r].m)+'</b> · '+esc(t.rows[r].nt)+'</div>';
+    if(notes)h+='<div class="card" style="padding:0;margin-top:12px">'+notes+'</div>';
+    h+='<div class="row" style="margin-top:13px"><button class="btn pri" id="tot">Passer au test</button></div>';
+  }else if(!TXSHOW){
+    h+='<div class="row" style="margin-top:13px"><button class="btn pri" id="tck">Corriger</button><button class="btn" id="trz">Tout effacer</button></div>';
+  }else{
+    var tot=0,ok=0,ko=0;
+    for(r=0;r<t.rows.length;r++)for(c=0;c<t.rows[r].v.length;c++){
+      var g2=t.rows[r].v[c],m2=TXANS[txKey(TXI,r,c)]||"";
+      if(g2)tot++;
+      if(g2&&m2===g2)ok++;
+      if(!g2&&m2)ko++;
+    }
+    var n20=Math.max(0,Math.round((ok-ko)/tot*200)/10);
+    if(!S.c2[t.id]||n20>S.c2[t.id]){S.c2[t.id]=n20;save();renderHome()}
+    h+='<div class="card" style="text-align:center;margin-top:13px"><div class="score">'+String(n20).replace(".",",")+' / 20</div>'+
+       '<div class="pct">'+ok+' case'+(ok>1?"s":"")+' juste'+(ok>1?"s":"")+' sur '+tot+' à remplir'+(ko?' · '+ko+' faux positif'+(ko>1?"s":""):"")+'</div>'+
+       '<div class="row" style="justify-content:center;margin-top:13px"><button class="btn" id="trv">Revoir en étude</button><button class="btn pri" id="trt">Refaire</button></div></div>';
+  }
+  $("p-c2").innerHTML=h;
+  var cs=$("p-c2").querySelectorAll("[data-x]");
+  for(i=0;i<cs.length;i++)cs[i].onclick=function(){TXI=+this.getAttribute("data-x");TXSHOW=false;renderC2()};
+  cs=$("p-c2").querySelectorAll("[data-m]");
+  for(i=0;i<cs.length;i++)cs[i].onclick=function(){TXMODE=this.getAttribute("data-m");TXSHOW=false;renderC2()};
+  cs=$("p-c2").querySelectorAll("button.txc");
+  for(i=0;i<cs.length;i++)cs[i].onclick=function(){
+    var k=txKey(TXI,+this.getAttribute("data-r"),+this.getAttribute("data-c")),v=TXANS[k]||"";
+    TXANS[k]=v===""?"P":v==="P"?"A":"";
+    renderC2();
+  };
+  if($("tot"))$("tot").onclick=function(){TXMODE="test";TXSHOW=false;renderC2()};
+  if($("tck"))$("tck").onclick=function(){TXSHOW=true;renderC2()};
+  if($("trz"))$("trz").onclick=function(){TXANS={};renderC2()};
+  if($("trv"))$("trv").onclick=function(){TXMODE="etude";TXSHOW=false;renderC2()};
+  if($("trt"))$("trt").onclick=function(){
+    for(var k in TXANS)if(k.indexOf(TXI+"-")===0)delete TXANS[k];
+    TXSHOW=false;renderC2();
+  };
+}
+
+/* ============================ 3 · ANALYSER ============================ */
+function renderC3(){
+  var h='<h1>3 · Analyser</h1><p class="sub">La compétence que personne ne révise, et celle qui sépare 12 de 16. Pour chaque geste : tu réponds de tête, tu ouvres le corrigé, tu coches ce que tu avais.</p>';
+  h+='<div class="ok"><b>La méthode, toujours la même</b> · 1. quels mouvements, à quelle articulation. 2. quels muscles les produisent. 3. est-ce qu’ils raccourcissent (concentrique), s’allongent en freinant (excentrique) ou tiennent sans bouger (isométrique).</div>';
+  for(var i=0;i<GESTES.length;i++){
+    var g=GESTES[i],st=S.c3[g.id]||{},n=0;
+    for(var j=0;j<g.att.length;j++)if(st[j])n++;
+    h+='<div class="card"><div class="lbl">'+esc(g.src)+'</div><h2 style="margin:7px 0 4px">'+esc(g.t)+'</h2>'+
+       '<p class="gq">'+g.q+'</p>'+
+       '<div class="bar"><i style="width:'+Math.round(n/g.att.length*100)+'%"></i></div><div class="pct">'+n+' / '+g.att.length+' attendus cochés</div>'+
+       '<div class="row" style="margin-top:11px"><button class="btn sm" data-g="'+i+'">'+(st.open?"Masquer":"Voir le corrigé")+'</button></div>'+
+       '<div class="reveal'+(st.open?" on":"")+'" id="g'+i+'">';
+    h+='<div class="gstep">'+g.cor+'</div>';
+    h+='<h4>Coche ce que tu avais trouvé</h4>';
+    for(j=0;j<g.att.length;j++)
+      h+='<label class="chk'+(st[j]?" done":"")+'"><input type="checkbox" data-gi="'+i+'" data-ai="'+j+'"'+(st[j]?" checked":"")+'><span>'+g.att[j]+'</span></label>';
+    h+='</div></div>';
+  }
+  $("p-c3").innerHTML=h;
+  var cs=$("p-c3").querySelectorAll("[data-g]");
+  for(var k=0;k<cs.length;k++)cs[k].onclick=function(){
+    var i=+this.getAttribute("data-g"),g=GESTES[i];
+    S.c3[g.id]=S.c3[g.id]||{};S.c3[g.id].open=!S.c3[g.id].open;save();renderC3();
+  };
+  cs=$("p-c3").querySelectorAll("input[data-gi]");
+  for(k=0;k<cs.length;k++)cs[k].onchange=function(){
+    var i=+this.getAttribute("data-gi"),j=+this.getAttribute("data-ai"),g=GESTES[i];
+    S.c3[g.id]=S.c3[g.id]||{};S.c3[g.id][j]=this.checked;save();renderC3();renderHome();
+  };
+}
+
+/* ============================ ★ PAR CŒUR ============================ */
+function renderC4(){
+  var done=0,i;for(i=0;i<COEUR.length;i++)if(S.c4[i]===2)done++;
+  var h='<h1>★ Par cœur</h1><p class="sub">Du bachotage pur, ça rentre en une heure et ça ressort intact en QCM. '+done+' sur '+COEUR.length+' acquises.</p>';
+  for(i=0;i<COEUR.length;i++){
+    var st=S.c4[i];
+    h+='<div class="qa" id="qa'+i+'"><div class="qq" data-o="'+i+'" style="cursor:pointer">'+(st===2?"◆ ":st===1?"◇ ":"○ ")+COEUR[i].q+'</div>'+
+       '<div class="ra">'+COEUR[i].a+
+       '<div class="row" style="margin-top:11px"><button class="btn sm" data-k="'+i+'">À revoir</button><button class="btn sm pri" data-s="'+i+'">Acquis</button></div></div></div>';
+  }
+  $("p-c4").innerHTML=h;
+  var cs=$("p-c4").querySelectorAll("[data-o]");
+  for(i=0;i<cs.length;i++)cs[i].onclick=function(){
+    var e=$("qa"+this.getAttribute("data-o"));e.className=e.className.indexOf("open")<0?"qa open":"qa";
+  };
+  cs=$("p-c4").querySelectorAll("[data-s]");
+  for(i=0;i<cs.length;i++)cs[i].onclick=function(){S.c4[+this.getAttribute("data-s")]=2;save();renderC4();renderHome()};
+  cs=$("p-c4").querySelectorAll("[data-k]");
+  for(i=0;i<cs.length;i++)cs[i].onclick=function(){S.c4[+this.getAttribute("data-k")]=1;save();renderC4();renderHome()};
+}
+
+/* ============================ NAVIGATION ============================ */
+var R={home:renderHome,c1:renderC1,c2:renderC2,c3:renderC3,c4:renderC4};
+function go(t){
+  S.tab=t;save();
+  var ps=document.querySelectorAll(".panel"),i;
+  for(i=0;i<ps.length;i++)ps[i].className="panel"+(ps[i].id==="p-"+t?" on":"");
+  var bs=document.querySelectorAll("[data-t]");
+  for(i=0;i<bs.length;i++)bs[i].className=(bs[i].parentNode.id==="tabbar"?"":"")+(bs[i].getAttribute("data-t")===t?"on":"");
+  R[t]();
+  window.scrollTo(0,0);
+}
+(function(){
+  var bs=document.querySelectorAll("[data-t]");
+  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){go(this.getAttribute("data-t"))};
+  renderHome();renderC1();renderC2();renderC3();renderC4();
+  go(S.tab||"home");
+  tick();setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
