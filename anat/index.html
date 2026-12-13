@@ -178,6 +178,10 @@ table.tx td.m i{display:block;font-style:normal;font-weight:400;font-size:11.5px
 .txlg b{font-family:var(--fh)}
 .txsrc{font-size:12px;color:var(--ink2);margin:4px 0 0}
 .txsc{font-family:var(--fh);font-weight:800;font-size:30px;letter-spacing:-1px}
+.corebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.cbtn{background:var(--acc,#c8f45c);color:#0b0f0b;border:none;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;letter-spacing:.01em}
+.cbtn:not(.on){background:transparent;color:var(--mut);border:1px solid var(--line)}
+.corehint{font-size:12px;color:var(--mut);flex:1;min-width:180px}
 table.sy{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13.5px}
 table.sy th{text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
 table.sy td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top}
@@ -1858,23 +1862,25 @@ var CMS=[
  {n:"CM 5",t:"Coiffe, bras, avant-bras, poignet et tout le membre inférieur"},
  {n:"TD",t:"TD2 à TD5 : application, testing, marche, course et blessures"}
 ];
-function cmCount(c){var n=0,i;for(i=0;i<QCM.length;i++)if(c==="all"||QCM[i].cm===+c)n++;return n}
+function cmCount(c){var n=0,i;for(i=0;i<QCM.length;i++){if(S.core!==false&&CORE.indexOf(i)<0)continue;if(c==="all"||QCM[i].cm===+c)n++}return n}
 function qcmBar(){
-  var h='<div class="segs" id="segcm"><button class="seg'+(S.cm==="all"?" on":"")+'" data-cm="all">Tout ('+QCM.length+')</button>';
+  var h='<div class="corebar"><button class="cbtn'+(S.core!==false?" on":"")+'" id="coreT">'+(S.core!==false?"◆ Noyau 24 h · "+CORE.length+" questions":"◇ Banque complète · "+QCM.length+" questions")+'</button><span class="corehint">'+(S.core!==false?"Une question par notion, tout le programme couvert. Clique pour ouvrir le reste.":"Les "+QCM.length+" questions. Clique pour revenir au noyau.")+'</span></div>';h+='<div class="segs" id="segcm"><button class="seg'+(S.cm==="all"?" on":"")+'" data-cm="all">Tout ('+cmCount("all")+')</button>';
   for(var i=1;i<=CMS.length;i++){if(!cmCount(i))continue;h+='<button class="seg'+(S.cm===String(i)?" on":"")+'" data-cm="'+i+'">'+(CMS[i-1].n==="TD"?"Les TD":"CM "+i)+' ('+cmCount(i)+')</button>';}
   h+='</div>';
   if(S.cm!=="all")h+='<div class="cmhint">'+CMS[+S.cm-1].t+'</div>';
   return h;
 }
 function wireBar(){
+  var ct=$("coreT");if(ct)ct.onclick=function(){S.core=(S.core===false);save();renderQCM()};
   var b=$("segcm");if(!b)return;
   b.onclick=function(e){
     var t=e.target.closest("[data-cm]");if(!t)return;
     S.cm=t.getAttribute("data-cm");save();renderQCM();buzz(6);
   };
 }
+var CORE=[0,2,3,5,6,8,9,10,12,16,18,19,23,24,25,26,27,28,37,41,48,49,50,57,66,67,74,75,76,78,79,80,82,83,87,91,92,94,95,97,99,102,105,106,113,115,119,121,124,132,133,134,136,138,141,144,146,149,152,153,154,155,156,158,160,161,171,173,175,176,177,181,183,185,187,188,191,193,197,199,203,204,207,212,213,216,218,220,221,224,226,227,231,242,245,246,256,259,260,263,277,340];
 function renderQCM(){
-  QQ=[];for(var i=0;i<QCM.length;i++)if(S.cm==="all"||QCM[i].cm===+S.cm)QQ.push(i);
+  QQ=[];for(var i=0;i<QCM.length;i++){if(S.core!==false&&CORE.indexOf(i)<0)continue;if(S.cm==="all"||QCM[i].cm===+S.cm)QQ.push(i)}
   QQ.sort(function(a,b){
     var sa=(S.qcm[a]===undefined)?0:(S.qcm[a]?2:-1),sb=(S.qcm[b]===undefined)?0:(S.qcm[b]?2:-1);
     return sa!==sb?sa-sb:(Math.random()-.5);
