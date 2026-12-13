@@ -1597,7 +1597,7 @@ var XLISTES=[
 var XFMT={qcm:"QCM",card:"Réponse écrite",liste:"Restitution",redac:"Rédaction"};
 /* ============ ÉTAT ============ */
 var KEY="anat_rev_v1";
-var S={lvl:{},qcm:{},exam:{},combo:0,best:0,chap:"all",size:"all",theme:"carbon",xLast:"",cm:"all"};
+var S={lvl:{},qcm:{},exam:{},combo:0,best:0,chap:"all",size:"all",theme:"carbon",xLast:"",cm:"all",err:false};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)S[k]=p[k]}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
@@ -1867,6 +1867,14 @@ function qcmBar(){
   var h='<div class="corebar"><button class="cbtn'+(S.core!==false?" on":"")+'" id="coreT">'+(S.core!==false?"◆ Noyau 24 h · "+CORE.length+" questions":"◇ Banque complète · "+QCM.length+" questions")+'</button><span class="corehint">'+(S.core!==false?"Une question par notion, tout le programme couvert. Clique pour ouvrir le reste.":"Les "+QCM.length+" questions. Clique pour revenir au noyau.")+'</span></div>';h+='<div class="segs" id="segcm"><button class="seg'+(S.cm==="all"?" on":"")+'" data-cm="all">Tout ('+cmCount("all")+')</button>';
   for(var i=1;i<=CMS.length;i++){if(!cmCount(i))continue;h+='<button class="seg'+(S.cm===String(i)?" on":"")+'" data-cm="'+i+'">'+(CMS[i-1].n==="TD"?"Les TD":"CM "+i)+' ('+cmCount(i)+')</button>';}
   h+='</div>';
+  var nk=0,ne=0,nv=0,ii;
+  for(ii=0;ii<QCM.length;ii++){
+    if(S.core!==false&&CORE.indexOf(ii)<0)continue;
+    if(S.cm!=="all"&&QCM[ii].cm!==+S.cm)continue;
+    if(S.qcm[ii]===1)nk++;else if(S.qcm[ii]===0)ne++;else nv++;
+  }
+  h+='<div class="corebar" style="margin-top:10px"><button class="cbtn'+(S.err===true?" on":"")+'" id="errT">'+(S.err===true?"✗ Mes erreurs · "+ne+" question"+(ne>1?"s":""):"Refaire mes erreurs ("+ne+")")+'</button>'+
+     '<span class="corehint">'+nk+' connue'+(nk>1?"s":"")+' · '+ne+' à revoir · '+nv+' jamais vue'+(nv>1?"s":"")+(S.err===true?" · tu ne vois que tes erreurs":"")+'</span></div>';
   if(S.cm!=="all")h+='<div class="cmhint">'+CMS[+S.cm-1].t+'</div>';
   return h;
 }
@@ -1877,10 +1885,12 @@ function wireBar(){
     var t=e.target.closest("[data-cm]");if(!t)return;
     S.cm=t.getAttribute("data-cm");save();renderQCM();buzz(6);
   };
+  if($("errT"))$("errT").onclick=function(){S.err=(S.err!==true);save();renderQCM()};
 }
 var CORE=[0,2,3,5,6,8,9,10,12,16,18,19,23,24,25,26,27,28,37,41,48,49,50,57,66,67,74,75,76,78,79,80,82,83,87,91,92,94,95,97,99,102,105,106,113,115,119,121,124,132,133,134,136,138,141,144,146,149,152,153,154,155,156,158,160,161,171,173,175,176,177,181,183,185,187,188,191,193,197,199,203,204,207,212,213,216,218,220,221,224,226,227,231,242,245,246,256,259,260,263,277,340];
 function renderQCM(){
-  QQ=[];for(var i=0;i<QCM.length;i++){if(S.core!==false&&CORE.indexOf(i)<0)continue;if(S.cm==="all"||QCM[i].cm===+S.cm)QQ.push(i)}
+  QQ=[];for(var i=0;i<QCM.length;i++){if(S.err===true&&S.qcm[i]!==0)continue;if(S.err!==true&&S.core!==false&&CORE.indexOf(i)<0)continue;if(S.cm==="all"||QCM[i].cm===+S.cm)QQ.push(i)}
+  if(S.err===true&&!QQ.length){S.err=false;save();for(var i2=0;i2<QCM.length;i2++){if(S.core!==false&&CORE.indexOf(i2)<0)continue;if(S.cm==="all"||QCM[i2].cm===+S.cm)QQ.push(i2)}}
   QQ.sort(function(a,b){
     var sa=(S.qcm[a]===undefined)?0:(S.qcm[a]?2:-1),sb=(S.qcm[b]===undefined)?0:(S.qcm[b]?2:-1);
     return sa!==sb?sa-sb:(Math.random()-.5);
