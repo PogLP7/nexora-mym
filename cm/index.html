@@ -286,6 +286,27 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   .liveband{margin:0 14px 18px;gap:14px}
   .lvals{gap:16px}
 }
+
+/* ===== examen blanc et attendus ===== */
+.xbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:6;
+  background:var(--glass-hi);backdrop-filter:blur(18px);border:1px solid var(--line-strong);
+  border-radius:18px;padding:12px 18px;margin-bottom:18px}
+.xbar b{font-family:"Martian Mono",monospace;font-size:22px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.xtrack{flex:1;min-width:110px;height:6px;border-radius:99px;background:var(--surface-2);
+  border:1px solid var(--line-strong);overflow:hidden}
+.xfill{height:100%;width:0;background:linear-gradient(90deg,var(--art),var(--ven));transition:width .9s linear}
+.xcopy{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;
+  padding:14px;white-space:pre-wrap;font-size:15.5px;line-height:1.55}
+.xatt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:11px;
+  cursor:pointer;color:var(--warn);border:1px solid transparent;transition:border-color .2s,color .2s}
+.xatt:hover{border-color:var(--line-strong)}
+.xatt.on{color:var(--ok)}
+.arow{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:12px;
+  border:1px solid transparent;cursor:pointer;transition:border-color .2s,background .2s}
+.arow:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.amk{flex:0 0 auto;font-weight:700;font-family:"Martian Mono",monospace;font-size:15px;line-height:1.5}
+.atxt{flex:1 1 220px;line-height:1.5}
+.xmk{flex:0 0 auto;font-weight:700}
 </style>
 </head>
 <body>
@@ -296,13 +317,14 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   <div class="inner">
     <div class="kicker casc" style="animation-delay:.06s">
       <span class="dotp"></span>
-      <span class="mono">L2 APA · STAPS · CM 1 — Connaissance du cerveau</span>
+      <span class="mono">L2 APA · STAPS · CM 1 à CM 5 — contrôle terminal le 16/12</span>
     </div>
     <h1>Contrôle<br>moteur</h1>
-    <p class="sub">Structures, aires corticales, neurotransmetteurs, développement &amp; plasticité. Tout le cours, prêt à être pompé dans ta substance grise.</p>
+    <p class="sub">Du cerveau et de ses aires jusqu’au vieillissement, en passant par l’enfance, l’adolescence et l’âge adulte. L’épreuve, ce sont des questions qui commencent par « expliquez » : va d’abord dans <em>Attendus</em> et <em>Examen blanc</em>.</p>
     <div class="btnrow">
-      <button class="btn pri casc" style="animation-delay:.24s" data-go="flash">Lancer les flashcards</button>
-      <button class="btn casc" style="animation-delay:.30s" data-go="qcm">Faire le QCM</button>
+      <button class="btn pri casc" style="animation-delay:.24s" data-go="att">Répondre aux questions du prof</button>
+      <button class="btn casc" style="animation-delay:.30s" data-go="exam">Examen blanc · 1 h</button>
+      <button class="btn casc" style="animation-delay:.36s" data-go="flash">Flashcards</button>
     </div>
     <div class="tiles">
       <div class="tile casc" style="animation-delay:.36s"><b id="t-fl">0</b><span class="mono">flashcards</span></div>
@@ -328,6 +350,8 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
     <button class="tabb" data-t="qcm">QCM</button>
     <button class="tabb" data-t="struct">Structures</button>
     <button class="tabb" data-t="listes">Restitution</button>
+    <button class="tabb" data-t="att">Attendus</button>
+    <button class="tabb" data-t="exam">Examen blanc</button>
   </div>
   <div id="scrollbar"></div>
 </nav>
@@ -614,6 +638,270 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
     </ul>
   </div>
 
+
+  <div class="card tilt reveal" style="border-color:var(--art)"><div class="glare"></div>
+    <span class="chip rev">à lire avant de réviser les CM 2 à 5</span>
+    <h3 style="margin-top:12px">D’où vient ce contenu, et ce qu’il faut vérifier</h3>
+    <p>Les diaporamas du prof sur Moodle sont des <em>supports à trous</em> : les titres, les auteurs, les chiffres des tableaux et les questions y sont, mais les définitions ont été dictées en cours et restent <em>vides dans le PDF</em>. Ce qui suit a donc été reconstruit à partir de trois sources : les <em>mots-clés et tableaux</em> des diapos, la <em>correction du CC1</em> (la seule source où le prof écrit ses réponses en entier), et la <em>littérature de référence</em> citée dans les diapos.</p>
+    <p style="margin-top:10px">Conséquence pratique : <em>tes notes de cours font foi</em> si elles disent autre chose. Deux chiffres en particulier ne figurent pas dans les diapos et viennent des études elles-mêmes : les <em>95 %</em> du volume adulte à 6 ans (Casey et al., 2008) et la perte d’environ <em>1,4 %</em> du groupe témoin chez Erickson et al. (2011).</p>
+    <p style="margin-top:10px"><b>Le format de l’épreuve</b>, lui, est sûr : il vient de la correction du CC1. Des questions qui commencent par « <em>expliquez</em> », notées <em>3 à 5 points</em>, où il faut <em>mobiliser le cours</em>, <em>nommer les auteurs</em> et <em>ne jamais rester dans la généralité</em>.</p>
+  </div>
+
+  <h2>5 · L’enfance : construire et élaguer <span class="mono" style="font-size:13px;opacity:.7">CM 2</span></h2>
+
+  <div class="card hero-card tilt reveal"><div class="glare"></div>
+    <span class="chip src">Source · CM 2</span>
+    <h3 style="margin-top:12px">Les 8 étapes de la construction</h3>
+    <p>Stiles et Jernigan (2010) ; Gilmore et al. (2018). On fabrique, on déplace, on spécialise, on câble, on connecte, on taille, on isole, on dédie.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>étape</th><th>ce qui se passe</th></tr></thead>
+      <tbody>
+        <tr><td class="v">1 Neurogenèse</td><td>Fabrication des neurones à partir des <em>cellules souches</em>. 3 semaines le feuillet, 6 semaines les divisions, 8 semaines le premier cortex.</td></tr>
+        <tr><td class="v">2 Migration</td><td>Chaque neurone gagne sa <em>position définitive</em>, en couches, guidé par la protéine <em>REELINE</em> (Rice et Curran, 2021).</td></tr>
+        <tr><td class="v">3 Différenciation</td><td>Le neurone prend son <em>identité</em> et sa <em>fonction</em>.</td></tr>
+        <tr><td class="v">4 Croissance</td><td>Axones et dendrites poussent : le <em>câblage primitif</em>.</td></tr>
+        <tr><td class="v">5 Synaptogenèse</td><td><em>Surproduction</em> de synapses pour <em>explorer, tester, stabiliser, spécialiser</em> (Knudsen, 2004).</td></tr>
+        <tr><td class="v">6 Élagage</td><td>On taille ce qui ne sert pas : <em>remodelage</em> et <em>spécialisation</em> (Gilmore et al., 2018).</td></tr>
+        <tr><td class="v">7 Myélinisation</td><td>La gaine <em>accélère</em> la conduction. Maturation <em>tardive</em>, du sensorimoteur vers le frontal, jusque vers 30 ans.</td></tr>
+        <tr><td class="v">8 Spécialisation</td><td>Chaque réseau se <em>dédie</em> à sa tâche.</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Par-dessus ces 8 étapes, le cours pose un cadre en 5 temps : <em>construction → maturation → expérience → plasticité → apprentissage</em>. Le cerveau <em>n’est pas fini à la naissance</em>, et l’enfant n’est pas un « petit cerveau adulte ».</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">le cœur du chapitre</span>
+    <h3 style="margin-top:12px">« Use it or lose it » et la règle de Hebb</h3>
+    <p>Les connexions utilisées se <em>renforcent</em>, les autres <em>s’affaiblissent ou disparaissent</em>. Règle de <em>Hebb</em> (1949) : « des <em>neurones qui s’excitent ensemble se lient entre eux</em> ». Une <em>action répétée</em> modifie progressivement les réseaux qui participent à cette action.</p>
+    <p style="margin-top:10px"><b>La nuance qui rapporte des points :</b> l’élagage n’est pas une perte. On ferme des possibles, mais on gagne en <em>vitesse</em> et en <em>efficience</em> : un cerveau <em>généraliste</em> devient un cerveau <em>spécialisé</em>. Dire « c’est mauvais » est faux, dire « c’est bien » est creux : c’est <em>utile et nécessaire</em>, au prix d’une fenêtre qui se referme.</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">tombé au CC1</span>
+    <h3 style="margin-top:12px">Maturation, plasticité, apprentissage, et les deux périodes</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>terme</th><th>définition exacte</th></tr></thead>
+      <tbody>
+        <tr><td class="v">maturation</td><td>Transformation progressive liée au développement <em>physiologique</em>.</td></tr>
+        <tr><td class="v">plasticité</td><td>Capacité du système nerveux à <em>se modifier</em>.</td></tr>
+        <tr><td class="v">apprentissage</td><td>Modification relativement <em>durable</em> d’une capacité, liée à l’<em>expérience</em>.</td></tr>
+        <tr><td class="v">période critique</td><td>L’expérience est <em>nécessaire</em> pendant cette période.</td></tr>
+        <tr><td class="v">période sensible</td><td>L’expérience est particulièrement <em>efficace</em> à cette période.</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px"><b>Le piège :</b> un enfant peut devenir meilleur parce que son SN <em>mûrit</em>, parce qu’il <em>pratique</em>, ou les <em>deux</em>. Une meilleure <em>performance</em> ne signifie pas automatiquement un meilleur <em>apprentissage</em>.</p>
+    <p style="margin-top:10px"><b>La fenêtre d’opportunité :</b> durant une période, la construction des réseaux est <em>facilitée</em> ; quand la fenêtre se ferme, le SN <em>reste plastique</em> mais les modifications sont plus <em>difficiles</em> ou demandent d’<em>autres conditions</em>.</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">du cerveau au geste</span>
+    <h3 style="margin-top:12px">Bouger, c’est aussi apprendre</h3>
+    <p>L’activité motrice <em>produit</em> des informations sensorielles qui modifient le cerveau, qui modifie le mouvement : <em>perception → action → perception</em>. Le mouvement n’est pas une simple sortie, c’est une <em>source d’expérience</em>.</p>
+    <ul>
+      <li><b>Cortex</b> — commande volontaire et planification.</li>
+      <li><b>Cervelet</b> — <em>compare</em> le prévu et le réalisé, détecte l’<em>erreur</em>, corrige.</li>
+      <li><b>Ganglions de la base</b> — le « <em>casier des possibles</em> » : <em>sélection</em> du programme, inhibition des autres, <em>automatisation</em>.</li>
+    </ul>
+    <p style="margin-top:10px">Quatre phases : <em>première enfance</em> (croissance très rapide), <em>enfance</em> (organisation et spécialisation), <em>adolescence</em> (remodelage), <em>début de l’âge adulte</em> (maturation de certains réseaux). Le développement <em>n’est pas linéaire</em>. La <em>variabilité</em> des essais est le matériau de l’apprentissage, et l’<em>automatisation</em> libère de l’attention sans rendre le geste parfait.</p>
+    <p style="margin-top:10px"><b>Lésion précoce :</b> plusieurs chemins mènent à une action, donc une réorganisation est possible. <em>MAIS</em> le jeune cerveau est aussi plus <em>vulnérable</em> : la fonction récupérée <em>occupe</em> des réseaux prévus pour autre chose.</p>
+  </div>
+
+  <h2>6 · L’adolescence : remodeler sous influence <span class="mono" style="font-size:13px;opacity:.7">CM 3</span></h2>
+
+  <div class="card hero-card tilt reveal"><div class="glare"></div>
+    <span class="chip src">Source · CM 3</span>
+    <h3 style="margin-top:12px">Le paradoxe de départ</h3>
+    <p>L’adolescence (<em>11 à 21 ans</em>) est la période de <em>meilleure santé physique</em>, et pourtant la <em>mortalité est multipliée</em> : <em>2500 à 2600 décès</em> par an en France, surtout <em>accidents de la route</em> et <em>suicide</em> (Spear, 2013). C’est un cerveau qui tend vers la <em>prise de risque</em> (Galván, 2021).</p>
+    <p style="margin-top:10px"><b>Comment on l’étudie :</b> l’<em>IRM</em> donne la photo (tumeur, lésion), l’<em>IRMf</em> le film, en mesurant l’<em>oxygénation</em> du sang (effet <em>BOLD</em>). S’y ajoutent l’<em>EEG</em> et la <em>fNIRS</em> (Blakemore, 2012).</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">structure</span>
+    <h3 style="margin-top:12px">Un second pic, puis l’élagage</h3>
+    <ul>
+      <li>À <em>6 ans</em>, le cerveau atteint environ <em>95 %</em> de son volume adulte (Casey et al., 2008).</li>
+      <li>La densité des <em>épines dendritiques</em> monte à <em>2 à 3 fois</em> le niveau adulte (Petanjek et al., 2011), puis l’<em>élagage</em> taille, surtout en <em>préfrontal</em>.</li>
+      <li>La <em>matière grise</em> culmine vers <em>11-12 ans</em> (frontal, pariétal), plus tard dans le temporal (Giedd et al., 1999), puis décline.</li>
+      <li>La <em>matière blanche</em> augmente de façon <em>linéaire</em> par myélinisation (Casey et al., 2008), le <em>préfrontal en dernier</em> (Yakovlev et Lecours, 1967).</li>
+      <li>Maturation de l’<em>arrière vers l’avant</em> (Gogtay et al., 2004) : le système de récompense est prêt <em>avant</em> les freins.</li>
+    </ul>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">le cœur du chapitre</span>
+    <h3 style="margin-top:12px">Bottom-up contre top-down</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>concept</th><th>rôle</th><th>maturité à l’adolescence</th></tr></thead>
+      <tbody>
+        <tr><td class="v">système limbique</td><td>Réaction immédiate, recherche de plaisir, émotions brutes</td><td>Déjà très <em>actif et dominant</em></td></tr>
+        <tr><td class="v">cortex frontal</td><td>Planification, réflexion, frein des impulsions, régulation</td><td>En <em>développement</em>, influence faible</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Le <em>striatum ventral</em> répond plus fortement à la récompense chez les <em>13-17 ans</em> que chez les enfants et les adultes (Galván et al., 2006). D’où plus de prise de <em>risque</em> et d’<em>impulsivité</em> (Bitan et al., 2006) — mais cette même sensibilité <em>favorise l’apprentissage</em> (Davidow et al., 2016).</p>
+    <p style="margin-top:10px"><b>Seconde fenêtre de plasticité :</b> l’expérience <em>sculpte</em> les circuits, les <em>hormones pubertaires</em> pourraient la déclencher (Sisk et Foster, 2004). Preuve : chez le <em>pianiste</em>, la substance blanche est corrélée aux <em>heures de pratique</em>, surtout à l’adolescence (Bengtsson et al., 2005).</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">garçons / filles</span>
+    <h3 style="margin-top:12px">Un calendrier sexué, pas deux cerveaux</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>mesure</th><th>filles</th><th>garçons</th></tr></thead>
+      <tbody>
+        <tr><td class="v">pic de matière grise</td><td>≈ <em>11 ans</em></td><td>≈ <em>12 ans</em></td></tr>
+        <tr><td class="v">volume limbique</td><td><em>Hippocampe</em> en hausse</td><td><em>Amygdale</em> en hausse</td></tr>
+        <tr><td class="v">hormones</td><td><em>Œstradiol</em> : négatif sur la densité globale et régionale ; œstrogènes positifs sur le limbique</td><td><em>Testostérone</em> : positif sur la densité globale, négatif sur la pariétale</td></tr>
+        <tr><td class="v">temporal médian</td><td>Volumes <em>plus petits</em> chez les plus matures</td><td>Volumes <em>plus grands</em> chez les plus matures</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">(Giedd et al., 1999 ; Lenroot et al., 2007 ; Neufang et al., 2009 ; Peper et al., 2009 ; Bramen et al., 2011, sur 80 adolescents appariés sur la maturité sexuelle.)</p>
+    <p style="margin-top:10px"><b>Prudence d’interprétation, exigée par le CM :</b> les effets <em>persistent</em>, mais le <em>lien avec le comportement reste faible</em> et, en <em>IRMf</em>, les différences sont <em>ténues</em> (Blakemore, 2012). On décrit des <em>calendriers</em>, pas des natures.</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">médias et technologie</span>
+    <h3 style="margin-top:12px">Le cerveau social sous écran</h3>
+    <p><em>6 à 9 heures</em> par jour d’activité médiatique hors devoirs (Rideout, 2015), et une influence des <em>pairs</em> maximale entre <em>10 et 22 ans</em> (Blakemore et Mills, 2014).</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>situation</th><th>réponse neurale</th></tr></thead>
+      <tbody>
+        <tr><td class="v">rejet en ligne</td><td><em>Striatum</em> et <em>cortex cingulaire antéro-dorsal</em>, détresse accrue, atténuée par le soutien (Will et al., 2015 ; Masten et al., 2012)</td></tr>
+        <tr><td class="v">acceptation, « likes »</td><td><em>Striatum ventral</em>, circuit de la <em>récompense</em>, et cortex frontal médial (Achterberg et al., 2017)</td></tr>
+        <tr><td class="v">conformité au groupe</td><td>Ajustement vers la <em>norme</em>, cingulaire antéro-dorsal et <em>insula</em> (Berns et al., 2010 ; Zaki et al., 2011)</td></tr>
+        <tr><td class="v">body image</td><td>Pression sur l’<em>apparence</em>, surtout chez les jeunes filles, réponse accrue au feedback <em>déviant</em> (Knoll et al., 2015)</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px"><em>Fenêtre de sensibilité</em> : l’activité du striatum et du cingulaire antéro-dorsal est <em>accrue à l’adolescence</em> (Vijayakumar et al., 2017). La régulation dépend du <em>préfrontal dorsolatéral</em>, qui mûrit jusqu’à l’âge adulte (Tamnes et al., 2017) : <em>système 1</em> rapide et émotionnel contre <em>système 2</em> lent et réflexif (Casey, 2015).</p>
+    <p style="margin-top:10px"><b>Le sens de la causalité :</b> <em>solitude</em>, <em>harcèlement</em> (Nowland et al., 2017) et <em>colère</em> (Plaisier et Konijn, 2013) amènent aussi à l’usage des réseaux. Ne jamais présenter la relation comme à sens unique.</p>
+  </div>
+
+  <h2>7 · L’âge adulte : apprendre encore <span class="mono" style="font-size:13px;opacity:.7">CM 4</span></h2>
+
+  <div class="card hero-card tilt reveal"><div class="glare"></div>
+    <span class="chip src">Source · CM 4</span>
+    <h3 style="margin-top:12px">Le modèle de l’offre et de la demande</h3>
+    <p>Lövdén et al. (2010) : la <em>structure</em> cérébrale (l’<em>offre</em>) s’ajuste de façon <em>continue mais lente</em> aux <em>demandes</em> de l’activité.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>situation</th><th>effet sur la structure</th></tr></thead>
+      <tbody>
+        <tr><td class="v">demande &gt; offre</td><td><em>Croissance</em> — c’est l’apprentissage</td></tr>
+        <tr><td class="v">demande = offre</td><td><em>Maintien</em></td></tr>
+        <tr><td class="v">absence de demande</td><td><em>Diminution</em> — exemple de l’<em>immobilisation</em> d’un membre</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">C’est l’outil à dégainer pour toute question sur l’adulte : il explique à la fois pourquoi on peut apprendre, et pourquoi on perd ce qu’on ne demande plus.</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">les preuves</span>
+    <h3 style="margin-top:12px">Quatre études à savoir citer</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>étude</th><th>protocole</th><th>résultat</th></tr></thead>
+      <tbody>
+        <tr><td class="v">jonglage<br>Draganski 2004</td><td>24 volontaires, 3 mois, objectif 60 s de cascade à 3 balles</td><td>Matière grise ↑ en <em>MT/V5</em> et <em>sillon intrapariétal gauche</em>, puis <em>retour au niveau initial</em> après 3 mois sans jongler</td></tr>
+        <tr><td class="v">langue étrangère<br>Mårtensson 2012</td><td>Militaires, 3 mois intensifs</td><td><em>Hippocampe</em> ↑ et épaisseur corticale <em>frontale</em> et <em>temporale supérieure gauche</em></td></tr>
+        <tr><td class="v">navigation<br>Lövdén 2012</td><td>4 mois, 42 séances de 50 min, navigateurs contre marcheurs</td><td>Volume hippocampique <em>maintenu</em> chez les navigateurs, déclin chez les témoins</td></tr>
+        <tr><td class="v">aérobie<br>Erickson 2011</td><td>1 an de marche, 3 fois par semaine</td><td>Hippocampe antérieur <em>+2 %</em> contre <em>−1,4 %</em> chez les témoins, <em>BDNF</em> ↑, mémoire ↑</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Ce qui compte le plus, c’est le changement <em>qualitatif</em> : apprendre une tâche <em>nouvelle</em> plutôt que poursuivre une tâche déjà apprise (Driemeyer et al., 2008). Des changements sont possibles <em>dès 7 jours</em> (Lövdén et al., 2013). Et les <em>cerveaux d’experts</em> confirment : hippocampe postérieur du <em>chauffeur de taxi</em> (Maguire et al., 2000), vermis du <em>basketteur</em>, réseau sensorimoteur de la <em>danseuse</em>.</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">le mécanisme</span>
+    <h3 style="margin-top:12px">Le BDNF, engrais des synapses</h3>
+    <p>Une <em>neurotrophine</em> libérée par les <em>neurones actifs</em> (Park et Poo, 2013 ; Lu et al., 2014). <em>Cercle vertueux</em> : plus un circuit est utilisé, plus il produit de BDNF, plus il se renforce.</p>
+    <ul>
+      <li><b>Chez l’enfant</b> — il <em>guide la construction</em> (dendrites, synapses) et <em>règle les périodes critiques</em> en accélérant la maturation des neurones inhibiteurs <em>GABA</em> (Huang et al., 1999 ; Hensch, 2005).</li>
+      <li><b>Chez l’adulte</b> — il soutient le <em>maintien</em> et la <em>plasticité</em>.</li>
+      <li><b>Avec l’exercice</b> — une <em>seule séance</em> l’augmente déjà (Szuhany et al., 2015) ; <em>1 an</em> de marche l’augmente durablement (Erickson et al., 2011).</li>
+    </ul>
+    <p style="margin-top:10px"><b>Le revers :</b> la plasticité peut devenir un <em>frein</em>. Dans la <em>dystonie focale</em> (Byl et al., 1996), la répétition fait <em>fusionner</em> les représentations corticales et produit une <em>cocontraction involontaire</em>. Même logique dans le <em>membre fantôme</em>, la <em>lombalgie chronique</em>, la <em>fibromyalgie</em> (May, 2008) — altérations qui <em>régressent</em> quand la douleur est traitée.</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">activité physique</span>
+    <h3 style="margin-top:12px">Aérobie contre renforcement : l’état des preuves</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th></th><th>aérobie</th><th>renforcement</th></tr></thead>
+      <tbody>
+        <tr><td class="v">populations</td><td>Enfants, jeunes adultes, adultes âgés</td><td>Surtout adultes âgés, <em>aucune étude chez l’enfant</em></td></tr>
+        <tr><td class="v">cognition</td><td><em>Fonctions exécutives</em>, <em>mémoire relationnelle</em></td><td><em>Mémoire</em>, concepts verbaux, <em>attention sélective</em></td></tr>
+        <tr><td class="v">cerveau</td><td>Volume <em>préfrontal</em> et <em>hippocampique</em> ↑, efficience et connectivité ↑</td><td>Peu ou pas d’imagerie rapportée</td></tr>
+        <tr><td class="v">protocole</td><td><em>6 à 12 mois</em>, 3 fois par semaine</td><td><em>6 mois ou plus</em>, <em>50 à 80 % du 1RM</em></td></tr>
+        <tr><td class="v">niveau de preuve</td><td>Le plus <em>solide</em></td><td><em>Émergent</em></td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">(Voss et al., 2011 ; Colcombe et al., 2006 ; Cassilhas et al., 2007 ; Liu-Ambrose et al., 2010.) Chez l’<em>enfant</em>, les effets sont plus marqués sur les <em>compétences perceptives</em> (0,49) que sur le <em>verbal</em> (0,17) (Sibley et Etnier, 2003), et portent plus sur la <em>précision</em> que sur la <em>vitesse</em>. Chez le <em>jeune adulte</em> : <em>même performance, cerveau plus efficient</em>. Contexte : moins de <em>5 %</em> des adultes atteignent 30 min par jour (Troiano et al., 2008).</p>
+  </div>
+
+  <h2>8 · Le vieillissement : décliner et compenser <span class="mono" style="font-size:13px;opacity:.7">CM 5</span></h2>
+
+  <div class="card hero-card tilt reveal"><div class="glare"></div>
+    <span class="chip src">Source · CM 5</span>
+    <h3 style="margin-top:12px">Ce qui décline, ce qui reste</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>décline</th><th>reste stable ou s’améliore</th></tr></thead>
+      <tbody>
+        <tr><td><em>Rappel</em> (Albert et al., 1987)</td><td>Mémoire <em>sémantique</em> (Yankner et al., 2008)</td></tr>
+        <tr><td><em>Mémoire de travail</em> (Craik et al., 1994)</td><td><em>Vocabulaire</em> et connaissances verbales</td></tr>
+        <tr><td><em>Vitesse de traitement</em> (Zelinski et Burnight, 1997)</td><td><em>Durée d’attention</em></td></tr>
+        <tr><td>Fonctions <em>sensorimotrices</em></td><td><em>Stabilité émotionnelle</em> (Williams et al., 2006)</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Le vieillissement <em>normal</em> se distingue de la <em>pathologie</em>. Et on ne perd pas massivement de neurones : les études récentes ne montrent <em>pas de perte neuronale</em> majeure dans le néocortex ni dans l’hippocampe (Burke et Barnes, 2011). Ce qui baisse, c’est la <em>substance blanche</em> (préfrontale, corps calleux antérieur) et la <em>densité synaptique</em>.</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">réseaux</span>
+    <h3 style="margin-top:12px">Du volume aux réseaux</h3>
+    <ul>
+      <li><b>Ségrégation et intégration</b> (Sporns, 2013) — des <em>modules</em> spécialisés qui <em>communiquent</em>. Un cerveau efficace équilibre les deux.</li>
+      <li><b>Chez l’âgé</b> — <em>moins dans</em> les réseaux, <em>plus entre</em> eux : perte de <em>ségrégation</em> (Chan et al., 2014 ; Spreng et al., 2016).</li>
+      <li><b>DMN</b> — actif au <em>repos</em> (rêverie, mémoire autobiographique, projection), se <em>désactive</em> à l’entrée dans la tâche (Raichle et al., 2001) ; sa connectivité <em>baisse</em> avec l’âge (Damoiseaux et al., 2008).</li>
+      <li><b>Rich club</b> — des <em>hubs</em> fortement interconnectés, dont le coefficient suit une <em>courbe en U inversé</em> avec l’âge (van den Heuvel et al., 2012).</li>
+      <li><b>Compensation</b> — recrutement préfrontal <em>plus large</em> et de l’hémisphère <em>controlatéral</em>, donc <em>perte d’asymétrie</em> (Persson et al., 2004), jusqu’à ce que la compensation <em>disparaisse</em> (Remy et al., 2004).</li>
+    </ul>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">mécanismes</span>
+    <h3 style="margin-top:12px">Synapses, calcium, gènes</h3>
+    <p>La <em>LTP</em> (renforcement durable) fonctionne <em>moins bien</em> et la <em>LTD</em> (affaiblissement durable) est <em>favorisée</em> (Barnes, 1979 ; Norris et al., 1996). En cause : une entrée <em>excessive de calcium</em> par les canaux de <em>type L</em> dans la région <em>CA1</em> (Thibault et Landfield, 1996), avec une <em>baisse des tampons</em> comme la <em>calbindine</em> (Geula et al., 2003) : trop de calcium libre devient <em>toxique</em> par <em>excitotoxicité</em>.</p>
+    <p style="margin-top:10px">Côté gènes (Lu et al., 2004), les changements commencent <em>tôt</em> : <em>sous-expression</em> des gènes de la fonction <em>synaptique</em> (glutamate, calcium) et de la plasticité, <em>sur-expression</em> des gènes de <em>défense</em> (antioxydants, immunité).</p>
+    <div class="tblwrap" style="margin-top:14px"><table>
+      <thead><tr><th>marqueur</th><th>vieillissement normal</th><th>MCI</th><th>Alzheimer</th></tr></thead>
+      <tbody>
+        <tr><td class="v">plaques amyloïdes</td><td>Peuvent apparaître (néocortex, hippocampe)</td><td>Plus étendues</td><td>Plus nombreuses et étendues</td></tr>
+        <tr><td class="v">DNF (Tau)</td><td>Surtout <em>cortex entorhinal</em></td><td>Plus étendues</td><td>Nombreuses et étendues</td></tr>
+        <tr><td class="v">perte neuronale</td><td><em>Minimale</em></td><td>Couche 2 de l’entorhinal et <em>CA1</em></td><td><em>Étendue</em>, corrélée à la démence</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">(Terry et al., 1991 ; Price et al., 2001 ; Yankner et al., 2008.) La différence est une affaire de <em>degré et d’étendue</em>, pas de présence ou d’absence d’un marqueur.</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">peut-on encore apprendre ?</span>
+    <h3 style="margin-top:12px">Entraînement cognitif : ce qui marche et ce qui ne marche pas</h3>
+    <p><b>Les 4 méthodes</b> (Lustig et al., 2009) : entraînement aux <em>stratégies</em> (méthode des lieux), entraînement de <em>processus</em> (on cible une fonction), entraînement <em>cardiovasculaire</em>, approches <em>multimodales</em>.</p>
+    <p style="margin-top:10px"><b>Le problème du transfert :</b> le transfert <em>proche</em> fonctionne, avec un effet limité ; le transfert <em>lointain</em>, celui qu’on veut, est <em>rare</em>. L’étude <em>ACTIVE</em> (Willis et al., 2006) montre des effets durables <em>sur 5 ans</em>, mais surtout sur la fonction entraînée.</p>
+    <p style="margin-top:10px"><b>Le principe de recouvrement :</b> plus deux activités sollicitent les <em>mêmes réseaux</em>, plus le transfert est probable (Persson et Reuter-Lorenz, 2008). Exemple : le <em>gyrus frontal inférieur gauche</em> (aire <em>45</em>), partagé par la mémoire de travail et la résistance à la distraction. L’étude du <em>n-back</em> (Dahlin et al., 2008) le prouve a contrario : le jeune active le <em>striatum</em> et transfère, l’âgé ne l’active pas et ne transfère pas. <em>Sans substrat commun, pas de transfert.</em></p>
+    <p style="margin-top:10px"><b>Mais la structure bouge encore :</b> <em>3 mois de jonglage</em> augmentent la matière grise en MT/V5, et aussi dans l’<em>hippocampe</em> et le <em>noyau accumbens</em> chez les seniors ; <em>6 mois d’aérobie</em> n’ont pas d’effet chez le jeune mais en ont chez l’<em>âgé</em>. Une <em>augmentation</em> d’activation traduit un <em>recrutement</em>, une <em>diminution</em> une <em>efficience</em>. Nuance finale : à court terme l’apprentissage moteur est <em>comparable</em> à celui des jeunes, mais la <em>rétention à long terme</em> est <em>altérée</em> (Rodrigue et al., 2005).</p>
+  </div>
+
+  <div class="card tilt reveal"><div class="glare"></div>
+    <span class="chip plus">activité physique</span>
+    <h3 style="margin-top:12px">Les 5 mécanismes et les recommandations</h3>
+    <ul>
+      <li>Augmentation du <em>flux sanguin</em> cérébral et <em>angiogenèse</em> (Lee et al., 2016).</li>
+      <li>Augmentation des facteurs <em>neurotrophiques</em> (<em>BDNF</em>) donc neuroplasticité (Miranda et al., 2019).</li>
+      <li><em>Neurogenèse</em> et survie de nouveaux neurones dans l’<em>hippocampe</em> (Erickson et al., 2010).</li>
+      <li>Réduction possible de la charge <em>amyloïde</em> (Smith et al., 2014).</li>
+      <li>Activation du système <em>immunitaire</em> (Varma et al., 2015).</li>
+    </ul>
+    <p style="margin-top:10px"><b>Recommandations :</b> <em>150 min</em> d’intensité <em>modérée</em> par semaine (5-6/10) ou <em>75 min</em> d’intensité <em>vigoureuse</em> (7-8/10) (Nelson et al., 2007) ; environ <em>5700 pas</em> par jour ou <em>30 min</em> de marche (Yuki et al., 2012) ; commencer par 30 min par jour et <em>réduire la sédentarité</em> (Domingos et al., 2021). <em>Marcher protège la matière grise</em> (Erickson et al., 2010).</p>
+    <p style="margin-top:10px"><b>La limite à citer :</b> chez l’humain, on ne peut pas déterminer les <em>mécanismes cellulaires</em> qui sous-tendent ces effets, ils viennent surtout des <em>modèles animaux</em> (Voss et al., 2011 ; Domingos et al., 2021).</p>
+  </div>
+
 </section>
 
 <!-- ============ FLASHCARDS ============ -->
@@ -658,6 +946,21 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   <div id="lzone"></div>
 </section>
 
+
+<!-- ============ ATTENDUS ============ -->
+<section class="panel" id="p-att">
+  <h2>Attendus</h2>
+  <p style="color:var(--muted);margin-bottom:18px">Les questions du prof, CM 2 à CM 5, une par une dans l’ordre. Tu réponds de mémoire, tu te corriges, et rien ne reste blanc.</p>
+  <div id="azone"></div>
+</section>
+
+<!-- ============ EXAMEN BLANC ============ -->
+<section class="panel" id="p-exam">
+  <h2>Examen blanc</h2>
+  <p style="color:var(--muted);margin-bottom:18px">Le format du contrôle : des questions qui commencent par « expliquez », notées 3 à 5 points. Tu réponds, tu rends, tu te corriges.</p>
+  <div id="xzone"></div>
+</section>
+
 </main>
 
 <footer>
@@ -666,7 +969,7 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,4vw,56px);displa
   <svg class="ecg" viewBox="0 0 640 46" preserveAspectRatio="none">
     <path d="M0,26 L70,26 L86,26 L94,10 L102,40 L110,20 L118,26 L200,26 L216,26 L224,8 L232,42 L240,18 L248,26 L330,26 L346,26 L354,10 L362,40 L370,20 L378,26 L460,26 L476,26 L484,8 L492,42 L500,18 L508,26 L590,26 L640,26"/>
   </svg>
-  <span class="mono" id="footnote">100 milliards de neurones · 52 aires · 1 contrôle</span>
+  <span class="mono" id="footnote">CM 1 à CM 5 · questions à expliquer · contrôle terminal le 16/12, salle S 022</span>
 </footer>
 <script>
 /* ================= DONNÉES ================= */
@@ -675,8 +978,260 @@ var CHAPS=[
  {id:"c1",t:"Structure"},
  {id:"c2",t:"Aires"},
  {id:"c3",t:"Neurotransmetteurs"},
- {id:"c4",t:"Développement"}
+ {id:"c4",t:"Développement"},
+ {id:"c5",t:"Enfance · CM 2"},
+ {id:"c6",t:"Adolescence · CM 3"},
+ {id:"c7",t:"Adulte · CM 4"},
+ {id:"c8",t:"Vieillissement · CM 5"}
 ];
+
+var EXAM=[
+/* ===== CM 2 : PETITE ENFANCE ET PLASTICITE ===== */
+{b:"c5",s:"CM 2 · question type annoncée",
+ q:"Comment le cerveau construit-il sa motricité pendant la petite enfance ?",
+ pl:"Pars des 8 étapes de la construction, puis des 5 étapes du développement (construction, maturation, expérience, plasticité, apprentissage), puis relie au mouvement par la boucle perception-action. Ne reste pas général : nomme les auteurs et dis ce que chaque étape apporte à la motricité.",
+ att:[
+  {k:"stiles|jernigan|gilmore",l:"Le cadre : Stiles et Jernigan (2010) et Gilmore et al. (2018), les 8 étapes de la construction"},
+  {k:"neurogen|neurogén",l:"1 Neurogenèse : fabrication des neurones à partir des cellules souches (3 semaines le feuillet, 6 à 8 semaines le cortex)"},
+  {k:"migration",l:"2 Migration neuronale : les neurones gagnent leur position définitive, guidés par la protéine REELINE (Rice et Curran, 2021)"},
+  {k:"differenciation|différenciation",l:"3 Différenciation : le neurone prend son identité et sa fonction"},
+  {k:"axon|dendrit",l:"4 Croissance axonale et dendritique : le câblage primitif"},
+  {k:"synaptogen|synaptogén",l:"5 Synaptogenèse : surproduction de synapses, le SN crée trop de connexions pour explorer, tester, stabiliser, spécialiser (Knudsen, 2004)"},
+  {k:"elagage|élagage|remodelage",l:"6 Élagage et remodelage : use it or lose it, les connexions utilisées se renforcent, les autres disparaissent (Gilmore et al., 2018)"},
+  {k:"myelin|myélin",l:"7 Myélinisation : la gaine accélère la conduction, maturation tardive qui se poursuit jusque vers 30 ans"},
+  {k:"specialisation|spécialisation",l:"8 Spécialisation fonctionnelle : les réseaux se dédient à une tâche"},
+  {k:"construction|maturation|experience|expérience",l:"Les 5 étapes du développement : construction, maturation, expérience, plasticité, apprentissage (Stiles et Jernigan, 2010)"},
+  {k:"posture|coordination|anticipation|automatisation",l:"Le mouvement influence le cerveau : posture, coordination, anticipation, automatisation"},
+  {k:"perception-action|perception action|boucle",l:"La boucle perception-action : bouger produit des informations sensorielles qui modifient le cerveau, donc bouger c'est aussi apprendre"},
+  {k:"pas fini|naissance|n est pas fini",l:"L'idée directrice : le cerveau n'est pas fini à la naissance, et l'enfant n'est pas un petit cerveau adulte"}]},
+
+{b:"c5",s:"CM 2 · question type annoncée",
+ q:"Expliquez comment l'apprentissage de la marche permet le développement cérébral, synaptique et neuronal pendant la petite enfance.",
+ pl:"Prends la marche comme exemple concret et fais tourner la boucle : le geste produit de l'expérience sensorielle, l'expérience sculpte les synapses, l'élagage et la myélinisation stabilisent le réseau, l'automatisation libère des ressources. Cite Hebb et la période sensible.",
+ att:[
+  {k:"2 ans|2-3 ans|deux ans",l:"Repère chronologique : la marche s'installe vers 2 à 3 ans, en pleine surproduction synaptique"},
+  {k:"hebb",l:"La règle de Hebb (1949) : des neurones qui s'excitent ensemble se lient entre eux, donc l'action répétée modifie les réseaux qui y participent"},
+  {k:"repet|répét",l:"La répétition du pas renforce les circuits sensorimoteurs sollicités"},
+  {k:"elagage|élagage",l:"L'élagage supprime les connexions inutilisées : le réseau devient plus sélectif et plus efficace"},
+  {k:"myelin|myélin",l:"La myélinisation des voies motrices accélère la conduction et rend le geste plus rapide et plus fiable"},
+  {k:"cervelet",l:"Le cervelet compare le mouvement prévu et le mouvement réalisé, et corrige l'erreur"},
+  {k:"ganglions|noyaux gris|striatum",l:"Les ganglions de la base, le casier des possibles, sélectionnent le programme moteur et participent à l'automatisation"},
+  {k:"variabilite|variabilité|essai",l:"La variabilité des essais est le moteur de l'apprentissage : beaucoup de variété avant la stabilisation"},
+  {k:"automatisation|liber|libèr",l:"L'automatisation libère des ressources attentionnelles pour autre chose (regarder, porter, parler en marchant)"},
+  {k:"perception-action|perception action|boucle",l:"La boucle perception-action : le mouvement crée l'information qui construit le cerveau"},
+  {k:"sensible|critique",l:"On est dans une période sensible : l'expérience est particulièrement efficace à ce moment"}]},
+
+{b:"c5",s:"CC1 · question 4 (4 points)",
+ q:"Expliquez le « use it or lose it » en vous appuyant sur la règle de Hebb.",
+ pl:"Définis l'élagage, énonce la règle de Hebb, montre le lien de cause à effet, puis termine par la nuance : l'élagage n'est pas une perte mais une spécialisation.",
+ att:[
+  {k:"renforc",l:"Certaines connexions se renforcent, d'autres s'affaiblissent ou disparaissent"},
+  {k:"elagage|élagage",l:"C'est ce que réalise l'élagage : remodelage ou spécialisation (Gilmore et al., 2018)"},
+  {k:"hebb",l:"La règle de Hebb (1949) : des neurones qui s'excitent ensemble se lient entre eux"},
+  {k:"repet|répét|action repet",l:"Une action répétée modifie progressivement les réseaux qui participent à cette action"},
+  {k:"sensoriel|motrice|malleable|malléable",l:"Les régions sensorielles et motrices sont malléables pendant le développement fœtal et postnatal précoce"},
+  {k:"efficac|efficien|rapide",l:"La nuance : moins de synapses rend le réseau plus efficient, pas plus pauvre"}]},
+
+{b:"c5",s:"CC1 · question 5 (5 points)",
+ q:"Quelle est la différence chez l'enfant entre maturation, plasticité et apprentissage ? Reliez ces trois principes à la période critique et à la période sensible, après les avoir définies.",
+ pl:"Trois définitions courtes et nettes, puis le piège du CM (une meilleure performance ne veut pas dire un meilleur apprentissage), puis les deux périodes et la métaphore de la fenêtre.",
+ att:[
+  {k:"maturation",l:"Maturation : transformation progressive liée au développement physiologique"},
+  {k:"plasticite|plasticité",l:"Plasticité : capacité du système nerveux à se modifier"},
+  {k:"apprentissage",l:"Apprentissage : modification relativement durable d'une capacité, liée à l'expérience"},
+  {k:"interaction|les 3|les trois",l:"Les trois interagissent dans le développement de l'enfant"},
+  {k:"performance",l:"Le piège : un enfant peut progresser parce que son SN mûrit, parce qu'il pratique, ou les deux. Une meilleure performance ne signifie pas automatiquement un meilleur apprentissage"},
+  {k:"critique",l:"Période critique : l'expérience est nécessaire pendant cette période"},
+  {k:"sensible",l:"Période sensible : l'expérience est particulièrement efficace à cette période"},
+  {k:"fenetre|fenêtre",l:"La métaphore de la fenêtre d'opportunité : la construction des réseaux est facilitée, et quand la fenêtre se ferme le SN reste plastique mais les modifications sont plus difficiles ou demandent d'autres conditions"}]},
+
+{b:"c5",s:"Ton angle · à nuancer",
+ q:"L'élagage synaptique est-il une perte pour le cerveau de l'enfant ? Expliquez en nuançant.",
+ pl:"Le piège serait de répondre oui ou non. Montre le coût (on perd des possibles) et le bénéfice (on gagne en efficience et en santé), puis tranche : c'est une spécialisation, pas une perte.",
+ att:[
+  {k:"surproduction|trop",l:"Le point de départ : le SN produit trop de connexions, bien plus qu'il n'en gardera (2 à 3 fois le niveau adulte, Petanjek et al., 2011)"},
+  {k:"cout|coût|perd|disparai",l:"Le coût : des connexions disparaissent, donc des possibles se ferment, et la fenêtre de plasticité se referme"},
+  {k:"efficien|rapide|vitesse",l:"Le bénéfice : moins de synapses rend le traitement plus rapide et plus efficient (Spear, 2013)"},
+  {k:"specialisation|spécialisation|remodelage",l:"Ce n'est pas une destruction mais un remodelage et une spécialisation (Gilmore et al., 2018)"},
+  {k:"hebb|use it",l:"Le critère de sélection est l'usage : use it or lose it, règle de Hebb (1949)"},
+  {k:"patholog|schizo|trouble|exces|excès",l:"La nuance pathologique : un élagage excessif ou mal réglé dans les régions préfrontales est associé à des troubles (Petanjek, 2011)"},
+  {k:"utile|necessaire|nécessaire",l:"La conclusion attendue : l'élagage est utile et nécessaire, il transforme un cerveau généraliste en cerveau spécialisé"}]},
+
+{b:"c5",s:"CM 2 · diapo 17",
+ q:"Le cerveau de l'enfant récupère-t-il « mieux » après une lésion ? Expliquez.",
+ pl:"Annonce l'idée reçue, donne ce qui la soutient (plusieurs chemins pour une action, plasticité développementale), puis le MAIS du cours.",
+ att:[
+  {k:"plusieurs chemins|chemin",l:"Plusieurs chemins mènent à une même action : un comportement moteur similaire peut passer par d'autres réseaux"},
+  {k:"plasticite developpementale|plasticité développementale|reorganis|réorganis",l:"La plasticité développementale permet une réorganisation des réseaux après une lésion précoce"},
+  {k:"mais|cout|coût|vulnerab|vulnérab",l:"Le MAIS du cours : le jeune cerveau est aussi plus vulnérable, la récupération se paie ailleurs"},
+  {k:"encombr|crowding|autres fonctions|aux depens|aux dépens",l:"La fonction récupérée occupe des réseaux prévus pour autre chose, donc d'autres fonctions sont pénalisées"},
+  {k:"nuanc|pas toujours|depend|dépend",l:"Conclusion nuancée : récupérer mieux n'est pas récupérer sans coût"}]},
+
+/* ===== CM 3 : ADOLESCENCE ===== */
+{b:"c6",s:"CM 3 · ta question 2",
+ q:"Comment le contexte social influence-t-il le développement cérébral, et quelles différences entre les garçons et les filles ?",
+ pl:"Deux temps : d'abord le cerveau social de l'adolescent et l'influence des pairs, ensuite le calendrier sexué de la maturation. Termine par la prudence d'interprétation, c'est explicitement demandé dans le CM.",
+ att:[
+  {k:"cerveau social|social",l:"Le cerveau social : comprendre autrui, ses sentiments et ses actions, avec un développement de l'avant vers l'arrière (Blakemore, 2012)"},
+  {k:"pair",l:"L'influence des pairs est maximale à l'adolescence (Blakemore et Mills, 2014 ; Sebastian et al., 2011)"},
+  {k:"pic|12 ans|11 ans|giedd",l:"Le pic de matière grise frontale et pariétale arrive vers 11 ans chez les filles et 12 ans chez les garçons (Giedd et al., 1999)"},
+  {k:"amygdale",l:"L'amygdale augmente seulement chez les garçons (Lenroot et al., 2007 ; Neufang et al., 2009)"},
+  {k:"hippocampe",l:"L'hippocampe augmente seulement chez les filles (Lenroot et al., 2007 ; Neufang et al., 2009)"},
+  {k:"testosterone|testostérone",l:"Testostérone : association positive avec la densité globale de matière grise, négative avec la matière grise pariétale (Peper et al., 2009)"},
+  {k:"estradiol|œstradiol|oestradiol|estrog|œstrog|oestrog",l:"Œstradiol : association négative avec la densité de matière grise globale et régionale, et œstrogènes associés positivement à la matière grise limbique (Peper et al., 2009)"},
+  {k:"bramen|temporal median|temporal médian",l:"Bramen et al. (2011), 80 adolescents appariés sur la maturité sexuelle : volumes du lobe temporal médian plus grands chez les garçons les plus matures, plus petits chez les filles les plus matures"},
+  {k:"prudence|limite|interpret|interprét",l:"La prudence d'interprétation exigée par le CM : ces effets persistent après contrôle de l'âge mais le lien avec le comportement reste faible, et en IRMf les différences sont ténues (Blakemore, 2012)"},
+  {k:"pas de determin|pas deterministe|pas déterministe|ne pas generaliser|generalite|généralité",l:"Ne pas conclure à deux cerveaux différents : le calendrier diffère, pas la nature"}]},
+
+{b:"c6",s:"CM 3 · ta question 2 bis",
+ q:"Comment la technologie et les médias influencent-ils le développement cérébral de l'adolescent ? Expliquez les effets négatifs et positifs.",
+ pl:"Commence par le chiffre d'exposition, puis sépare clairement ce que le rejet en ligne fait au cerveau et ce que l'acceptation lui fait, et finis par la régulation des émotions. Donne les régions, pas seulement les comportements.",
+ att:[
+  {k:"6 a 9|6 à 9|temps d ecran|écran",l:"Exposition : 6 à 9 heures par jour d'activité médiatique chez les jeunes, hors devoirs (Rideout, 2015 ; Livingstone et al., 2014)"},
+  {k:"rejet",l:"Le rejet social en ligne active le striatum et le cortex cingulaire antéro-dorsal (Will et al., 2015 ; Silk et al., 2014)"},
+  {k:"acceptation|like|striatum ventral",l:"L'acceptation sociale active le striatum ventral, le circuit de la récompense (Achterberg et al., 2017 ; Gunther Moor et al., 2010)"},
+  {k:"fenetre de sensibilite|fenêtre de sensibilité|sensibilite accrue|sensibilité",l:"Fenêtre de sensibilité : l'activité du striatum et du cingulaire antéro-dorsal est accrue à l'adolescence (Vijayakumar et al., 2017)"},
+  {k:"conformit|norme|groupe|ajust",l:"Conformité : les évaluations sont ajustées dans le sens du groupe (Berns et al., 2010 ; Zaki et al., 2011), avec activation du cingulaire antéro-dorsal et de l'insula"},
+  {k:"body image|apparence|paraitre|paraître|corps",l:"Le paradigme du body image : pression sur l'apparence, surtout chez les jeunes filles (Will et al., 2013 ; Knoll et al., 2015)"},
+  {k:"substance blanche|connectivite|connectivité",l:"Effets structuraux rapportés sur la substance blanche et la connectivité (Ladouceur et al., 2012 ; Achterberg et al., 2016)"},
+  {k:"regulation|régulation|auto-regul|auto-régul|emotion|émotion",l:"La régulation émotionnelle : le cortex préfrontal dorsolatéral régule, mais il mûrit jusqu'à l'âge adulte (Achterberg et al., 2016 ; Tamnes et al., 2017)"},
+  {k:"systeme 1|système 1|systeme 2|système 2|reflexif|réflexif",l:"Système 1 rapide et émotionnel (striatum ventral, insula antérieure) contre système 2 lent et réflexif (préfrontal latéral), d'où le déséquilibre (Casey, 2015)"},
+  {k:"positif|lien social|soutien|parent",l:"Les effets positifs : lien social, soutien, atténuation du rejet par la relation aux parents (Tan et al., 2014), popularité (Nesi et Prinstein, 2015)"},
+  {k:"solitude|harcel|harcèl|colere|colère",l:"Le sens de la causalité : solitude, harcèlement et colère amènent aussi à l'usage des réseaux (Nowland et al., 2017 ; Plaisier et Konijn, 2013)"}]},
+
+{b:"c6",s:"CM 3 · cœur du chapitre",
+ q:"Expliquez le déséquilibre entre le système de récompense et le contrôle descendant à l'adolescence, et ses conséquences sur la prise de risque.",
+ pl:"Oppose bottom-up et top-down, donne les deux structures et leur calendrier de maturation, puis explique le comportement par ce décalage. Ajoute le paradoxe de la mortalité annoncé en début de CM.",
+ att:[
+  {k:"bottom-up|ascendant",l:"Traitement ascendant (bottom-up) : réaction immédiate, émotion brute, système limbique déjà très actif"},
+  {k:"top-down|descendant",l:"Traitement descendant (top-down) : planification, frein des impulsions, régulation, porté par le cortex frontal, faible chez l'enfant et l'adolescent, important chez l'adulte"},
+  {k:"striatum ventral|dopamine|recompense|récompense",l:"Le striatum ventral répond plus fortement chez les 13-17 ans que chez les enfants et les adultes (Galván et al., 2006 ; Spear, 2013)"},
+  {k:"prefrontal|préfrontal|maturation tardive|dernier",l:"Le cortex préfrontal mûrit en dernier : le contrôle s'améliore progressivement de l'enfance à l'âge adulte (Casey et al., 2008)"},
+  {k:"decalage|décalage|avant|desequilibre|déséquilibre",l:"Le déséquilibre vient du décalage de calendrier : le limbique (accumbens, amygdale) mûrit avant le préfrontal"},
+  {k:"risque|impulsi",l:"Conséquence : plus de prise de risque, impulsivité, décisions sous le coup de l'émotion (Bitan et al., 2006)"},
+  {k:"mortalite|mortalité|2500|accident|suicide",l:"Le paradoxe d'entrée de CM : 2500 à 2600 décès par an en France chez les 11-21 ans, mortalité multipliée alors que c'est la période de meilleure santé physique (Spear, 2013)"},
+  {k:"apprentissage|benefi|bénéfi|favorise",l:"La nuance : cette sensibilité à la récompense favorise aussi l'apprentissage (Davidow et al., 2016 ; Peters et Crone, 2017)"}]},
+
+{b:"c6",s:"CM 3 · diapo 15",
+ q:"L'adolescence est-elle une seconde fenêtre de plasticité ? Expliquez.",
+ pl:"Appuie-toi sur les données de remodelage, l'exemple du pianiste, les hormones pubertaires, puis nuance avec la stabilité adulte.",
+ att:[
+  {k:"remodelage|elagage|élagage",l:"L'adolescence est une phase de remodelage : second pic de surproduction puis élagage, surtout préfrontal (Petanjek et al., 2011)"},
+  {k:"sculpte|experience|expérience",l:"L'expérience sculpte les circuits : les synapses sont sélectionnées selon l'expérience (Changeux et Danchin, 1976 ; Low et Cheng, 2006)"},
+  {k:"hubel|wiesel|animal",l:"Le modèle animal fondateur de la période critique (Hubel et Wiesel, 1962)"},
+  {k:"pianiste|bengtsson|piano",l:"Le pianiste professionnel : le développement de la substance blanche est corrélé aux heures d'entraînement, surtout à l'adolescence (Bengtsson et al., 2005)"},
+  {k:"hormone|pubert",l:"Les hormones pubertaires pourraient déclencher cette fenêtre (Sisk et Foster, 2004)"},
+  {k:"prefrontal|préfrontal",l:"Le cortex préfrontal est impliqué et sa maturation se poursuit des années (Johnson, 2011 ; Yakovlev et Lecours, 1967)"},
+  {k:"stabilite|stabilité|adulte",l:"La nuance : plasticité dans l'enfance et l'adolescence, stabilité relative à l'âge adulte (Spear, 2013), mais la plasticité ne disparaît pas"}]},
+
+/* ===== CM 4 : ADULTE ===== */
+{b:"c7",s:"CM 4 · ta question 3",
+ q:"Comment le cerveau adulte conserve-t-il sa capacité à apprendre et à s'adapter ?",
+ pl:"Montre que la structure elle-même bouge : les études d'apprentissage (jonglage, langue, navigation), le modèle offre-demande, le BDNF, et l'activité physique comme levier. Évite le discours général sur la plasticité : donne les régions, les durées et les auteurs.",
+ att:[
+  {k:"lovden|lövdén|offre|demande",l:"Le modèle de l'offre et de la demande (Lövdén et al., 2010) : la structure (l'offre) s'ajuste lentement mais en continu aux demandes de l'activité. Demande supérieure à l'offre, croissance ; équilibre, maintien ; absence de demande, diminution"},
+  {k:"draganski|jongl",l:"L'étude fondatrice du jonglage (Draganski et al., 2004) : 12 apprentis contre 12 témoins, après 3 mois la substance grise augmente dans l'aire visuelle MT/V5 et le sillon intrapariétal gauche, et elle revient au niveau initial après 3 mois sans jongler"},
+  {k:"martensson|mårtensson|langue",l:"L'apprentissage intensif d'une langue chez des militaires en 3 mois : hausse du volume de l'hippocampe et de l'épaisseur corticale frontale et temporale (Mårtensson et al., 2012)"},
+  {k:"navigation|lovden 2012|double tache|double tâche",l:"La navigation spatiale en double tâche maintient le volume de l'hippocampe chez les marcheurs navigateurs (Lövdén et al., 2012)"},
+  {k:"bdnf",l:"Le BDNF, engrais des synapses : neurotrophine libérée par les neurones actifs, cercle vertueux (Park et Poo, 2013 ; Lu et al., 2014)"},
+  {k:"erickson|hippocampe|aerobie|aérobie",l:"Un an de marche aérobie 3 fois par semaine augmente le volume de l'hippocampe antérieur d'environ 2 % et le BDNF, alors que le groupe témoin perd environ 1,4 % (Erickson et al., 2011)"},
+  {k:"expert|taxi|maguire|musicien",l:"Les cerveaux d'experts : chauffeur de taxi et hippocampe postérieur (Maguire et al., 2000), musicien, basketteur, danseuse, golfeur"},
+  {k:"nouveaut|qualitatif|driemeyer",l:"C'est le changement qualitatif, apprendre quelque chose de nouveau, qui compte plus que la poursuite d'une tâche déjà apprise (Driemeyer et al., 2008)"},
+  {k:"7 jours|jours|rapide|semaine",l:"La cinétique : des changements sont possibles dès 7 jours d'entraînement (Lövdén et al., 2013), et de quelques heures à quelques mois selon la mesure"},
+  {k:"reversible|réversible|cesse|arret|arrêt",l:"La réversibilité : si l'entraînement cesse, la structure revient vers son état initial, donc le maintien demande de l'usage"}]},
+
+{b:"c7",s:"CM 4 · diapo 7 et 8",
+ q:"Expliquez le rôle du BDNF et son lien avec l'activité physique, chez l'enfant et chez l'adulte.",
+ pl:"Définis la molécule, sépare ses missions chez l'enfant et chez l'adulte, puis fais le lien avec l'exercice et la cognition.",
+ att:[
+  {k:"neurotrophine|engrais",l:"Le BDNF est une neurotrophine, un engrais pour les synapses (Park et Poo, 2013)"},
+  {k:"neurone actif|libere|libér|activite|activité",l:"Il est libéré par les neurones actifs : plus un circuit est utilisé, plus il produit de BDNF, et plus il se renforce"},
+  {k:"enfant|construction|dendrite|gaba",l:"Chez l'enfant : il guide la construction, pousse les dendrites, stabilise les synapses et règle les périodes critiques en accélérant la maturation des neurones inhibiteurs GABA (Huang et al., 1999 ; Hensch, 2005)"},
+  {k:"adulte|maintien|plasticite|plasticité",l:"Chez l'adulte : il soutient le maintien et la plasticité des synapses"},
+  {k:"seance|séance|szuhany|exercice",l:"Une seule séance d'exercice augmente déjà le BDNF (Szuhany et al., 2015)"},
+  {k:"erickson|2%|hippocampe|marche",l:"Un an de marche augmente le BDNF et le volume de l'hippocampe d'environ 2 % (Erickson et al., 2011)"},
+  {k:"rasmussen|cerveau|repos",l:"Le BDNF circulant est produit par le cerveau lui-même, au repos comme à l'effort (Rasmussen et al., 2009)"},
+  {k:"scolaire|hillman|cognition",l:"L'activité physique est associée à de meilleurs résultats scolaires et cognitifs, le BDNF étant un des mécanismes (Hillman et al., 2008 ; Voss et al., 2011)"}]},
+
+{b:"c7",s:"CM 4 · diapo 16",
+ q:"La plasticité peut-elle devenir un frein à l'apprentissage ? Expliquez.",
+ pl:"Réponds oui et prouve-le par la dystonie focale, puis élargis aux douleurs chroniques, et finis par le caractère réversible.",
+ att:[
+  {k:"dystonie",l:"La dystonie focale, ou neuroplasticité maladaptive (Byl et al., 1996) : à force de répétition, les représentations corticales des doigts fusionnent"},
+  {k:"cocontraction|co-contraction|involontaire",l:"Conséquence : une cocontraction involontaire, le geste devient impossible à contrôler (crampe du musicien ou de l'écrivain)"},
+  {k:"membre fantome|membre fantôme|lombalgie|fibromyalgie|douleur",l:"Des altérations morphologiques existent aussi dans le membre fantôme, la lombalgie chronique, la fibromyalgie (May, 2008)"},
+  {k:"cingulaire|orbitofrontal|insula|pont",l:"Chevauchement des régions touchées : cortex cingulaire, cortex orbitofrontal, insula et pont dorsal"},
+  {k:"consequence|conséquence|reversible|réversible|traite|traité",l:"Ce sont probablement des conséquences et non des causes : elles régressent quand la douleur est traitée (Rodriguez-Raecke et al., 2009 ; Gwilym et al., 2010)"},
+  {k:"plasticite n est pas|neutre|bonne|mauvaise",l:"La conclusion : la plasticité n'est pas bonne en soi, elle enregistre ce qu'on lui donne à répéter"}]},
+
+/* ===== CM 5 : VIEILLISSEMENT ===== */
+{b:"c8",s:"CM 5 · ta question 4",
+ q:"Peut-on toujours apprendre après 65 ans ? Expliquez.",
+ pl:"Réponds oui, mais pas de la même façon : ce qui décline et ce qui reste, la compensation, les preuves d'entraînement, la limite du transfert, et le rôle de l'activité physique. Ton idée des chemins déjà tracés est un bon fil, garde-la pour la conclusion.",
+ att:[
+  {k:"declin|déclin|rappel|vitesse de traitement|memoire de travail|mémoire de travail",l:"Ce qui décline : le rappel, la mémoire de travail, la vitesse de traitement, les fonctions sensorimotrices (Albert et al., 1987 ; Craik et al., 1994 ; Zelinski et Burnight, 1997)"},
+  {k:"stable|vocabulaire|semantique|sémantique|emotionnelle|émotionnelle",l:"Ce qui reste stable ou s'améliore : la mémoire sémantique, le vocabulaire et les connaissances verbales, la durée d'attention, la stabilité émotionnelle (Yankner et al., 2008 ; Williams et al., 2006)"},
+  {k:"pas de perte|moins de connexion|burke|barnes|synapse",l:"On ne perd pas massivement de neurones : les études récentes ne montrent pas de perte neuronale majeure dans le néocortex et l'hippocampe, c'est la perte de synapses et de substance blanche qui compte (Burke et Barnes, 2011 ; Hedden et Gabrieli, 2004)"},
+  {k:"compens|controlateral|controlatéral|asymetrie|asymétrie|prefrontal|préfrontal",l:"Le cerveau âgé compense : recrutement préfrontal plus large et de l'hémisphère controlatéral, jusqu'à ce que la compensation disparaisse (Persson et al., 2004 ; Remy et al., 2004)"},
+  {k:"ltp|ltd|calcium",l:"Mécanisme : la LTP fonctionne moins bien et la LTD est favorisée, avec une entrée excessive de calcium par les canaux de type L en CA1 (Thibault et Landfield, 1996)"},
+  {k:"jongl|boyke|matiere grise|matière grise",l:"Preuve d'apprentissage : 3 mois de jonglage modifient la matière grise chez les seniors, avec en plus l'hippocampe et le noyau accumbens"},
+  {k:"active|willis|5 ans",l:"L'étude ACTIVE : mémoire, raisonnement et vitesse de traitement, avec des effets durables sur 5 ans (Willis et al., 2006)"},
+  {k:"transfert",l:"La limite : le transfert proche fonctionne, le transfert lointain, celui qu'on voudrait, reste rare (Lustig et al., 2009)"},
+  {k:"recouvrement|substrat|striatum|dahlin",l:"Le principe de recouvrement : sans substrat neuronal commun il n'y a pas de transfert, ce qui explique l'échec chez l'âgé quand le striatum ne s'active pas (Dahlin et al., 2008 ; Persson et Reuter-Lorenz, 2008)"},
+  {k:"aerobie|aérobie|activite physique|activité physique|150",l:"L'activité physique comme approche non pharmacologique : 150 min d'intensité modérée par semaine ou 75 min vigoureuse, environ 5700 pas par jour (Nelson et al., 2007 ; Yuki et al., 2012)"},
+  {k:"plus lent|different|différent|autrement|moins",l:"La réponse nuancée : oui on apprend encore, mais plus lentement, avec une rétention à long terme plus fragile (Rodrigue et al., 2005), et les jeunes bénéficient davantage de l'entraînement"}]},
+
+{b:"c8",s:"CM 5 · diapos 12 et 20",
+ q:"Comment distinguer le vieillissement normal du vieillissement pathologique ? Expliquez.",
+ pl:"Commence par le double tableau de ce qui décline et de ce qui reste, puis compare les trois états sur les trois marqueurs. Le cours insiste : les marqueurs d'Alzheimer se trouvent aussi chez des personnes âgées saines.",
+ att:[
+  {k:"declin|déclin|stable",l:"Le vieillissement normal associe des déclins (rappel, mémoire de travail, vitesse) et des fonctions préservées (sémantique, vocabulaire, stabilité émotionnelle)"},
+  {k:"plaque|amyloide|amyloïde",l:"Plaques amyloïdes : présentes aussi dans le vieillissement normal (néocortex, hippocampe), plus nombreuses et étendues dans le MCI et Alzheimer"},
+  {k:"dnf|neurofibrillaire|tau",l:"Dégénérescences neurofibrillaires : accumulation anormale de protéine Tau dans le neurone, surtout dans le cortex entorhinal chez le sujet normal, plus étendues dans Alzheimer"},
+  {k:"perte neuronale|perte synaptique|ca1|entorhinal",l:"Perte neuronale et synaptique : minimale dans le vieillissement normal, limitée à la couche 2 du cortex entorhinal et à CA1 dans le MCI, étendue et corrélée à la démence dans Alzheimer (Terry et al., 1991 ; Price et al., 2001)"},
+  {k:"14|47|chiffre|hebert",l:"Les chiffres du CM : risque multiplié par 14 et hausse de 47 % des cas selon la tranche d'âge (Hebert et al., 1995 ; Yankner et al., 2008), environ 1 % de perte annuelle avec une forte variabilité interindividuelle"},
+  {k:"distingue|different|différent|pathologie|continuum",l:"La conclusion du cours : le vieillissement normal se distingue de la pathologie, c'est une différence de degré et d'étendue, pas la présence ou l'absence d'un marqueur"}]},
+
+{b:"c8",s:"CM 5 · diapos 28 et 29",
+ q:"Expliquez le principe de recouvrement et le problème du transfert dans l'entraînement cognitif de la personne âgée.",
+ pl:"Définis transfert proche et lointain, puis le principe de recouvrement, puis l'étude du n-back qui explique les échecs. Finis par ce que cela implique pour le marché du brain training.",
+ att:[
+  {k:"transfert proche",l:"Transfert proche : le gain passe à une tâche voisine, l'effet reste limité"},
+  {k:"transfert lointain",l:"Transfert lointain : le gain passe à une tâche éloignée, c'est ce qui est souhaité et c'est rare"},
+  {k:"recouvrement|meme reseau|même réseau|substrat",l:"Le principe de recouvrement : si deux tâches sollicitent les mêmes réseaux, entraîner l'une agit sur l'autre. Plus le recouvrement est grand, plus le transfert est probable (Persson et Reuter-Lorenz, 2008)"},
+  {k:"broadmann 45|aire 45|gyrus frontal inferieur|gyrus frontal inférieur",l:"Exemple : le gyrus frontal inférieur gauche, aire 45, activé par la mémoire de travail et par la résistance à la distraction (Jonides et Nee, 2006 ; Nelson et al., 2009)"},
+  {k:"n-back|nback|dahlin|striatum",l:"L'étude du n-back (Dahlin et al., 2008) : le jeune active le striatum et transfère, l'âgé ne l'active pas et ne transfère pas"},
+  {k:"brain training|commercial|marche|marché|promesse",l:"Conséquence : les promesses commerciales du brain training manquent de preuves convaincantes (Lustig et al., 2009 ; Hertzog et al., 2009)"},
+  {k:"multimodal|aerobie|aérobie|combin",l:"La piste retenue : les approches multimodales et l'aérobie, qui agissent sur plusieurs mécanismes à la fois"}]},
+
+{b:"c8",s:"CM 5 · diapos 33 à 35",
+ q:"Comment l'activité physique agit-elle sur le cerveau de la personne âgée, et quelles sont les recommandations ?",
+ pl:"Donne la chaîne de mécanismes, puis les preuves par imagerie, puis les chiffres de recommandation. Termine par la limite méthodologique que le cours signale.",
+ att:[
+  {k:"flux sanguin|angiogen|angiogén",l:"Augmentation du flux sanguin cérébral et angiogenèse (Lee et al., 2016 ; Varma et al., 2015)"},
+  {k:"bdnf|neurotroph",l:"Augmentation des facteurs neurotrophiques, BDNF en tête, donc neuroplasticité (Miranda et al., 2019)"},
+  {k:"neurogen|neurogén|hippocampe",l:"Neurogenèse et survie de nouveaux neurones dans l'hippocampe (Erickson et al., 2010)"},
+  {k:"amyloide|amyloïde",l:"Réduction possible de la charge amyloïde (Smith et al., 2014)"},
+  {k:"immunitaire",l:"Activation du système immunitaire (Varma et al., 2015)"},
+  {k:"erickson|2%|volume|1 an",l:"Un an d'aérobie augmente le volume de l'hippocampe antérieur d'environ 2 %, et la mémoire s'améliore en parallèle (Erickson et al., 2011)"},
+  {k:"colcombe|6 mois|substance blanche|prefrontal|préfrontal",l:"Six mois d'aérobie augmentent la matière grise préfrontale, cingulaire antérieure et temporale latérale, et la substance blanche antérieure (Colcombe et al., 2006)"},
+  {k:"connectivite|connectivité|mode par defaut|mode par défaut|dmn",l:"Un an d'aérobie augmente la connectivité, surtout dans le réseau du mode par défaut, dont le dysfonctionnement accompagne le déclin (Voss et al., 2010)"},
+  {k:"150|75",l:"Recommandation : 150 min d'intensité modérée par semaine ou 75 min d'intensité vigoureuse, l'intensité étant définie par rapport à la condition physique de la personne (Nelson et al., 2007)"},
+  {k:"5700|30 min|pas",l:"Environ 5700 pas par jour ou 30 min de marche, en commençant par 30 min par jour et moins de sédentarité (Yuki et al., 2012 ; Domingos et al., 2021)"},
+  {k:"limite|animal|mecanisme|mécanisme|humain",l:"La limite : chez l'humain on ne peut pas déterminer les mécanismes cellulaires qui sous-tendent ces effets, ils viennent surtout des modèles animaux (Voss et al., 2011 ; Domingos et al., 2021)"}]},
+
+{b:"c8",s:"CM 5 · diapo 14",
+ q:"Perd-on des neurones en vieillissant ? Expliquez ce qui change réellement.",
+ pl:"Commence par corriger l'idée reçue, puis dis ce qui diminue vraiment, puis le mécanisme synaptique et calcique.",
+ att:[
+  {k:"pas de perte|burke|barnes|peu",l:"Les études récentes ne montrent pas de perte neuronale importante dans la plupart des régions, néocortex et hippocampe compris (Burke et Barnes, 2011)"},
+  {k:"substance blanche|myelin|myélin|corps calleux",l:"Ce qui diminue : la substance blanche, surtout dans le cortex préfrontal et la partie antérieure du corps calleux (Hedden et Gabrieli, 2004 ; Gunning-Dixon et Raz, 2000)"},
+  {k:"synapse|connexion|densite|densité",l:"La densité synaptique baisse, ce qui explique une partie du déficit (Liu et al., 1996 ; Landfield et Lynch, 1977)"},
+  {k:"ltp|ltd",l:"La plasticité synaptique change de régime : LTP moins efficace, LTD favorisée"},
+  {k:"calcium|calbindine|excitotox",l:"Le calcium : entrée excessive par les canaux de type L en CA1, baisse des tampons comme la calbindine, et toxicité par excitotoxicité (Thibault et Landfield, 1996 ; Geula et al., 2003)"},
+  {k:"reseau|réseau|connectivite|connectivité|segregation|ségrégation",l:"À l'échelle des réseaux : moins de connectivité dans les réseaux et plus entre eux, donc une perte de ségrégation fonctionnelle (Chan et al., 2014 ; Spreng et al., 2016)"}]}
+];
+
 
 var QCM=[
 {c:"c1",q:"Le Système Nerveux Central regroupe…",o:["Le cerveau, les nerfs périphériques et les récepteurs sensoriels du corps entier","L’encéphale (cerveau, cervelet, tronc cérébral) et la moelle épinière","Le cortex cérébral, les méninges et le liquide céphalo-rachidien","Les deux hémisphères, le corps calleux et les ganglions de base"],k:1,w:"SNC = encéphale + moelle épinière → intégration des infos, motricité, fonctions cognitives."},
@@ -748,7 +1303,84 @@ var QCM=[
 {c:"c0",q:"Ganglions de base vs cervelet, en une phrase :",o:["Le cervelet choisit l’action, les ganglions la corrigent et l’initient ensuite","Les ganglions choisissent l’action, le cervelet la corrige","Les deux font exactement la même chose, un par hémisphère","Les ganglions gèrent les réflexes, le cervelet les gestes volontaires"],k:1,w:"Ganglions = casier des possibles (au moment de la décision) ; cervelet = compare attendu/produit (après le geste)."},
 {c:"c0",q:"Si le geste est réussi, le cervelet…",o:["Envoie un signal de récompense directement à l’hypothalamus","N’a rien à corriger : la répétition renforce le circuit (Hebb) et automatise","Archive définitivement le geste dans l’hippocampe","Verrouille le circuit pour empêcher toute modification future"],k:1,w:"Pas de signal « bravo » : absence d’erreur = rien à corriger. La consolidation + la dopamine (envie de rejouer) font le reste."},
 {c:"c0",q:"La morale « perf ≠ apprentissage » signifie…",o:["Un enfant performant est forcément un enfant bien entraîné","Un progrès peut venir de la maturation, de la pratique, ou des deux","La performance baisse toujours pendant une phase d’apprentissage","Seuls les adultes, cerveau mature, peuvent vraiment apprendre"],k:1,w:"La performance visible ne dit pas d’où vient le progrès."},
-{c:"c0",q:"Au final, automatiser un geste, c’est le but parce que…",o:["Le geste devient inconscient, donc infatigable","Ça libère des ressources attentionnelles pour traiter d’autres informations","Ça court-circuite la boucle perception-action, devenue inutile","Ça fige le réseau : plus aucune erreur n’est possible"],k:1,w:"Moins de contrôle attentionnel explicite — mais pas inconscient."}
+{c:"c0",q:"Au final, automatiser un geste, c’est le but parce que…",o:["Le geste devient inconscient, donc infatigable","Ça libère des ressources attentionnelles pour traiter d’autres informations","Ça court-circuite la boucle perception-action, devenue inutile","Ça fige le réseau : plus aucune erreur n’est possible"],k:1,w:"Moins de contrôle attentionnel explicite — mais pas inconscient."},
+
+{c:"c5",q:"Les 8 étapes de la construction du cerveau, dans l’ordre :",o:["Synaptogenèse, neurogenèse, migration, différenciation, myélinisation, élagage, croissance axonale, spécialisation","Neurogenèse, migration, différenciation, croissance axonale et dendritique, synaptogenèse, élagage, myélinisation, spécialisation","Migration, neurogenèse, synaptogenèse, élagage, différenciation, myélinisation, croissance axonale, spécialisation","Neurogenèse, synaptogenèse, migration, myélinisation, différenciation, élagage, croissance axonale, spécialisation"],k:1,w:"Stiles et Jernigan (2010) ; Gilmore et al. (2018). On fabrique, on déplace, on spécialise, on câble, on connecte, on taille, on isole, on dédie."},
+{c:"c5",q:"Les 5 étapes du développement du cerveau (le cadre général) :",o:["Neurogenèse, migration, connexion, myélinisation, élagage","Construction, maturation, expérience, plasticité, apprentissage","Posture, coordination, anticipation, automatisation, transfert","Exploration, test, stabilisation, spécialisation, automatisation"],k:1,w:"C’est le plan du cours (Stiles et Jernigan, 2010). Les autres réponses sont les sous-listes : biologie du cerveau, contrôle moteur, rôle de la surproduction."},
+{c:"c5",q:"La protéine REELINE sert à…",o:["Fabriquer les gaines de myéline autour des axones","Guider les neurones en migration vers leur position définitive","Déclencher l’élagage des synapses inutilisées","Transporter le calcium dans les épines dendritiques"],k:1,w:"Rice et Curran (2021) : elle guide la migration, favorise le positionnement, a un effet protecteur et participe à la plasticité."},
+{c:"c5",q:"La proportion des deux grandes classes de neurones est d’environ…",o:["50 % d’excitateurs et 50 % d’inhibiteurs","80 % d’excitateurs (glutamate) et 20 % d’inhibiteurs (GABA)","20 % d’excitateurs et 80 % d’inhibiteurs","95 % d’excitateurs et 5 % d’inhibiteurs"],k:1,w:"Gressens (2021). Les excitateurs ont une longue portée et transmettent, les interneurones inhibiteurs sont locaux et règlent."},
+{c:"c5",q:"Pourquoi le système nerveux crée-t-il « trop » de connexions ?",o:["Pour compenser la mort programmée des neurones avant la naissance","Pour pouvoir explorer, tester, stabiliser et spécialiser","Parce que la myélinisation détruit une partie des synapses","Pour accélérer la conduction nerveuse dès la naissance"],k:1,w:"Knudsen (2004) : la surproduction précède la sélection, et c’est l’usage qui sélectionne."},
+{c:"c5",q:"La règle de Hebb (1949) énonce que…",o:["Les neurones les plus anciens survivent aux plus récents","Des neurones qui s’excitent ensemble se lient entre eux","Un neurone non myélinisé finit par disparaître","Les synapses se renforcent proportionnellement au nombre de neurones"],k:1,w:"C’est le fondement du « use it or lose it » : une action répétée modifie progressivement les réseaux qui y participent."},
+{c:"c5",q:"L’élagage synaptique, c’est…",o:["Une perte sèche de capacités qui appauvrit le réseau","Un remodelage et une spécialisation : les connexions utilisées se renforcent, les autres disparaissent","La destruction des neurones excitateurs en surnombre","Un phénomène qui ne concerne que le cerveau vieillissant"],k:1,w:"Gilmore et al. (2018). Moins de synapses rend le traitement plus rapide : on perd des possibles, on gagne en efficience."},
+{c:"c5",q:"La myélinisation se caractérise par…",o:["Une maturation précoce, achevée avant la naissance","Une maturation tardive, des régions sensorimotrices vers les régions associatives, jusque vers 30 ans","Une maturation simultanée dans toutes les régions du cortex","Une maturation qui commence par le cortex préfrontal"],k:1,w:"Le préfrontal est myélinisé en dernier (Yakovlev et Lecours, 1967), d’où un contrôle qui s’installe tardivement."},
+{c:"c5",q:"Matière grise et matière blanche se développent…",o:["À la même vitesse, en parallèle","La grise croît avec la synaptogenèse puis décroît avec l’élagage, la blanche a une maturation tardive et continue","La blanche atteint sa maturité en premier, dès la petite enfance","La grise ne change plus après 6 ans"],k:1,w:"Grise = corps cellulaires et traitement ; blanche = axones myélinisés, le câblage."},
+{c:"c5",q:"Période critique et période sensible :",o:["Critique = l’expérience est efficace, sensible = l’expérience est nécessaire","Critique = l’expérience est nécessaire, sensible = l’expérience est particulièrement efficace","Les deux termes sont synonymes dans le cours","Critique concerne la motricité, sensible concerne le langage"],k:1,w:"Nécessaire contre efficace : c’est le mot exact qui fait la différence, et c’est tombé au CC1."},
+{c:"c5",q:"Quand la « fenêtre d’opportunité » se ferme…",o:["Le système nerveux n’est plus plastique du tout","Le SN reste plastique mais les modifications sont plus difficiles ou demandent d’autres conditions","Les réseaux déjà construits disparaissent","La myélinisation s’arrête définitivement"],k:1,w:"C’est la nuance attendue : la fenêtre se ferme, la plasticité ne meurt pas."},
+{c:"c5",q:"Chez l’enfant, une meilleure performance motrice signifie…",o:["Toujours un meilleur apprentissage","Que le SN a mûri, ou qu’il a pratiqué, ou les deux : performance n’est pas apprentissage","Que la période critique est terminée","Que la myélinisation est achevée dans la région concernée"],k:1,w:"Le piège explicite du CM : maturation, plasticité et apprentissage interagissent, et la performance ne les départage pas."},
+{c:"c5",q:"La boucle perception-action veut dire que…",o:["La perception précède toujours l’action, jamais l’inverse","Le mouvement produit des informations sensorielles qui modifient le cerveau, qui modifie le mouvement","Le cervelet perçoit et le cortex agit","L’action motrice est une simple sortie du système nerveux"],k:1,w:"« Bouger, c’est aussi apprendre » : le mouvement n’est pas seulement une sortie, c’est une source d’expérience."},
+{c:"c5",q:"« Le cerveau de l’enfant récupère mieux après une lésion » :",o:["C’est vrai sans réserve, grâce à la neurogenèse","C’est en partie vrai (plusieurs chemins pour une action) MAIS le jeune cerveau est aussi plus vulnérable et la récupération se paie sur d’autres fonctions","C’est faux : la récupération est meilleure à l’âge adulte","C’est vrai seulement après 10 ans"],k:1,w:"La fonction récupérée occupe des réseaux prévus pour autre chose : récupérer mieux n’est pas récupérer sans coût."},
+{c:"c5",q:"Le cervelet, dans l’ajustement du mouvement…",o:["Sélectionne le programme moteur parmi les possibles","Compare le mouvement prévu et le mouvement réalisé, et corrige l’erreur","Déclenche la contraction musculaire volontaire","Stocke les habiletés automatisées"],k:1,w:"C’est le comparateur : conséquences sensorielles contre prédiction, donc détection d’erreur et apprentissage moteur."},
+{c:"c5",q:"Les ganglions de la base sont décrits dans le CM comme…",o:["Le comparateur du mouvement","Le « casier des possibles » : sélection du programme moteur et automatisation","Le relais de toutes les informations sensorielles sauf l’odorat","La source de la myéline du système nerveux central"],k:1,w:"Ils sélectionnent, inhibent les autres options, et participent à l’apprentissage par récompense."},
+{c:"c5",q:"L’automatisation d’un geste…",o:["Signifie que le geste est devenu parfait","Libère des ressources attentionnelles pour autre chose","Supprime la variabilité du mouvement","Se produit sans aucune répétition"],k:1,w:"Elle nécessite de la répétition et libère de l’attention, mais automatiser ne veut dire ni parfait ni définitif."},
+{c:"c5",q:"Pourquoi l’enfant prend-il plus de risques que l’adulte ?",o:["Parce que son striatum ventral est hypoactif","Parce que son réseau de décision (traitement du risque, valeur des options, mémoire des expériences) est encore immature","Parce qu’il n’a pas encore d’amygdale fonctionnelle","Parce que sa myélinisation est terminée trop tôt"],k:1,w:"Mohr et al. (2010), Kable et Glimcher (2007), Platt (2002) : tant que le réseau est immature, l’évaluation du risque est incomplète."},
+
+{c:"c6",q:"La période de l’adolescence est définie dans le CM comme…",o:["De 13 à 18 ans","De 11 à 21 ans","De 10 à 16 ans","De 12 à 25 ans"],k:1,w:"Avec 2500 à 2600 décès par an en France sur cette tranche, surtout accidents de la route et suicide (Spear, 2013)."},
+{c:"c6",q:"Le paradoxe de l’adolescence tient à ce que…",o:["Le cerveau est mature mais le corps ne l’est pas","C’est la période de meilleure santé physique et pourtant la mortalité est multipliée","La matière grise augmente alors que la blanche diminue","Les hormones bloquent la plasticité"],k:1,w:"C’est l’accroche du CM : un cerveau qui tend vers la prise de risque (Galván, 2021)."},
+{c:"c6",q:"L’IRM fonctionnelle mesure…",o:["Une image fixe et détaillée des tissus en 3D","Les variations d’oxygénation du sang en temps réel (effet BOLD)","L’activité électrique des neurones au millième de seconde","Les trajets des fibres de substance blanche"],k:1,w:"L’IRM anatomique est la photo (tumeur, lésion), l’IRMf est le film. L’EEG mesure l’électricité, la diffusion les trajets."},
+{c:"c6",q:"À l’adolescence, la densité des épines dendritiques atteint…",o:["Le niveau adulte exactement","2 à 3 fois le niveau adulte avant élagage","La moitié du niveau adulte","10 fois le niveau adulte"],k:1,w:"Petanjek et al. (2011) ; Cragg (1975). L’élagage préfrontal se poursuit ensuite pendant des années."},
+{c:"c6",q:"À 6 ans, le cerveau a atteint environ…",o:["50 % de son volume adulte","95 % de son volume adulte","70 % de son volume adulte","100 % de son volume adulte"],k:1,w:"Casey et al. (2008). Le volume est presque là, l’organisation non : c’est tout l’enjeu de l’adolescence."},
+{c:"c6",q:"La maturation corticale à l’adolescence suit un gradient…",o:["De l’avant vers l’arrière, le préfrontal en premier","De l’arrière vers l’avant, le préfrontal en dernier","Du haut vers le bas, le pariétal en dernier","Sans ordre particulier, chaque région à son rythme propre"],k:1,w:"Gogtay et al. (2004). D’où un système de récompense opérationnel avant les freins."},
+{c:"c6",q:"Le traitement « top-down » désigne…",o:["La réaction immédiate guidée par l’émotion, portée par le système limbique","Le contrôle descendant (planification, frein des impulsions), porté par le cortex frontal","La transmission sensorielle de la périphérie vers le cortex","L’apprentissage par récompense dans le striatum"],k:1,w:"Top-down faible chez l’enfant et l’adolescent, important chez l’adulte. Le bottom-up, lui, est déjà dominant."},
+{c:"c6",q:"Le striatum ventral répond le plus fortement à la récompense chez…",o:["Les enfants","Les adolescents de 13 à 17 ans","Les adultes","Les personnes âgées"],k:1,w:"Galván et al. (2006) ; Spear (2013). Cette hypersensibilité explique la recherche de sensations, et favorise aussi l’apprentissage."},
+{c:"c6",q:"Le déséquilibre de l’adolescence s’explique par…",o:["Une maturation simultanée du limbique et du préfrontal","Une maturation du limbique (accumbens, amygdale) AVANT celle du cortex préfrontal","Une maturation du préfrontal avant celle du limbique","Un excès de myélinisation préfrontale"],k:1,w:"Casey et al. (2008) : le moteur est prêt avant les freins."},
+{c:"c6",q:"L’étude des pianistes professionnels (Bengtsson et al., 2005) montre que…",o:["La matière grise auditive est corrélée au nombre de concerts donnés","Le développement de la substance blanche est corrélé aux heures d’entraînement, surtout à l’adolescence","Le cervelet des pianistes est identique à celui des non-musiciens","La plasticité du pianiste cesse à la puberté"],k:1,w:"C’est l’argument central de la « seconde fenêtre de plasticité » de l’adolescence."},
+{c:"c6",q:"Le pic de matière grise frontale et pariétale survient vers…",o:["11 ans chez les garçons et 12 ans chez les filles","11 ans chez les filles et 12 ans chez les garçons","14 ans dans les deux sexes","9 ans chez les filles et 13 ans chez les garçons"],k:1,w:"Giedd et al. (1999). C’est un décalage de calendrier, pas une différence de nature."},
+{c:"c6",q:"À la puberté, l’augmentation du volume limbique concerne…",o:["L’amygdale chez les filles et l’hippocampe chez les garçons","L’amygdale chez les garçons et l’hippocampe chez les filles","L’amygdale et l’hippocampe dans les deux sexes","Ni l’amygdale ni l’hippocampe"],k:1,w:"Lenroot et al. (2007) ; Neufang et al. (2009). Piège classique : c’est bien amygdale → garçons, hippocampe → filles."},
+{c:"c6",q:"La testostérone est associée…",o:["Positivement à la densité globale de matière grise et négativement à la matière grise pariétale","Négativement à la densité globale et positivement à la matière grise limbique","Positivement à la seule matière blanche","À aucune mesure de matière grise"],k:1,w:"Peper et al. (2009) ; Neufang et al. (2009). L’œstradiol, lui, est associé négativement à la densité globale et régionale."},
+{c:"c6",q:"Sur les différences garçons / filles, le CM impose…",o:["De conclure à deux cerveaux fondamentalement différents","Une prudence d’interprétation : le lien avec le comportement reste faible et les différences IRMf sont ténues","D’ignorer les hormones dans l’analyse","De généraliser les résultats à toutes les cultures"],k:1,w:"Blakemore (2012). On décrit des calendriers, pas des natures : c’est exactement le type de nuance attendu à l’écrit."},
+{c:"c6",q:"Le temps d’activité médiatique des jeunes est estimé à…",o:["2 à 3 heures par jour, devoirs compris","6 à 9 heures par jour, hors devoirs","1 heure par jour en moyenne","12 heures par jour"],k:1,w:"Rideout (2015) ; Livingstone et al. (2014). Chiffre à citer dès qu’on parle de l’impact des médias."},
+{c:"c6",q:"Le rejet social en ligne active notamment…",o:["Le cortex visuel primaire et le cervelet","Le striatum et le cortex cingulaire antéro-dorsal","L’hippocampe et le cortex entorhinal","Le thalamus et l’hypothalamus"],k:1,w:"Will et al. (2015) ; Silk et al. (2014). Et cette activité est accrue à l’adolescence : c’est la fenêtre de sensibilité."},
+{c:"c6",q:"Recevoir des « likes » active surtout…",o:["Le cortex préfrontal dorsolatéral","Le striatum ventral, circuit de la récompense","L’amygdale seule","Le réseau du mode par défaut"],k:1,w:"Achterberg et al. (2017) ; Gunther Moor et al. (2010). Avec un revers : la dépendance au regard des autres (Konijn et Hoorn, 2017)."},
+{c:"c6",q:"Dans le paradigme du feedback des pairs, on observe…",o:["Un maintien de l’évaluation initiale malgré le groupe","Un ajustement de l’évaluation vers la norme du groupe, plus marqué chez l’adolescent","Un rejet systématique de l’avis du groupe","Un effet uniquement chez les adultes"],k:1,w:"Berns et al. (2010) ; Zaki et al. (2011), avec activation du cingulaire antéro-dorsal et de l’insula."},
+{c:"c6",q:"Le système 1 et le système 2 chez l’adolescent correspondent à…",o:["Système 1 réflexif (préfrontal) contre système 2 émotionnel (striatum)","Système 1 rapide et émotionnel (striatum ventral, insula) contre système 2 lent et réflexif (préfrontal latéral)","Deux réseaux de la seule substance blanche","Les voies ascendantes contre les voies descendantes de la moelle"],k:1,w:"Casey (2015) ; LeDoux (2010). Le déséquilibre entre les deux est la clé du comportement adolescent."},
+
+{c:"c7",q:"Dans le modèle de l’offre et de la demande (Lövdén et al., 2010), la structure cérébrale…",o:["S’ajuste instantanément à chaque séance d’entraînement","S’ajuste de façon continue mais lente aux demandes de l’activité","Ne s’ajuste plus après 25 ans","S’ajuste uniquement sous l’effet des hormones"],k:1,w:"Demande supérieure à l’offre : croissance. Équilibre : maintien. Absence de demande (immobilisation) : diminution."},
+{c:"c7",q:"Dans l’étude du jonglage (Draganski et al., 2004), après 3 mois d’entraînement…",o:["La substance grise augmente dans le cortex moteur primaire et y reste","La substance grise augmente dans l’aire visuelle MT/V5 et le sillon intrapariétal gauche, puis revient au niveau initial après 3 mois sans jongler","Aucun changement structurel n’est observé","La substance blanche double de volume"],k:1,w:"24 volontaires, objectif 60 s de cascade à 3 balles. La leçon : ce qui n’est plus demandé n’est plus maintenu."},
+{c:"c7",q:"Ce qui compte le plus pour modifier la structure cérébrale, c’est…",o:["La poursuite d’une tâche déjà bien apprise","Le changement qualitatif : apprendre une tâche nouvelle","Le volume horaire, quelle que soit la tâche","L’intensité physique de la tâche uniquement"],k:1,w:"Driemeyer et al. (2008). La nouveauté crée la demande ; la routine entretient tout au plus."},
+{c:"c7",q:"L’apprentissage intensif d’une langue en 3 mois (Mårtensson et al., 2012) modifie…",o:["Le cervelet et les ganglions de la base","L’hippocampe et l’épaisseur corticale des gyri frontaux et temporal supérieur gauche","Le cortex visuel primaire","Uniquement la substance blanche du corps calleux"],k:1,w:"Étude menée chez des militaires. Ce sont les régions du langage (Price, 2010 ; Démonet et al., 2005)."},
+{c:"c7",q:"Le BDNF est…",o:["Un neurotransmetteur excitateur","Une neurotrophine, « engrais » des synapses, libérée par les neurones actifs","Une hormone sécrétée par l’hypophyse","Une protéine qui guide la migration neuronale"],k:1,w:"Park et Poo (2013) ; Lu et al. (2014). Cercle vertueux : plus un circuit est utilisé, plus il produit de BDNF."},
+{c:"c7",q:"Chez l’enfant, le BDNF règle les périodes critiques en…",o:["Bloquant la myélinisation du préfrontal","Accélérant la maturation des neurones inhibiteurs GABA","Augmentant la neurogenèse hippocampique","Réduisant la surproduction synaptique"],k:1,w:"Huang et al. (1999) ; Hensch (2005), chez la souris. Son expression préfrontale augmente jusqu’au jeune adulte (Webster et al., 2002)."},
+{c:"c7",q:"Après 1 an de marche aérobie 3 fois par semaine (Erickson et al., 2011) :",o:["Les deux groupes perdent du volume hippocampique","Le groupe aérobie gagne environ 2 % de volume de l’hippocampe antérieur quand le témoin en perd environ 1,4 %","Le volume de l’hippocampe double","Seul l’hippocampe postérieur augmente"],k:1,w:"Augmentation corrélée à celle du BDNF, avec amélioration de la mémoire."},
+{c:"c7",q:"Chez le chauffeur de taxi (Maguire et al., 2000), c’est…",o:["L’hippocampe antérieur qui est plus volumineux","L’hippocampe postérieur qui est plus volumineux","Le cervelet qui est plus volumineux","Le cortex préfrontal qui est plus épais"],k:1,w:"Et chez le basketteur le vermis cérébelleux, chez le musicien les aires motrices et auditives, chez le golfeur le réseau fronto-parietal."},
+{c:"c7",q:"Des changements structurels sont possibles dès…",o:["1 an d’entraînement","7 jours d’entraînement","6 mois d’entraînement","3 ans d’entraînement"],k:1,w:"Lövdén et al. (2013). Les échelles vont de 2 h sur 3 jours (noms de couleurs) à 12 mois (aérobie) selon la mesure."},
+{c:"c7",q:"La dystonie focale est un exemple de…",o:["Plasticité bénéfique chez l’expert","Neuroplasticité maladaptive : les représentations fusionnent et provoquent une cocontraction involontaire","Dégénérescence neuronale liée à l’âge","Défaut de myélinisation congénital"],k:1,w:"Byl et al. (1996). La plasticité n’est pas bonne en soi : elle enregistre ce qu’on lui donne à répéter."},
+{c:"c7",q:"Les altérations morphologiques observées dans la douleur chronique sont…",o:["La cause certaine de la douleur","Probablement des conséquences, puisqu’elles régressent quand la douleur est traitée","Irréversibles","Limitées au cortex moteur"],k:1,w:"Rodriguez-Raecke et al. (2009) ; Gwilym et al. (2010). Chevauchement : cingulaire, orbitofrontal, insula, pont dorsal."},
+{c:"c7",q:"Chez l’enfant, les bénéfices cognitifs de l’activité physique portent surtout sur…",o:["La vitesse de réponse plutôt que la précision","La précision plutôt que la vitesse, les fonctions exécutives et la mémoire relationnelle","Le vocabulaire et les connaissances verbales","La motricité fine exclusivement"],k:1,w:"Buck et al. (2008) ; Pontifex et al. (2011) ; Chaddock et al. (2010). Tailles d’effet : 0,49 pour les compétences perceptives contre 0,17 pour le verbal."},
+{c:"c7",q:"Chez le jeune adulte en bonne forme physique, la neuroimagerie montre…",o:["Une performance comportementale très supérieure","Une meilleure efficience neuronale à performance égale (indices ERN et Pe)","Une augmentation du volume hippocampique de 10 %","Aucune différence mesurable"],k:1,w:"Kamijo et al. (2010) ; Themanson et al. (2008). D’où la formule du CM : même performance, cerveau plus efficient."},
+{c:"c7",q:"Sur le renforcement musculaire et la cognition, le CM retient que…",o:["Les preuves sont solides à tous les âges","Les preuves sont émergentes, surtout chez les adultes âgés, et il n’existe aucune étude chez l’enfant","Le renforcement n’a aucun effet cognitif","Les effets dépassent ceux de l’aérobie"],k:1,w:"Voss et al. (2011). Protocoles efficaces : 6 mois ou plus à 50-80 % du 1RM (Cassilhas et al., 2007 ; Liu-Ambrose et al., 2010)."},
+{c:"c7",q:"Moins de 5 % de quelle population atteint 30 min d’activité par jour ?",o:["Les enfants de 6-11 ans","Les adultes de 20-59 ans et les 60 ans et plus","Les adolescents de 12-19 ans","Les sportifs amateurs"],k:1,w:"Troiano et al. (2008) : moins de 50 % des 6-11 ans sont actifs 60 min la plupart des jours, et 8 % des 12-19 ans."},
+
+{c:"c8",q:"Ségrégation et intégration fonctionnelles désignent…",o:["Deux méthodes d’imagerie concurrentes","Le traitement local dans des modules spécialisés (ségrégation) et leur communication (intégration)","La séparation entre substance grise et substance blanche","Les deux hémisphères et leur connexion calleuse"],k:1,w:"Sporns (2013). Un cerveau efficace équilibre les deux, et le vieillissement dégrade cet équilibre."},
+{c:"c8",q:"La connectivité structurelle se mesure par…",o:["L’IRMf de repos et l’effet BOLD","L’IRM de diffusion et la tractographie","L’électroencéphalogramme","La spectroscopie proche infrarouge"],k:1,w:"Basser et al. (1994) ; Jbabdi et al. (2015) : la myéline et la membrane de l’axone restreignent le mouvement des molécules d’eau, ce qui révèle les trajets."},
+{c:"c8",q:"Le réseau du mode par défaut (DMN) est actif…",o:["Pendant les tâches exigeant le plus d’attention","Quand on ne réalise pas de tâche particulière : rêverie, mémoire autobiographique, projection dans le futur","Uniquement pendant le sommeil profond","Pendant l’exercice physique intense"],k:1,w:"Buckner et al. (2008) ; Raichle et al. (2001). Il se désactive à l’entrée dans la tâche, et sa connectivité baisse avec l’âge."},
+{c:"c8",q:"Chez la personne âgée, la connectivité évolue ainsi :",o:["Plus dans les réseaux et moins entre eux","Moins dans les réseaux et plus entre eux : perte de ségrégation","Elle augmente partout de façon homogène","Elle diminue partout de façon homogène"],k:1,w:"Spreng et al. (2016) ; Chan et al. (2014). Les modules deviennent moins distincts, surtout dans les réseaux d’ordre supérieur."},
+{c:"c8",q:"Le coefficient de « rich club » au cours de la vie suit…",o:["Une décroissance linéaire depuis la naissance","Une courbe en U inversé : il monte au cours du développement puis redescend chez l’âgé","Une croissance continue","Une courbe en U : il baisse puis remonte"],k:1,w:"Hagmann et al. (2008) ; van den Heuvel et al. (2012). Ce sont les hubs fortement interconnectés, la colonne vertébrale du réseau."},
+{c:"c8",q:"Dans le vieillissement normal, qu’est-ce qui reste stable ou s’améliore ?",o:["Le rappel et la mémoire de travail","La mémoire sémantique, le vocabulaire, les connaissances verbales et la stabilité émotionnelle","La vitesse de traitement","Les fonctions sensorimotrices"],k:1,w:"Yankner et al. (2008) ; Williams et al. (2006). Ce qui décline : rappel, mémoire de travail, vitesse, sensorimotricité."},
+{c:"c8",q:"La compensation du cerveau âgé se manifeste par…",o:["Une activation préfrontale réduite et unilatérale","Un recrutement préfrontal plus large et de l’hémisphère controlatéral, donc une perte d’asymétrie","Une activation exclusive de l’hippocampe","Une désactivation complète du DMN"],k:1,w:"Persson et al. (2004). Et quand la tâche devient trop lourde, la compensation disparaît (Remy et al., 2004)."},
+{c:"c8",q:"En vieillissant, on observe surtout…",o:["Une perte massive de neurones dans le néocortex et l’hippocampe","Pas de perte neuronale majeure, mais une baisse de la substance blanche et de la densité synaptique","Une disparition des interneurones inhibiteurs","Une perte totale de plasticité synaptique"],k:1,w:"Burke et Barnes (2011) ; Hedden et Gabrieli (2004). La substance blanche touchée surtout en préfrontal et dans le corps calleux antérieur."},
+{c:"c8",q:"Chez la personne âgée, la plasticité synaptique évolue ainsi :",o:["La LTP est favorisée et la LTD diminue","La LTP fonctionne moins bien et la LTD est favorisée","Les deux disparaissent complètement","Les deux sont renforcées"],k:1,w:"Barnes (1979) ; Norris et al. (1996). Renforcer coûte plus cher, affaiblir devient plus facile."},
+{c:"c8",q:"Le rôle du calcium dans le vieillissement cérébral :",o:["Il devient insuffisant pour la plasticité","Une entrée excessive par les canaux de type L en CA1, avec baisse des tampons (calbindine), devient toxique","Il n’intervient pas dans la plasticité","Il protège les neurones de l’excitotoxicité"],k:1,w:"Thibault et Landfield (1996) ; Geula et al. (2003). Trop de calcium libre détruit la cellule par excitotoxicité."},
+{c:"c8",q:"Les dégénérescences neurofibrillaires correspondent à…",o:["Des dépôts de peptide amyloïde entre les neurones","Une accumulation anormale de protéine Tau à l’intérieur des neurones","Une perte de myéline dans la substance blanche","Une prolifération des cellules gliales"],k:1,w:"Chez le sujet normal elles restent surtout dans le cortex entorhinal ; dans Alzheimer elles sont étendues (Terry et al., 1991)."},
+{c:"c8",q:"Ce qui distingue le mieux Alzheimer du vieillissement normal, c’est…",o:["La seule présence de plaques amyloïdes","L’étendue de la perte neuronale et synaptique, corrélée à la démence","L’absence totale de DNF chez le sujet normal","La localisation des plaques dans le cervelet"],k:1,w:"Price et al. (2001) : dans le MCI la perte se limite à la couche 2 de l’entorhinal et à CA1. Les marqueurs existent aussi chez des personnes âgées saines."},
+{c:"c8",q:"Les 4 méthodes pour stimuler le cerveau âgé (Lustig et al., 2009) sont…",o:["Stratégies, processus, cardiovasculaire, multimodal","Mémoire, attention, langage, motricité","Aérobie, renforcement, souplesse, équilibre","Jeux vidéo, lecture, musique, méditation"],k:1,w:"Stratégies = astuces comme la méthode des lieux ; processus = on cible une fonction ; multimodal = par exemple des cours de langue."},
+{c:"c8",q:"Le transfert lointain, dans l’entraînement cognitif…",o:["Est obtenu facilement dans la plupart des études","Est ce qui est souhaité mais reste rare","Concerne les tâches très proches de l’entraînement","N’a jamais été étudié"],k:1,w:"Lustig et al. (2009). Le transfert proche fonctionne, avec un effet limité ; le lointain est l’objectif et le point faible."},
+{c:"c8",q:"Le principe de recouvrement énonce que…",o:["Deux tâches différentes ne peuvent jamais se transférer","Plus deux activités sollicitent les mêmes réseaux, plus le transfert est probable","Le transfert dépend uniquement de la durée d’entraînement","Le recouvrement concerne la seule substance blanche"],k:1,w:"Persson et Reuter-Lorenz (2008). Exemple : le gyrus frontal inférieur gauche (aire 45), partagé par la mémoire de travail et la résistance à la distraction."},
+{c:"c8",q:"L’étude du n-back (Dahlin et al., 2008) montre que…",o:["Jeunes et âgés transfèrent de la même façon","Le jeune active le striatum et transfère, l’âgé ne l’active pas et ne transfère pas","Seuls les âgés transfèrent leurs gains","Le striatum n’est impliqué dans aucun transfert"],k:1,w:"Sans substrat neuronal commun, pas de transfert : c’est l’explication mécanistique des échecs du brain training."},
+{c:"c8",q:"Après entraînement chez la personne âgée, une DIMINUTION d’activation traduit…",o:["Une perte de capacité","Une efficience accrue","Un recrutement supplémentaire","Un artefact de mesure"],k:1,w:"Lustig et al. (2009) : l’augmentation traduit un recrutement, la diminution une efficience. L’entraînement rapproche le profil des âgés de celui des jeunes."},
+{c:"c8",q:"3 mois de jonglage chez des seniors augmentent la matière grise…",o:["Dans le cortex préfrontal uniquement","En MT/V5, et aussi dans l’hippocampe et le noyau accumbens, ces deux derniers seulement chez les seniors","Nulle part : l’effet est réservé aux jeunes","Dans le cervelet uniquement"],k:1,w:"Preuve directe que le cerveau âgé change encore de structure, quels que soient les exercices (Lustig et al., 2009)."},
+{c:"c8",q:"Les recommandations d’activité physique retenues dans le CM sont…",o:["300 min d’intensité modérée par semaine","150 min d’intensité modérée par semaine ou 75 min d’intensité vigoureuse","30 min par semaine suffisent","Uniquement du renforcement musculaire 3 fois par semaine"],k:1,w:"Nelson et al. (2007). Soit environ 5700 pas par jour ou 30 min de marche (Yuki et al., 2012). L’intensité est relative à la personne."},
+{c:"c8",q:"La principale limite des mécanismes proposés de l’effet de l’AP sur le cerveau est que…",o:["Ils n’ont jamais été observés","Ils viennent surtout de modèles animaux et ne peuvent pas être déterminés chez l’humain","Ils contredisent les données d’imagerie","Ils ne concernent que les enfants"],k:1,w:"Voss et al. (2011) ; Domingos et al. (2021). À citer quand on veut montrer qu’on sait où s’arrête la preuve."},
+{c:"c8",q:"Sur l’apprentissage moteur chez la personne âgée (Rodrigue et al., 2005) :",o:["Acquisition et rétention sont aussi bonnes que chez le jeune","L’acquisition à court terme est comparable, mais la rétention à long terme est altérée","Aucun apprentissage moteur n’est possible","Seule l’acquisition est impossible"],k:1,w:"C’est la consolidation qui est fragile, pas l’acquisition : nuance précieuse pour la question « peut-on encore apprendre après 65 ans ? »."}
 ];
 
 /* variantes d’énoncés pour le mode difficile — même ordre que QCM, même réponse */
@@ -823,7 +1455,81 @@ var QVAR=[
 ["Qui choisit le geste, et qui le corrige ?","Répartis les rôles entre ganglions de base et cervelet :"],
 ["Panier marqué, geste parfait : que fait le cervelet ?","Aucune erreur détectée : que devient le circuit du geste ?"],
 ["Un enfant nage mieux qu’il y a 6 mois : que peut-on conclure ?","Pourquoi une meilleure performance ne prouve-t-elle rien en soi ?"],
-["Pourquoi le cerveau cherche-t-il à automatiser ?","Conduire en discutant sans effort : quel est le gain de l’automatisation ?"]
+["Pourquoi le cerveau cherche-t-il à automatiser ?","Conduire en discutant sans effort : quel est le gain de l’automatisation ?"],
+/* c5 a c8 : pas de variantes, alignement conserve */
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[]
 ];
 
 var STRUCTS=[
@@ -930,7 +1636,93 @@ var LISTES=[
 {q:"Chronologie embryonnaire : 3 dates clés",n:3,it:[
  {k:"3|feuillet",l:"3 semaines — feuillet embryonnaire → tube à cellules souches"},
  {k:"6|futur",l:"6 semaines — naissance du futur cortex"},
- {k:"8|premier",l:"8 semaines — premier cortex cérébral en place"}]}
+ {k:"8|premier",l:"8 semaines — premier cortex cérébral en place"}]},
+
+{q:"Les 8 étapes de la construction du cerveau (Stiles et Jernigan, 2010)",n:8,it:[
+ {k:"neurogen|neurogén",l:"1 Neurogenèse — fabrication des neurones depuis les cellules souches"},
+ {k:"migration",l:"2 Migration neuronale — chaque neurone gagne sa position, guidé par la REELINE"},
+ {k:"differenciation|différenciation",l:"3 Différenciation — le neurone prend son identité et sa fonction"},
+ {k:"axon|dendrit|croissance",l:"4 Croissance axonale et dendritique — le câblage primitif"},
+ {k:"synaptogen|synaptogén",l:"5 Synaptogenèse — surproduction des synapses"},
+ {k:"elagage|élagage|remodelage",l:"6 Élagage et remodelage — on taille ce qui ne sert pas"},
+ {k:"myelin|myélin",l:"7 Myélinisation — on isole et on accélère"},
+ {k:"specialisation|spécialisation",l:"8 Spécialisation fonctionnelle — chaque réseau se dédie"}]},
+{q:"Les 5 étapes du développement du cerveau (le plan du cours)",n:5,it:[
+ {k:"construction",l:"Construction — la biologie monte le cerveau"},
+ {k:"maturation",l:"Maturation — il mûrit, région par région"},
+ {k:"experience|expérience",l:"Expérience — le monde entre en jeu"},
+ {k:"plasticite|plasticité",l:"Plasticité — l'expérience modifie les circuits"},
+ {k:"apprentissage",l:"Apprentissage — la modification devient durable"}]},
+{q:"Les 4 étapes de la construction biologique du cerveau (version courte du CC1)",n:4,it:[
+ {k:"neurogen|neurogén",l:"Neurogenèse"},
+ {k:"migration",l:"Migration"},
+ {k:"connexion|synapt",l:"Connexion"},
+ {k:"myelin|myélin",l:"Myélinisation"}]},
+{q:"Le mouvement influence le cerveau : les 4 mots du contrôle moteur",n:4,it:[
+ {k:"posture",l:"Posture — le socle du geste"},
+ {k:"coordination",l:"Coordination — organiser les segments entre eux"},
+ {k:"anticipation",l:"Anticipation — prévoir les conséquences du mouvement"},
+ {k:"automatisation",l:"Automatisation — libérer de l'attention"}]},
+{q:"Pourquoi le SN surproduit des synapses : les 4 verbes (Knudsen, 2004)",n:4,it:[
+ {k:"explorer",l:"Explorer — essayer beaucoup de configurations"},
+ {k:"tester",l:"Tester — confronter à l'expérience"},
+ {k:"stabiliser",l:"Stabiliser — garder ce qui marche"},
+ {k:"specialiser|spécialiser",l:"Spécialiser — dédier le réseau à la tâche"}]},
+{q:"Maturation, plasticité, apprentissage : les 3 définitions exactes",n:3,it:[
+ {k:"physiolog|maturation",l:"Maturation — transformation progressive liée au développement physiologique"},
+ {k:"se modifier|modifi|plasticite|plasticité",l:"Plasticité — capacité du système nerveux à se modifier"},
+ {k:"durable|experience|expérience",l:"Apprentissage — modification relativement durable d'une capacité, liée à l'expérience"}]},
+{q:"Les 4 phases de maturation des réseaux sensorimoteurs",n:4,it:[
+ {k:"premiere enfance|première enfance|rapide",l:"Première enfance — croissance et maturation très rapides"},
+ {k:"enfance|organisation",l:"Enfance — organisation et spécialisation"},
+ {k:"adolescence|remodelage",l:"Adolescence — remodelage et maturation prolongée"},
+ {k:"adulte|poursuite",l:"Début de l'âge adulte — poursuite de la maturation de certains réseaux"}]},
+{q:"Les 3 contributions à l'ajustement du mouvement (cortex, cervelet, ganglions)",n:3,it:[
+ {k:"cortex|planif|volontaire",l:"Cortex — commande volontaire, planification du geste"},
+ {k:"cervelet|erreur|compare",l:"Cervelet — compare prévu et réalisé, corrige l'erreur"},
+ {k:"ganglion|casier|selection|sélection",l:"Ganglions de la base — le casier des possibles, sélection et automatisation"}]},
+{q:"Adolescence : les 2 systèmes en déséquilibre",n:2,it:[
+ {k:"limbique|striatum|accumbens|amygdale|recompense|récompense",l:"Le système limbique et de récompense (striatum ventral, accumbens, amygdale) — déjà très actif, mûrit en premier"},
+ {k:"prefrontal|préfrontal|frontal|top-down|controle|contrôle",l:"Le cortex préfrontal et le contrôle top-down — en développement, mûrit en dernier"}]},
+{q:"Les différences garçons / filles à la puberté (les 3 points du tableau)",n:3,it:[
+ {k:"pic|11|12|matiere grise|matière grise",l:"Pic de matière grise frontale et pariétale : environ 11 ans chez les filles, 12 ans chez les garçons (Giedd et al., 1999)"},
+ {k:"amygdale",l:"Amygdale en hausse seulement chez les garçons, hippocampe en hausse seulement chez les filles (Lenroot et al., 2007)"},
+ {k:"testosterone|testostérone|estradiol|œstradiol|hormone",l:"Hormones : testostérone positive sur la matière grise globale et négative sur la pariétale, œstradiol négatif sur la densité globale (Peper et al., 2009)"}]},
+{q:"L'impact des médias : les 3 réponses neurales à retenir",n:3,it:[
+ {k:"rejet|cingulaire|detresse|détresse",l:"Rejet en ligne — striatum et cortex cingulaire antéro-dorsal, détresse (Will et al., 2015 ; Silk et al., 2014)"},
+ {k:"acceptation|like|striatum ventral|recompense|récompense",l:"Acceptation en ligne — striatum ventral, circuit de la récompense (Achterberg et al., 2017)"},
+ {k:"conformit|norme|groupe|insula",l:"Conformité au groupe — ajustement vers la norme, cingulaire antéro-dorsal et insula (Berns et al., 2010)"}]},
+{q:"Le modèle de l'offre et de la demande : les 3 cas (Lövdén et al., 2010)",n:3,it:[
+ {k:"superieure|supérieure|demande >|croissance",l:"Demande supérieure à l'offre — croissance de la structure"},
+ {k:"equilibre|équilibre|egal|égal|maintien",l:"Demande égale à l'offre — maintien"},
+ {k:"absence|sans demande|diminution|immobilis",l:"Absence de demande — diminution (exemple de l'immobilisation d'un membre)"}]},
+{q:"Les 4 études d'apprentissage chez l'adulte à savoir citer",n:4,it:[
+ {k:"jongl|draganski",l:"Jonglage, 3 mois : matière grise en MT/V5 et sillon intrapariétal gauche, réversible (Draganski et al., 2004)"},
+ {k:"langue|martensson|mårtensson",l:"Langue étrangère, 3 mois : hippocampe et épaisseur corticale frontale et temporale (Mårtensson et al., 2012)"},
+ {k:"navigation|lovden|lövdén",l:"Navigation spatiale, 4 mois : maintien du volume hippocampique (Lövdén et al., 2012)"},
+ {k:"medecine|médecine|examen",l:"Étudiants en médecine : hippocampe, parahippocampe et pariétal postérieur (Draganski et al., 2006)"}]},
+{q:"Les 5 mécanismes par lesquels l'activité physique agit sur le cerveau",n:5,it:[
+ {k:"flux|angiogen|angiogén|sanguin",l:"Augmentation du flux sanguin cérébral et angiogenèse"},
+ {k:"bdnf|neurotroph",l:"Augmentation des facteurs neurotrophiques, BDNF en tête"},
+ {k:"neurogen|neurogén|hippocampe",l:"Neurogenèse et survie de nouveaux neurones dans l'hippocampe"},
+ {k:"amyloide|amyloïde",l:"Réduction possible de la charge amyloïde"},
+ {k:"immunitaire",l:"Activation du système immunitaire"}]},
+{q:"Vieillissement : ce qui décline et ce qui reste (les 2 colonnes)",n:2,it:[
+ {k:"rappel|memoire de travail|mémoire de travail|vitesse|sensorimot",l:"Décline — rappel, mémoire de travail, vitesse de traitement, fonctions sensorimotrices"},
+ {k:"semantique|sémantique|vocabulaire|verbal|emotionnelle|émotionnelle|attention",l:"Reste stable ou s'améliore — mémoire sémantique, vocabulaire et connaissances verbales, durée d'attention, stabilité émotionnelle"}]},
+{q:"Les 4 méthodes pour stimuler le cerveau âgé (Lustig et al., 2009)",n:4,it:[
+ {k:"strategie|stratégie|astuce|lieux",l:"Entraînement aux stratégies — astuces, méthode des lieux"},
+ {k:"processus|fonction",l:"Entraînement de processus — on cible directement une fonction"},
+ {k:"cardio|aerobie|aérobie",l:"Entraînement cardiovasculaire — aérobie"},
+ {k:"multimodal",l:"Approches multimodales — par exemple prendre des cours de langue"}]},
+{q:"Les 3 marqueurs qui distinguent vieillissement normal, MCI et Alzheimer",n:3,it:[
+ {k:"plaque|amyloide|amyloïde",l:"Plaques amyloïdes — présentes même chez le sujet normal, plus nombreuses et étendues dans Alzheimer"},
+ {k:"dnf|neurofibrillaire|tau",l:"Dégénérescences neurofibrillaires (Tau) — surtout cortex entorhinal chez le normal, étendues dans Alzheimer"},
+ {k:"perte neuronale|synaptique|ca1|entorhinal",l:"Perte neuronale et synaptique — minimale chez le normal, couche 2 de l'entorhinal et CA1 dans le MCI, étendue et corrélée à la démence dans Alzheimer"}]},
+{q:"Les recommandations d'activité physique pour la personne âgée",n:3,it:[
+ {k:"150|moderee|modérée",l:"150 min d'intensité modérée par semaine (5-6/10), ou 75 min d'intensité vigoureuse (7-8/10) (Nelson et al., 2007)"},
+ {k:"5700|30 min|marche|pas",l:"Environ 5700 pas par jour ou 30 min de marche (Yuki et al., 2012)"},
+ {k:"progressi|commencer|augmenter|sedentarite|sédentarité",l:"Commencer par 30 min par jour, réduire la sédentarité, puis augmenter progressivement (Domingos et al., 2021)"}]}
 ];
 
 /* état livebande : structure ↔ développement */
@@ -1051,7 +1843,108 @@ var FLASH = [
 {c:"c0",q:"PIDACA",a:"<em>Perception → Intégration → Décision → Action → Conséquences sensorielles → Adaptation</em>. La boucle fournit les infos <em>sensori-motrices</em> nécessaires à l’adaptation du SN : bouger, c’est apprendre."},
 {c:"c0",q:"Ganglions vs cervelet — la phrase de secours",a:"Les ganglions de base <em>choisissent</em> l’action (« casier des possibles »), le cervelet la <em>corrige</em> (compare <em>attendu/produit</em>)."},
 {c:"c0",q:"Que devient un geste réussi ?",a:"Rien à corriger : la répétition <em>renforce le circuit</em> (Hebb) → <em>consolidation</em> → <em>automatisation</em>. Et la <em>dopamine</em> donne envie de rejouer le succès."},
-{c:"c0",q:"Les 3 M et le Chantier",a:"La <em>Machine</em> (structures), les <em>Métiers</em> (aires), les <em>Messagers</em> (neurotransmetteurs), le <em>Chantier</em> (développement &amp; plasticité — le cœur du cours)."}
+{c:"c0",q:"Les 3 M et le Chantier",a:"La <em>Machine</em> (structures), les <em>Métiers</em> (aires), les <em>Messagers</em> (neurotransmetteurs), le <em>Chantier</em> (développement &amp; plasticité — le cœur du cours)."},
+
+/* ===== CM 2 · petite enfance ===== */
+{c:"c5",q:"Les 8 étapes de la construction du cerveau",a:"1 <em>Neurogenèse</em> · 2 <em>Migration</em> neuronale · 3 <em>Différenciation</em> · 4 Croissance <em>axonale</em> et <em>dendritique</em> · 5 <em>Synaptogenèse</em> · 6 <em>Élagage</em> et remodelage · 7 <em>Myélinisation</em> · 8 <em>Spécialisation</em> fonctionnelle (Stiles et Jernigan, 2010 ; Gilmore et al., 2018)."},
+{c:"c5",q:"Les 5 étapes du développement du cerveau (le cadre général)",a:"<em>Construction</em> → <em>maturation</em> → <em>expérience</em> → <em>plasticité</em> → <em>apprentissage</em> (Stiles et Jernigan, 2010). Autrement dit : le cerveau se construit, mûrit, rencontre l’expérience, se modifie, et apprend."},
+{c:"c5",q:"L’enfant a-t-il un « petit cerveau adulte » ?",a:"<em>Non</em>. Le cerveau n’est <em>pas fini à la naissance</em> : le SN a déjà construit des capacités motrices et il est <em>capable d’en construire</em> d’autres. Ce n’est pas une version réduite, c’est un cerveau en chantier."},
+{c:"c5",q:"Qu’est-ce que la neurogenèse ?",a:"La <em>fabrication de nouveaux neurones</em> à partir des <em>cellules souches</em>. Chronologie (Stiles et Jernigan, 2010) : <em>3 semaines</em> le feuillet neural, <em>6 semaines</em> les premières divisions, <em>8 semaines</em> le début du cortex."},
+{c:"c5",q:"La migration neuronale, et la protéine qui la guide",a:"Les neurones <em>gagnent leur position définitive</em> dans le cortex, en couches. La protéine <em>REELINE</em> (Rice et Curran, 2021) <em>guide</em> les neurones en migration, favorise leur positionnement, a un <em>effet protecteur</em> et participe à la plasticité."},
+{c:"c5",q:"Les deux grandes classes de neurones (Gressens, 2021)",a:"Les neurones <em>excitateurs</em> (environ <em>80 %</em>, glutamate, longue portée, ils <em>transmettent</em> l’information) et les interneurones <em>inhibiteurs</em> (environ <em>20 %</em>, GABA, portée courte et locale, ils <em>règlent et filtrent</em>)."},
+{c:"c5",q:"Qu’est-ce que la synaptogenèse, et pourquoi le SN crée « trop » de connexions ?",a:"La <em>formation des synapses</em>, les contacts électriques et chimiques. Le SN <em>surproduit</em> pour pouvoir <em>explorer</em>, <em>tester</em>, <em>stabiliser</em>, <em>spécialiser</em> (Knudsen, 2004). La sélection vient ensuite, par l’usage."},
+{c:"c5",q:"« Use it or lose it » : énonce le principe et la règle qui le fonde",a:"Les connexions <em>utilisées se renforcent</em>, les autres <em>s’affaiblissent ou disparaissent</em> : c’est l’<em>élagage</em> (Gilmore et al., 2018). Règle de <em>Hebb</em> (1949) : « des <em>neurones qui s’excitent ensemble se lient entre eux</em> ». Une <em>action répétée</em> modifie les réseaux qui y participent."},
+{c:"c5",q:"L’élagage synaptique est-il une perte ?",a:"<em>Non</em> : c’est un <em>remodelage</em> et une <em>spécialisation</em>. On perd des possibles, mais on gagne en <em>efficience</em> et en <em>vitesse</em>. Un cerveau <em>généraliste</em> devient un cerveau <em>spécialisé</em>."},
+{c:"c5",q:"La myélinisation : rôle et calendrier",a:"La <em>gaine de myéline</em> isole l’axone et <em>accélère</em> la conduction (conduction <em>saltatoire</em>). C’est une maturation <em>tardive</em>, qui suit un gradient : des régions <em>sensorimotrices</em> vers les régions <em>associatives</em> et <em>frontales</em>, et se poursuit jusque vers <em>30 ans</em>."},
+{c:"c5",q:"Matière grise et matière blanche : deux vitesses de développement",a:"La matière <em>grise</em> (corps cellulaires, dendrites) croît avec la <em>synaptogenèse</em> dans l’enfance puis <em>décroît</em> avec l’élagage. La matière <em>blanche</em> (axones <em>myélinisés</em>, le câblage) a une maturation <em>tardive</em> et continue d’augmenter bien après."},
+{c:"c5",q:"Définis maturation, plasticité et apprentissage",a:"<em>Maturation</em> : transformation progressive liée au développement <em>physiologique</em>. <em>Plasticité</em> : capacité du système nerveux à <em>se modifier</em>. <em>Apprentissage</em> : modification relativement <em>durable</em> d’une capacité, liée à l’<em>expérience</em>."},
+{c:"c5",q:"Le piège du CM : une meilleure performance veut-elle dire un meilleur apprentissage ?",a:"<em>Non</em>. Un enfant peut progresser parce que son SN <em>mûrit</em>, parce qu’il <em>pratique</em>, ou <em>les deux</em>. Une meilleure <em>performance</em> ne signifie pas automatiquement un meilleur <em>apprentissage</em>."},
+{c:"c5",q:"Période critique et période sensible : la différence exacte",a:"Période <em>critique</em> : l’expérience est <em>nécessaire</em> pendant cette période. Période <em>sensible</em> : l’expérience est particulièrement <em>efficace</em> à cette période. Nuance de degré, pas de nature."},
+{c:"c5",q:"La métaphore de la « fenêtre d’opportunité »",a:"Durant une période, la <em>construction des réseaux est facilitée</em>. Quand la <em>fenêtre se ferme</em>, le SN <em>reste plastique</em> mais les modifications sont plus <em>difficiles</em>, moins importantes, ou demandent d’<em>autres conditions</em> d’apprentissage."},
+{c:"c5",q:"« Bouger, c’est aussi apprendre » : la boucle perception-action",a:"L’activité motrice <em>produit des informations sensorielles</em>, qui modifient le cerveau, qui modifie le mouvement : <em>perception → action → perception</em>. Le mouvement n’est <em>pas seulement une sortie</em>, c’est une <em>source d’expérience</em> qui construit le cerveau."},
+{c:"c5",q:"Le cerveau de l’enfant récupère-t-il mieux après une lésion ?",a:"Il existe <em>plusieurs chemins pour une action</em>, donc une <em>réorganisation</em> est possible (plasticité <em>développementale</em>). <em>MAIS</em> le jeune cerveau est aussi plus <em>vulnérable</em> : la fonction récupérée <em>occupe</em> des réseaux prévus pour autre chose, donc d’autres fonctions sont <em>pénalisées</em>."},
+{c:"c5",q:"Rôle du cervelet dans l’ajustement du mouvement",a:"Il <em>compare</em> le mouvement <em>prévu</em> et le mouvement <em>réalisé</em> grâce aux conséquences sensorielles, détecte l’<em>erreur</em> et la corrige : c’est le pivot de l’<em>apprentissage moteur</em>."},
+{c:"c5",q:"Rôle des ganglions de la base dans le mouvement",a:"Les <em>noyaux gris centraux</em> sont le « <em>casier des possibles</em> » : ils <em>sélectionnent</em> le programme moteur, <em>inhibent</em> les autres, et participent à l’<em>automatisation</em> et à l’apprentissage par <em>récompense</em>."},
+{c:"c5",q:"Les 4 phases de maturation des réseaux sensorimoteurs",a:"<em>Première enfance</em> : croissance et maturation très rapides. <em>Enfance</em> : organisation et spécialisation. <em>Adolescence</em> : remodelage et maturation prolongée. <em>Début de l’âge adulte</em> : poursuite de la maturation de certains réseaux. Le développement n’est <em>pas linéaire</em>."},
+{c:"c5",q:"Pourquoi la variabilité est-elle utile dans l’apprentissage moteur ?",a:"Beaucoup de <em>variété</em> dans les essais donne au SN de quoi <em>explorer</em> et <em>comparer</em> : la variabilité est le <em>matériau</em> de la sélection, avant la stabilisation du geste."},
+{c:"c5",q:"Qu’apporte l’automatisation, et que n’apporte-t-elle pas ?",a:"Elle <em>nécessite</em> de la répétition et <em>libère des ressources attentionnelles</em> pour autre chose. Mais automatiser ne signifie <em>pas</em> que le geste est <em>parfait</em> ni <em>définitif</em>."},
+{c:"c5",q:"Pourquoi l’enfant prend-il plus de risques que l’adulte ?",a:"Le <em>réseau de décision</em> mûrit avec l’âge : traitement du <em>risque</em> (Mohr et al., 2010), évaluation de la <em>valeur des options</em> (Kable et Glimcher, 2007), liaison du choix à la <em>mémoire</em> des expériences (Platt, 2002). Tant que ce réseau est immature, l’évaluation du risque est <em>incomplète</em> (Paulsen et al., 2012)."},
+
+/* ===== CM 3 · adolescence ===== */
+{c:"c6",q:"Pourquoi s’intéresser au cerveau de l’adolescent ? Le paradoxe de départ",a:"L’adolescence (<em>11 à 21 ans</em>) est la période de <em>meilleure santé physique</em>, et pourtant la <em>mortalité est multipliée</em> : <em>2500 à 2600 décès</em> par an en France, surtout <em>accidents de la route</em> et <em>suicide</em> (Spear, 2013). C’est un cerveau qui tend vers une <em>prise de risque</em>."},
+{c:"c6",q:"IRM et IRM fonctionnelle : ce que chacune mesure",a:"L’<em>IRM</em> donne une <em>image fixe</em> et détaillée des tissus en 3D, la « photo » : elle repère <em>tumeurs et lésions</em>. L’<em>IRMf</em> mesure en <em>temps réel</em> les variations d’<em>oxygénation</em> du sang (effet <em>BOLD</em>) quand la personne parle ou bouge : elle identifie les <em>régions actives</em>. S’y ajoutent l’<em>EEG</em> et la <em>fNIRS</em> (Blakemore, 2012)."},
+{c:"c6",q:"Le second pic synaptique de l’adolescence",a:"La densité des <em>épines dendritiques</em> atteint <em>2 à 3 fois</em> le niveau adulte (Petanjek et al., 2011 ; Cragg, 1975), puis l’<em>élagage</em> ramène le réseau à son niveau final, surtout dans les régions <em>préfrontales</em>."},
+{c:"c6",q:"Développement de la matière grise à l’adolescence",a:"À <em>6 ans</em> le cerveau atteint environ <em>95 %</em> de son volume adulte (Casey et al., 2008). La matière grise <em>culmine</em> vers <em>11-12 ans</em> dans les lobes <em>frontal</em> et <em>pariétal</em>, plus tard dans le <em>temporal</em> (Giedd et al., 1999), puis <em>décline</em>. La maturation va de l’<em>arrière vers l’avant</em>, le <em>préfrontal</em> en dernier (Gogtay et al., 2004)."},
+{c:"c6",q:"Développement de la matière blanche à l’adolescence",a:"Le volume de matière blanche <em>augmente de façon linéaire</em> avec l’âge (Casey et al., 2008) par <em>myélinisation</em> (Spear, 2013). Le <em>cortex préfrontal</em> est myélinisé en <em>dernier</em> (Yakovlev et Lecours, 1967)."},
+{c:"c6",q:"Bottom-up et top-down : définis les deux et dis qui domine à l’adolescence",a:"<em>Bottom-up</em> (ascendant) : mode <em>réactif</em>, émotion brute, <em>système limbique</em>, déjà <em>très actif</em>. <em>Top-down</em> (descendant) : mode <em>contrôlé</em>, planification, <em>frein des impulsions</em>, <em>cortex frontal</em>, encore <em>en développement</em>. Chez l’adolescent le <em>bottom-up domine</em> (Casey et al., 2008 ; Galván, 2021)."},
+{c:"c6",q:"Le striatum ventral chez l’adolescent",a:"Il répond <em>plus fortement</em> à la <em>récompense</em> chez les <em>13-17 ans</em> que chez les enfants et les adultes (Galván et al., 2006 ; Spear, 2013). Cette sensibilité explique la recherche de <em>sensations</em>, mais elle <em>favorise aussi l’apprentissage</em> (Davidow et al., 2016 ; Peters et Crone, 2017)."},
+{c:"c6",q:"D’où vient le déséquilibre de l’adolescence ?",a:"D’un <em>décalage de calendrier</em> : les structures <em>limbiques</em> (noyau <em>accumbens</em>, <em>amygdale</em>) mûrissent <em>avant</em> le <em>cortex préfrontal</em> (Casey et al., 2008). Le moteur est prêt avant les freins."},
+{c:"c6",q:"L’adolescence, une seconde fenêtre de plasticité ?",a:"Oui : l’expérience <em>sculpte</em> les circuits, les synapses sont <em>sélectionnées</em> selon l’expérience (Changeux et Danchin, 1976), les <em>hormones pubertaires</em> pourraient <em>déclencher</em> cette fenêtre (Sisk et Foster, 2004). Preuve : chez le <em>pianiste</em>, la <em>substance blanche</em> est corrélée aux <em>heures de pratique</em>, surtout à l’adolescence (Bengtsson et al., 2005)."},
+{c:"c6",q:"Pic de matière grise : filles et garçons",a:"Environ <em>11 ans</em> chez les <em>filles</em>, <em>12 ans</em> chez les <em>garçons</em>, dans les lobes <em>frontal</em> et <em>pariétal</em> (Giedd et al., 1999). C’est un décalage de <em>calendrier</em>, pas de nature."},
+{c:"c6",q:"Volume limbique à la puberté : la différence garçons / filles",a:"L’<em>amygdale</em> augmente <em>seulement chez les garçons</em>, l’<em>hippocampe</em> augmente <em>seulement chez les filles</em> (Lenroot et al., 2007 ; Neufang et al., 2009)."},
+{c:"c6",q:"Hormones et matière grise : testostérone et œstradiol",a:"<em>Testostérone</em> : association <em>positive</em> avec la densité <em>globale</em> de matière grise, <em>négative</em> avec la matière grise <em>pariétale</em>. <em>Œstradiol</em> : association <em>négative</em> avec la densité globale et régionale ; les <em>œstrogènes</em> sont associés <em>positivement</em> à la matière grise <em>limbique</em> (Peper et al., 2009 ; Neufang et al., 2009)."},
+{c:"c6",q:"L’étude de Bramen et al. (2011) sur la maturité sexuelle",a:"<em>80 adolescents</em> appariés sur la <em>maturité sexuelle</em> : dans le <em>lobe temporal médian</em>, les volumes sont <em>plus grands</em> chez les garçons les plus matures et <em>plus petits</em> chez les filles les plus matures."},
+{c:"c6",q:"La prudence d’interprétation exigée par le CM sur les différences de sexe",a:"Les effets <em>persistent</em> après contrôle, mais le <em>lien avec le comportement reste faible</em> et, en <em>IRMf</em>, les différences sont <em>ténues</em> (Blakemore, 2012). On décrit des <em>calendriers</em> différents, on ne conclut pas à <em>deux cerveaux</em> différents."},
+{c:"c6",q:"Le « cerveau social » de l’adolescent",a:"Comprendre <em>autrui</em>, ses <em>sentiments</em> et ses <em>actions</em>, se développe de l’<em>avant vers l’arrière</em> : l’adolescent mobilise davantage le <em>cortex préfrontal médial</em> là où l’adulte mobilise les régions <em>postérieures</em> (Blakemore et al., 2007 ; Burnett et al., 2009)."},
+{c:"c6",q:"Le temps d’écran des jeunes, et l’influence des pairs",a:"<em>6 à 9 heures</em> par jour d’activité médiatique, hors devoirs (Rideout, 2015 ; Livingstone et al., 2014). L’influence des <em>pairs</em> culmine entre <em>10 et 22 ans</em> (Blakemore et Mills, 2014)."},
+{c:"c6",q:"Rejet social en ligne : les réponses neurales",a:"Augmentation de la <em>détresse</em> (Cacioppo et al., 2013), activation du <em>striatum</em> (Will et al., 2015) et du <em>cortex cingulaire antéro-dorsal</em> (Silk et al., 2014), atténuée par le <em>soutien</em> (Masten et al., 2012). <em>Fenêtre de sensibilité</em> : cette activité est <em>accrue à l’adolescence</em> (Vijayakumar et al., 2017)."},
+{c:"c6",q:"Acceptation sociale en ligne : les réponses neurales",a:"Recevoir des <em>likes</em> active le <em>striatum ventral</em>, circuit de la <em>récompense</em> (Achterberg et al., 2017 ; Gunther Moor et al., 2010), augmente le <em>cortex frontal médial</em> et <em>atténue</em> la réponse au rejet (Silk et al., 2014). Mais la <em>dépendance</em> au regard des autres monte (Konijn et Hoorn, 2017)."},
+{c:"c6",q:"Conformité au groupe : ce que montre le paradigme du feedback des pairs",a:"Note initiale → <em>feedback des pairs</em> congruent ou incongruent → nouvelle note : les évaluations sont <em>ajustées vers la norme</em> du groupe (Berns et al., 2010 ; Zaki et al., 2011), avec activation du <em>cingulaire antéro-dorsal</em> et de l’<em>insula</em>, plus marquée chez l’<em>adolescent</em>."},
+{c:"c6",q:"Le paradigme du body image chez les jeunes filles",a:"La <em>pression sur l’apparence</em> modifie l’évaluation de soi, avec augmentation du <em>cingulaire antérieur</em> et de l’<em>insula</em> quand le feedback est <em>déviant</em> (Campbell-Meiklejohn et al., 2010 ; van der Meulen et al., 2017 ; Knoll et al., 2015)."},
+{c:"c6",q:"Système 1 et système 2 chez l’adolescent",a:"<em>Système 1</em> : rapide et <em>émotionnel</em>, <em>striatum ventral</em> et <em>insula antérieure</em>. <em>Système 2</em> : lent et <em>réflexif</em>, <em>cortex préfrontal latéral</em>, flexible. Le <em>déséquilibre</em> entre les deux explique l’impulsivité (Casey, 2015 ; LeDoux, 2010). Le <em>préfrontal dorsolatéral</em> régule, mais il mûrit jusqu’à l’âge adulte (Tamnes et al., 2017)."},
+{c:"c6",q:"Le sens de la causalité entre réseaux sociaux et mal-être",a:"Attention au raisonnement inverse : <em>solitude</em> et <em>harcèlement</em> (Nowland et al., 2017), <em>colère</em> (Plaisier et Konijn, 2013) <em>amènent</em> aussi à l’usage des réseaux. Les difficultés d’<em>auto-régulation</em> précèdent parfois l’usage (den Hamer et Konijn, 2015)."},
+
+/* ===== CM 4 · adulte ===== */
+{c:"c7",q:"Le modèle de l’offre et de la demande de la plasticité (Lövdén et al., 2010)",a:"La <em>structure</em> cérébrale (l’<em>offre</em>) s’ajuste de façon <em>continue mais lente</em> aux <em>demandes</em> de l’activité. <em>Demande &gt; offre</em> : <em>croissance</em>. <em>Demande = offre</em> : <em>maintien</em>. <em>Absence de demande</em> : <em>diminution</em> (exemple de l’<em>immobilisation</em> d’un membre)."},
+{c:"c7",q:"L’étude fondatrice du jonglage (Draganski et al., 2004)",a:"<em>24 volontaires</em>, 12 qui apprennent à jongler contre 12 témoins, substance grise <em>identique</em> au départ. Après <em>3 mois</em> : augmentation dans l’aire <em>visuelle MT/V5</em> et le <em>sillon intrapariétal gauche</em>. Après <em>3 mois sans jongler</em> : <em>retour au niveau initial</em>. Objectif de la tâche : <em>60 s</em> de cascade à <em>3 balles</em>."},
+{c:"c7",q:"Ce que l’étude du jonglage nous apprend sur ce qui compte vraiment",a:"C’est le changement <em>qualitatif</em>, apprendre une <em>tâche nouvelle</em>, qui est plus déterminant que la <em>poursuite</em> d’une tâche déjà apprise (Driemeyer et al., 2008). Et la <em>performance</em> seule n’explique pas les changements (Boyle et al., 2008)."},
+{c:"c7",q:"Apprendre une langue en 3 mois (Mårtensson et al., 2012)",a:"Chez des <em>militaires</em> en apprentissage intensif d’une langue étrangère : augmentation du volume de l’<em>hippocampe</em> et de l’<em>épaisseur corticale</em> des gyri <em>frontal moyen</em>, <em>frontal inférieur</em> et <em>temporal supérieur gauche</em>, régions du <em>langage</em>."},
+{c:"c7",q:"L’étude navigation contre marche (Lövdén et al., 2012)",a:"<em>4 mois</em> d’entraînement (<em>42 séances de 50 min</em>) puis 4 mois sans : les <em>navigateurs</em> (environnement virtuel + marche) <em>maintiennent</em> le volume de l’hippocampe, les <em>marcheurs témoins</em> suivent le <em>déclin lié à l’âge</em>. Chez les jeunes comme chez les âgés."},
+{c:"c7",q:"Qu’est-ce que le BDNF ?",a:"Une <em>neurotrophine</em>, l’« <em>engrais</em> » des synapses (Park et Poo, 2013), <em>libérée par les neurones actifs</em> (Lu et al., 2014). <em>Cercle vertueux</em> : plus un circuit est <em>utilisé</em>, plus il produit de BDNF, plus il se <em>renforce</em>."},
+{c:"c7",q:"Les missions du BDNF chez l’enfant et chez l’adulte",a:"Chez l’<em>enfant</em> : il <em>guide la construction</em>, pousse les <em>dendrites</em>, forme et <em>stabilise</em> les synapses, et <em>règle les périodes critiques</em> en accélérant la maturation des neurones inhibiteurs <em>GABA</em> (Huang et al., 1999 ; Hensch, 2005). Chez l’<em>adulte</em> : il soutient le <em>maintien</em> et la <em>plasticité</em>. Son expression préfrontale augmente de la naissance au jeune adulte (Webster et al., 2002)."},
+{c:"c7",q:"Activité physique et BDNF : les chiffres",a:"Une <em>seule séance</em> augmente déjà le BDNF (Szuhany et al., 2015). <em>1 an de marche</em> augmente le BDNF et le volume de l’hippocampe d’environ <em>+2 %</em> (Erickson et al., 2011). Le BDNF circulant est <em>produit par le cerveau</em>, au <em>repos</em> comme à l’<em>effort</em> (Rasmussen et al., 2009)."},
+{c:"c7",q:"Aérobie et hippocampe chez l’adulte (Erickson et al., 2011)",a:"<em>1 an</em> de marche, <em>3 fois par semaine</em> : le groupe aérobie <em>gagne</em> environ <em>2 %</em> de volume de l’hippocampe <em>antérieur</em> quand le groupe témoin en <em>perd</em> environ <em>1,4 %</em>. Sans activité, l’hippocampe <em>rétrécit</em> avec l’âge (Raz et al., 2005)."},
+{c:"c7",q:"Les cerveaux d’experts : cinq exemples",a:"<em>Chauffeur de taxi</em> : hippocampe <em>postérieur</em> plus volumineux (Maguire et al., 2000). <em>Musicien</em> : aires <em>motrices et auditives</em> et leurs connexions. <em>Basketteur</em> : <em>vermis cérébelleux</em>. <em>Danseuse de ballet</em> : réseau <em>sensorimoteur</em>. <em>Golfeur</em> : réseau <em>fronto-pariétal</em>. Plus mathématicien (pariétal inférieur) et joueur de go (substance blanche)."},
+{c:"c7",q:"Combien de temps pour modifier le cerveau ? Les ordres de grandeur",a:"De <em>2 h sur 3 jours</em> (noms de couleurs, cortex visuel) à <em>1 semaine</em> (jonglage), <em>8 semaines</em> (méthode des lieux), <em>3 mois</em> (jonglage, langue), <em>4 mois</em> (navigation), <em>6 à 12 mois</em> (aérobie). Des changements sont <em>possibles dès 7 jours</em> (Lövdén et al., 2013)."},
+{c:"c7",q:"Les échelles de temps des mécanismes cellulaires",a:"<em>Secondes à minutes</em> : gonflement cellulaire. <em>Heures à jours</em> : <em>épines dendritiques</em>. <em>Jours à semaines</em> : <em>capillaires</em> et <em>astrocytes</em>. <em>Semaines</em> : <em>neurogenèse</em> (Johansen-Berg et al., 2012 ; Zhao et al., 2008)."},
+{c:"c7",q:"Le cerveau est-il « câblé en dur » ?",a:"<em>Non</em> : contrairement à l’idée d’un cerveau figé, la recherche soutient un cerveau en <em>reconstruction permanente</em> (May, 2011). La <em>structure</em> prédit des <em>aptitudes</em> (Kanai et al., 2011), mais l’<em>entraînement</em> la modifie (Draganski et al., 2004, 2006), et la <em>génétique</em> et l’<em>environnement</em> l’influencent aussi (Thompson et al., 2001)."},
+{c:"c7",q:"Plasticité structurelle ou fonctionnelle ?",a:"Les deux, et elles <em>se déclenchent mutuellement</em> : le cerveau s’ajuste à son <em>environnement</em> (Zilles, 1992 ; Kempermann, 2006). L’ampleur de la <em>réorganisation</em> dépend de la <em>demande</em> et du <em>temps de pratique</em> (Pascual-Leone et al., 2005)."},
+{c:"c7",q:"L’étude des étudiants en médecine (Draganski et al., 2006)",a:"Scans <em>avant, pendant et après</em> la préparation de l’examen : augmentation dans l’<em>hippocampe</em>, le <em>parahippocampe</em> et le <em>cortex pariétal postérieur</em>, régions de l’<em>apprentissage</em> et de la <em>mémoire</em>. L’entraînement de la mémoire de travail agit aussi sur la <em>substance blanche</em> (Takeuchi et al., 2010 ; Scholz et al., 2009)."},
+{c:"c7",q:"Quand la plasticité devient un frein : la dystonie focale",a:"<em>Neuroplasticité maladaptive</em> (Byl et al., 1996) : à force de répétition, les représentations corticales <em>fusionnent</em> et provoquent une <em>cocontraction involontaire</em>, le geste devient <em>incontrôlable</em>. Même logique pour le <em>membre fantôme</em>, la <em>lombalgie chronique</em>, la <em>fibromyalgie</em> (May, 2008). Ces altérations <em>régressent</em> quand la douleur est <em>traitée</em>."},
+{c:"c7",q:"Exercice physique et neurogenèse chez l’adulte",a:"L’AP est un <em>environnement enrichi</em> : elle améliore la <em>prolifération</em> et la <em>survie</em> des nouveaux neurones (Gage et al., 2002 ; Kempermann et al., 1997), avec augmentation du <em>volume sanguin</em> dans l’hippocampe (Pereira et al., 2007). L’<em>âge n’est pas un obstacle</em> (Kempermann et al., 2002)."},
+{c:"c7",q:"Pourquoi s’intéresser à l’activité physique ? Les chiffres d’inactivité",a:"<em>Moins de 50 %</em> des <em>6-11 ans</em> sont actifs 60 min la plupart des jours, <em>8 %</em> des <em>12-19 ans</em> atteignent la recommandation, <em>moins de 5 %</em> des adultes atteignent 30 min par jour (Troiano et al., 2008). La <em>sédentarité</em> est une <em>anomalie</em> au regard de notre histoire évolutive (Booth et Laye, 2010)."},
+{c:"c7",q:"Activité physique et cognition chez l’enfant : les tailles d’effet",a:"Relation <em>positive</em> : plus la forme physique est élevée, meilleures sont les performances (Sibley et Etnier, 2003). Effets plus marqués sur les <em>compétences perceptives</em> (<em>0,49</em>) que sur le <em>verbal</em> (<em>0,17</em>), avec QI 0,34 et réussite scolaire 0,30."},
+{c:"c7",q:"Chez l’enfant, sur quoi portent les bénéfices de l’AP ?",a:"Sur les <em>fonctions exécutives</em> dépendantes du <em>cortex préfrontal</em> (Davis et al., 2011) et la <em>mémoire relationnelle</em>, liée à l’<em>hippocampe</em> (Chaddock et al., 2010). Et plutôt sur la <em>précision</em> que sur la <em>vitesse</em> (Buck et al., 2008 ; Pontifex et al., 2011)."},
+{c:"c7",q:"Chez le jeune adulte : « même performance, cerveau plus efficient »",a:"Entre <em>18 et 35 ans</em> la performance est relativement <em>stable</em>, mais en neuroimagerie les plus en forme montrent une meilleure <em>efficience neuronale</em> (indices <em>ERN</em> et <em>Pe</em> du traitement de l’erreur) à performance comportementale <em>égale</em> (Kamijo et al., 2010 ; Themanson et al., 2008)."},
+{c:"c7",q:"Aérobie contre renforcement : le bilan du CM",a:"<em>Aérobie</em> : preuves les plus <em>solides</em>, chez l’enfant, le jeune adulte et l’âgé, sur les <em>fonctions exécutives</em> et la <em>mémoire relationnelle</em>, avec <em>imagerie</em> (volume préfrontal et hippocampique, connectivité) ; protocoles de <em>6 à 12 mois, 3 fois par semaine</em>. <em>Renforcement</em> : preuves <em>émergentes</em>, surtout chez l’âgé, sur la <em>mémoire</em> et l’<em>attention sélective</em> ; <em>6 mois ou plus</em> à <em>50 à 80 % du 1RM</em>, et <em>aucune étude chez l’enfant</em> (Voss et al., 2011)."},
+{c:"c7",q:"Renforcement musculaire et cognition : les essais qui marchent",a:"<em>Cassilhas et al. (2007)</em> : 62 hommes de 65-75 ans, 6 mois à 50 ou 80 % du 1RM, <em>mémoire</em> et <em>concepts verbaux</em> en hausse. <em>Liu-Ambrose et al. (2010)</em> : 155 femmes de 65-75 ans, 12 mois, <em>attention sélective</em> et <em>résolution de conflit</em> en hausse. Les gains d’attention vont de pair avec une <em>vitesse de marche</em> accrue, qui prédit moins de <em>morbidité</em> et de <em>mortalité</em>."},
+
+/* ===== CM 5 · vieillissement ===== */
+{c:"c8",q:"Les chiffres d’entrée du CM sur le cerveau âgé",a:"Le risque de démence est multiplié par <em>14</em> et le nombre de cas augmente de <em>47 %</em> selon la tranche d’âge (Hebert et al., 1995 ; Yankner et al., 2008), avec environ <em>1 %</em> de perte annuelle et une <em>forte variabilité interindividuelle</em> (Bittner et al., 2019 ; Domingos et al., 2021)."},
+{c:"c8",q:"Ségrégation et intégration fonctionnelles (Sporns, 2013)",a:"<em>Ségrégation</em> : des <em>modules</em> spécialisés traitent l’information <em>localement</em>. <em>Intégration</em> : les modules <em>communiquent</em> pour produire un comportement global. Un cerveau efficace <em>équilibre</em> les deux."},
+{c:"c8",q:"Connectivité fonctionnelle et connectivité structurelle : comment on les mesure",a:"<em>Fonctionnelle</em> : <em>IRMf</em>, cohérence entre les fluctuations temporelles du signal <em>BOLD</em>, comparée entre repos et tâche (Damoiseaux, 2017 ; Smith et al., 2009). <em>Structurelle</em> : IRM de <em>diffusion</em> et <em>tractographie</em>, qui estiment les trajets des fibres à partir du mouvement des molécules d’eau restreint par la <em>myéline</em> (Basser et al., 1994 ; Jbabdi et al., 2015)."},
+{c:"c8",q:"Le réseau du mode par défaut (DMN)",a:"Un réseau actif quand on ne fait <em>aucune tâche particulière</em> : <em>rêverie</em>, mémoire <em>autobiographique</em>, projection dans le <em>futur</em>, pensée <em>sociale</em> (Buckner et al., 2008). Il se <em>désactive</em> quand une tâche commence (Raichle et al., 2001). Chez la personne âgée, sa <em>connectivité diminue</em> (Damoiseaux et al., 2008 ; Andrews-Hanna et al., 2007)."},
+{c:"c8",q:"Chez la personne âgée : plus ou moins de connexions ?",a:"<em>Moins dans</em> les réseaux et <em>plus entre</em> eux (Spreng et al., 2016 ; Chan et al., 2014) : c’est une perte de <em>ségrégation</em>, les modules deviennent <em>moins distincts</em>. Le vieillissement affecte surtout les réseaux d’ordre <em>supérieur</em> (Damoiseaux, 2017)."},
+{c:"c8",q:"Le « rich club » et sa courbe en U inversé",a:"Un ensemble de <em>hubs</em> fortement interconnectés qui sert de <em>colonne vertébrale</em> au réseau (Hagmann et al., 2008 ; van den Heuvel et al., 2012). Son coefficient suit une <em>courbe en U inversé</em> avec l’âge : il <em>monte</em> au cours du développement puis <em>redescend</em> chez l’âgé."},
+{c:"c8",q:"Vieillissement : ce qui décline",a:"Le <em>rappel</em> (Albert et al., 1987), la <em>mémoire de travail</em> (Craik et al., 1994), la <em>vitesse de traitement</em> (Zelinski et Burnight, 1997) et les <em>fonctions sensorimotrices</em>."},
+{c:"c8",q:"Vieillissement : ce qui reste stable ou s’améliore",a:"La mémoire <em>sémantique</em>, la <em>durée d’attention</em>, le <em>vocabulaire</em> et les <em>connaissances verbales</em> (Yankner et al., 2008), et la <em>stabilité émotionnelle</em> (Williams et al., 2006). Le vieillissement <em>normal</em> se distingue de la <em>pathologie</em>."},
+{c:"c8",q:"Comment le cerveau âgé compense-t-il ?",a:"Il <em>recrute plus large</em> : activation préfrontale <em>étendue</em> et recrutement de l’<em>hémisphère controlatéral</em>, donc une <em>perte d’asymétrie</em> (Persson et al., 2004). Quand la tâche devient trop lourde, la <em>compensation disparaît</em> (Remy et al., 2004)."},
+{c:"c8",q:"Perd-on des neurones en vieillissant ?",a:"<em>Pas massivement</em> : les études récentes ne montrent <em>pas de perte neuronale</em> importante dans la plupart des régions, néocortex et hippocampe compris (Burke et Barnes, 2011). Ce qui diminue, c’est la <em>substance blanche</em> (surtout préfrontale et corps calleux antérieur) et la <em>densité synaptique</em> (Hedden et Gabrieli, 2004 ; Liu et al., 1996)."},
+{c:"c8",q:"LTP et LTD : définitions et évolution avec l’âge",a:"<em>LTP</em> (potentialisation à long terme) : <em>renforcement</em> durable d’une synapse très sollicitée. <em>LTD</em> (dépression à long terme) : <em>affaiblissement</em> durable. Chez la personne âgée, la <em>LTP fonctionne moins bien</em> et la <em>LTD est favorisée</em> (Barnes, 1979 ; Norris et al., 1996)."},
+{c:"c8",q:"Le rôle du calcium dans le vieillissement cérébral",a:"La plasticité <em>dépend du calcium</em>. Chez l’âgé : <em>entrée excessive</em> par les canaux calciques de <em>type L</em> dans la région <em>CA1</em> de l’hippocampe (Thibault et Landfield, 1996), <em>baisse des tampons</em> comme la <em>calbindine</em> (Geula et al., 2003), d’où une <em>excitotoxicité</em> : trop de calcium libre <em>détruit</em> la cellule."},
+{c:"c8",q:"Les gènes du vieillissement cérébral (Lu et al., 2004)",a:"Dans le cortex frontal, les changements commencent <em>tôt</em>, pas au dernier moment. <em>Sous-exprimés</em> : gènes de la <em>fonction synaptique</em> (récepteurs du <em>glutamate</em>, signalisation <em>calcique</em>) et de la <em>plasticité</em>. <em>Sur-exprimés</em> : gènes de <em>défense</em>, <em>antioxydants</em> et <em>immunité</em>."},
+{c:"c8",q:"Vieillissement normal, MCI et Alzheimer : les trois marqueurs comparés",a:"<em>Plaques amyloïdes</em> : présentes même dans le vieillissement normal, plus <em>nombreuses et étendues</em> dans Alzheimer. <em>DNF</em> (protéine <em>Tau</em> dans le neurone) : surtout <em>cortex entorhinal</em> chez le sujet normal, étendues dans Alzheimer. <em>Perte neuronale et synaptique</em> : <em>minimale</em> dans le normal, limitée à la <em>couche 2 de l’entorhinal</em> et à <em>CA1</em> dans le MCI, <em>étendue et corrélée à la démence</em> dans Alzheimer (Terry et al., 1991 ; Price et al., 2001)."},
+{c:"c8",q:"Les 4 méthodes pour stimuler le cerveau âgé (Lustig et al., 2009)",a:"1 Entraînement aux <em>stratégies</em> (astuces, <em>méthode des lieux</em>) · 2 Entraînement de <em>processus</em> (on cible une <em>fonction</em>) · 3 Entraînement <em>cardiovasculaire</em> (aérobie) · 4 Approches <em>multimodales</em> (par exemple prendre des cours de langue)."},
+{c:"c8",q:"Transfert proche et transfert lointain",a:"<em>Proche</em> : le gain passe à une tâche <em>voisine</em>, l’effet reste <em>limité</em>. <em>Lointain</em> : le gain passe à une tâche <em>éloignée</em>, c’est ce que tout le monde <em>souhaite</em> et c’est ce qu’on obtient <em>rarement</em>."},
+{c:"c8",q:"L’étude ACTIVE (Willis et al., 2006)",a:"<em>Advanced Cognitive Training for Independent and Vital Elderly</em> : trois groupes, <em>mémoire</em>, <em>raisonnement</em> et <em>vitesse de traitement</em>. Résultat : des effets <em>durables sur 5 ans</em>, mais surtout sur la <em>fonction entraînée</em>."},
+{c:"c8",q:"Le principe de recouvrement",a:"Si deux tâches sollicitent les <em>mêmes réseaux</em>, entraîner l’une agit sur l’autre : plus le <em>recouvrement</em> est grand, plus le <em>transfert</em> est probable (Persson et Reuter-Lorenz, 2008). Exemple : le <em>gyrus frontal inférieur gauche</em> (aire <em>45</em>), activé par la <em>mémoire de travail</em> et par la <em>résistance à la distraction</em> (Jonides et Nee, 2006)."},
+{c:"c8",q:"L’étude du n-back qui explique les échecs de transfert (Dahlin et al., 2008)",a:"Sur une <em>même tâche</em>, le <em>jeune</em> active le <em>striatum</em> et <em>transfère</em> ses gains, l’<em>âgé</em> ne l’active <em>pas</em> et ne transfère pas. Sans <em>substrat neuronal commun</em>, <em>pas de transfert</em>."},
+{c:"c8",q:"Que vaut le marché du « brain training » ?",a:"<em>Peu de preuves convaincantes</em> soutiennent les produits censés améliorer la santé mentale <em>sans effort</em> (Hertzog et al., 2009 ; Lustig et al., 2009). Les promesses du type « rajeunir son cerveau de 10 ans » sont du <em>marketing</em>."},
+{c:"c8",q:"Le cerveau âgé peut-il encore changer de structure ?",a:"<em>Oui</em> : <em>3 mois de jonglage</em> augmentent la matière grise en <em>MT/V5</em>, dans l’<em>hippocampe</em> et le <em>noyau accumbens</em> (ces deux derniers <em>seulement chez les seniors</em>). <em>6 mois d’aérobie</em> n’ont pas d’effet chez le jeune mais augmentent le volume chez l’<em>âgé</em> (gyrus frontal inférieur, cingulaire antérieur, temporal supérieur)."},
+{c:"c8",q:"Comment lire une variation d’activation après entraînement ?",a:"Une <em>augmentation</em> traduit un <em>recrutement</em> supplémentaire, une <em>diminution</em> traduit une <em>efficience</em> accrue (Lustig et al., 2009). L’entraînement <em>rapproche</em> le profil des âgés de celui des jeunes et <em>réduit le coût</em> de la double tâche (Erickson et al., 2007)."},
+{c:"c8",q:"Les mécanismes par lesquels l’AP agit sur le cerveau âgé",a:"Augmentation du <em>flux sanguin</em> cérébral et <em>angiogenèse</em> ; augmentation des facteurs <em>neurotrophiques</em> (<em>BDNF</em>) ; <em>neurogenèse</em> et survie de nouveaux neurones dans l’<em>hippocampe</em> ; réduction possible de la charge <em>amyloïde</em> ; activation du système <em>immunitaire</em> (Varma et al., 2015 ; Erickson et al., 2010 ; Smith et al., 2014). Surtout démontrés chez l’<em>animal</em>."},
+{c:"c8",q:"Les recommandations d’activité physique pour la personne âgée",a:"<em>150 min</em> d’intensité <em>modérée</em> par semaine ou <em>75 min</em> d’intensité <em>vigoureuse</em>, l’intensité étant relative à la personne (modérée <em>5-6/10</em>, vigoureuse <em>7-8/10</em>) (Nelson et al., 2007). Environ <em>5700 pas</em> par jour ou <em>30 min</em> de marche (Yuki et al., 2012). <em>Marcher</em> protège la matière grise (Erickson et al., 2010)."},
+{c:"c8",q:"Apprentissage moteur et vieillissement (Rodrigue et al., 2005)",a:"À <em>court terme</em>, les capacités d’<em>apprentissage</em> et de <em>transfert</em> sont <em>comparables</em> à celles des jeunes. Mais la <em>rétention à long terme</em> est <em>altérée</em> : c’est la <em>consolidation</em> qui est fragile, pas l’acquisition."}
 ];
 </script>
 <script>
@@ -1105,7 +1998,7 @@ drawLive(false);
 $("lsw").onclick=function(){LST=1-LST;this.classList.toggle("on",LST===1);drawLive(true)};
 
 /* ================= TABS ================= */
-var TABS=["cours","flash","qcm","struct","listes"];
+var TABS=["cours","flash","qcm","struct","listes","att","exam"];
 function glide(){
   var on=document.querySelector(".tabb.on");if(!on)return;
   var g=$("tabglide");
@@ -1119,6 +2012,8 @@ function goTab(t,scroll){
   glide();
   if(t==="flash")drawF();
   if(t==="qcm"&&!QON)qHome();
+  if(t==="att")aDraw();
+  if(t==="exam")xDraw();
   revealScan();
   if(scroll)window.scrollTo({top:document.querySelector(".tabbar").offsetTop-1,behavior:RM?"auto":"smooth"});
 }
@@ -1460,6 +2355,334 @@ $("byebtn").onclick=function(){
     if(n<=2)c.style.color="#fff";
   },1000);
 };
+
+
+/* ================= ATTENDUS DU PROF : les questions, une par une ================= */
+var AK="cm_att_v1";
+var AST=null,ACUR=-1;
+try{AST=JSON.parse(localStorage.getItem(AK)||"null")}catch(e){AST=null}
+if(!AST||AST.v!==1||!AST.s||AST.s.length!==EXAM.length){
+  AST={v:1,s:[]};
+  for(var ai0=0;ai0<EXAM.length;ai0++)AST.s.push({a:"",t:null});
+}
+function aSave(){try{localStorage.setItem(AK,JSON.stringify(AST))}catch(e){}}
+function aAuto(i){
+  var q=EXAM[i],v=norm(AST.s[i].a||""),row=[];
+  for(var j=0;j<q.att.length;j++){
+    var ks=q.att[j].k.split("|"),hit=0;
+    for(var m=0;m<ks.length;m++)if(ks[m]&&v.indexOf(norm(ks[m]))>=0){hit=1;break}
+    row.push(hit);
+  }
+  return row;
+}
+function aGot(i){var r=AST.s[i].t;if(!r)return 0;var g=0;for(var z=0;z<r.length;z++)if(r[z])g++;return g}
+function aPc(i){var tt=EXAM[i].att.length;return tt?Math.round(100*aGot(i)/tt):0}
+function aTot(){var g=0,tt=0;for(var i=0;i<EXAM.length;i++){tt+=EXAM[i].att.length;g+=aGot(i)}return{got:g,tot:tt,pc:tt?Math.round(100*g/tt):0}}
+function aDone(){var n=0;for(var i=0;i<EXAM.length;i++)if(AST.s[i].t)n++;return n}
+function aNext(){for(var i=0;i<EXAM.length;i++)if(!AST.s[i].t)return i;return 0}
+function aBand(pc){return pc>=70?"var(--ok)":pc>=45?"var(--hl)":"var(--art)"}
+var BLAB={c5:"petite enfance · CM 2",c6:"adolescence · CM 3",c7:"âge adulte · CM 4",c8:"vieillissement · CM 5"};
+function aLab(b){return BLAB[b]||b}
+function aEsc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function aTop(){window.scrollTo({top:document.querySelector(".tabbar").offsetTop-1,behavior:RM?"auto":"smooth"})}
+function aDraw(){if(ACUR>=0)aOne(ACUR);else aHome();}
+
+function aHome(){
+  ACUR=-1;
+  var T=aTot(),nd=aDone();
+  var h='<div class="card hero-card tilt reveal"><div class="glare"></div>'+
+    '<span class="chip src">les questions du prof, CM 2 à CM 5</span>'+
+    '<h3 style="margin-top:12px">Répondre à tout ce que le prof attend</h3>'+
+    '<p style="margin-top:10px">Ici, pas de tirage au sort et pas de chrono : tu passes les <em>questions</em> dans l’ordre, tu écris ta réponse de mémoire, tu te corriges. L’objectif n’est pas la note, c’est qu’aucun attendu ne reste blanc le 14/12.</p>'+
+    '<div class="xbar" style="position:static;margin-top:18px;top:auto">'+
+    '<span class="mono">'+nd+' / '+EXAM.length+' questions traitées</span>'+
+    '<b style="color:'+(nd?aBand(T.pc):"var(--muted)")+'">'+T.pc+'%</b>'+
+    '<div class="xtrack"><div class="xfill" style="width:'+T.pc+'%"></div></div></div>'+
+    '<p style="margin-top:10px;color:var(--muted);font-size:14px">'+T.got+' attendus couverts sur '+T.tot+'.</p>'+
+    '<div class="fnav" style="justify-content:flex-start;margin-top:16px">'+
+    '<button class="btn pri" id="ago">'+(nd?(nd>=EXAM.length?"Reprendre la question 1":"Continuer · question "+(aNext()+1)):"Commencer par la question 1")+'</button>'+
+    (nd?'<button class="btn" id="arst">Tout remettre à zéro</button>':'')+'</div></div>';
+
+  var BL=[{b:"c5",c:"CM 2",t:"Petite enfance, construction et plasticité"},
+          {b:"c6",c:"CM 3",t:"Adolescence, remodelage et contexte social"},
+          {b:"c7",c:"CM 4",t:"Âge adulte, apprendre et s’adapter"},
+          {b:"c8",c:"CM 5",t:"Vieillissement, déclin et compensation"}];
+  for(var bi=0;bi<BL.length;bi++){
+    h+='<div class="card tilt reveal"><div class="glare"></div><span class="chip plus">'+BL[bi].c+'</span>'+
+       '<h3 style="margin-top:12px">'+BL[bi].t+'</h3>';
+    for(var i=0;i<EXAM.length;i++){
+      if(EXAM[i].b!==BL[bi].b)continue;
+      var st=AST.s[i].t,tt=EXAM[i].att.length,g=aGot(i),pc=aPc(i),col=st?aBand(pc):"var(--muted)";
+      h+='<div class="arow" data-i="'+i+'">'+
+        '<span class="amk" style="color:'+col+'">'+(st?(pc>=70?"✓":pc>=45?"~":"✗"):"○")+'</span>'+
+        '<span class="atxt">'+EXAM[i].q+'</span>'+
+        '<span class="mono" style="flex:0 0 auto;color:'+col+'">'+(st?(g+" / "+tt):(tt+" attendus"))+'</span></div>';
+    }
+    h+='</div>';
+  }
+
+  if(nd){
+    var miss='';
+    for(var i2=0;i2<EXAM.length;i2++){
+      var r=AST.s[i2].t;if(!r)continue;
+      var sub='';
+      for(var j2=0;j2<r.length;j2++)if(!r[j2])sub+='<li>'+EXAM[i2].att[j2].l+'</li>';
+      if(sub)miss+='<p style="margin:16px 0 4px"><span class="chip rev">question '+(i2+1)+' · '+aLab(EXAM[i2].b)+'</span></p><ul>'+sub+'</ul>';
+    }
+    h+='<div class="card tilt reveal"><div class="glare"></div><h3>Ce qu’il te reste à savoir dire</h3>'+
+       (miss?'<p>Les attendus que tes réponses n’ont pas couverts. Tant qu’il y a des lignes ici, il reste du travail.</p>'+miss
+            :'<p>Rien. Tu as couvert tous les attendus des questions que tu as traitées. Passe les questions restantes, puis va te mesurer sur l’<em>Examen blanc</em>.</p>')+
+       '</div>';
+  }
+
+  $("azone").innerHTML=h;
+  $("ago").onclick=function(){aOne(aDone()>=EXAM.length?0:aNext());aTop()};
+  if($("arst"))$("arst").onclick=function(){
+    if(!confirm("Effacer tes réponses et tes corrections sur toutes les questions ?"))return;
+    AST={v:1,s:[]};
+    for(var z=0;z<EXAM.length;z++)AST.s.push({a:"",t:null});
+    aSave();aHome();
+  };
+  $("azone").onclick=function(e){
+    var r=e.target.closest(".arow");if(!r)return;
+    aOne(+r.getAttribute("data-i"));aTop();
+  };
+  revealScan();
+}
+
+function aOne(i){
+  ACUR=i;
+  var q=EXAM[i],st=AST.s[i],tt=q.att.length,g=aGot(i),pc=aPc(i);
+  var h='<div class="xbar"><span class="mono">question '+(i+1)+' / '+EXAM.length+'</span>'+
+    '<b style="color:'+(st.t?aBand(pc):"var(--muted)")+'">'+(st.t?(g+" / "+tt):"–")+'</b>'+
+    '<div class="xtrack"><div class="xfill" style="width:'+(st.t?pc:0)+'%"></div></div>'+
+    '<button class="btn" id="aback" style="padding:8px 16px">La liste</button></div>';
+  h+='<div class="card">'+
+    '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">'+
+    '<span class="mono">'+aLab(q.b)+'</span><span class="mono" id="aw">0 mots</span></div>'+
+    '<h3 style="margin:12px 0 14px;text-transform:none;font-family:\'Atkinson Hyperlegible\',sans-serif;font-weight:700;font-size:19px;line-height:1.4">'+q.q+'</h3>'+
+    '<textarea id="ata" style="min-height:220px" placeholder="Écris ta réponse de mémoire, comme sur la copie…"></textarea>'+
+    '<div class="fnav" style="justify-content:flex-start;margin-top:14px">'+
+    '<button class="btn pri" id="acheck">'+(st.t?"Re-corriger":"Corriger ma réponse")+'</button>'+
+    (st.t?'':'<button class="btn" id="ashow">Voir les attendus</button>')+'</div></div>';
+  if(st.t){
+    h+='<div class="card">'+
+      '<p style="margin:0 0 6px"><span class="chip src">trame conseillée</span></p>'+
+      '<p style="color:var(--muted)">'+q.pl+'</p>'+
+      '<p style="margin:18px 0 8px"><span class="chip plus">attendus · clique une ligne pour la compter</span></p>';
+    for(var j=0;j<tt;j++)
+      h+='<div class="xatt'+(st.t[j]?" on":"")+'" data-a="'+j+'"><span class="xmk">'+(st.t[j]?"✓":"✗")+'</span><span>'+q.att[j].l+'</span></div>';
+    h+='<p style="margin:16px 0 0;color:var(--muted);font-size:14px">La détection est automatique et grossière : si tu as dit la chose autrement, clique sur la ligne pour la compter. C’est toi qui juges ta copie.</p></div>';
+  }
+  h+='<div class="fnav" style="justify-content:center;margin:22px 0">'+
+    (i>0?'<button class="btn" id="aprev">← Puce '+i+'</button>':'')+
+    '<button class="btn" id="aback2">La liste</button>'+
+    (i<EXAM.length-1?'<button class="btn pri" id="anext">Puce '+(i+2)+' →</button>'
+                    :'<button class="btn pri" id="aback3">Fin de la série</button>')+'</div>';
+  $("azone").innerHTML=h;
+
+  var ta=$("ata");
+  ta.value=st.a||"";
+  $("aw").textContent=xWords(ta.value)+" mots";
+  ta.oninput=function(){st.a=ta.value;$("aw").textContent=xWords(ta.value)+" mots";aSave()};
+  function fix(){st.t=aAuto(i);aSave();aOne(i)}
+  $("acheck").onclick=fix;
+  if($("ashow"))$("ashow").onclick=fix;
+  $("aback").onclick=function(){aHome();aTop()};
+  $("aback2").onclick=function(){aHome();aTop()};
+  if($("aback3"))$("aback3").onclick=function(){aHome();aTop()};
+  if($("aprev"))$("aprev").onclick=function(){aOne(i-1);aTop()};
+  if($("anext"))$("anext").onclick=function(){aOne(i+1);aTop()};
+  $("azone").onclick=function(e){
+    var r=e.target.closest(".xatt");if(!r)return;
+    var ai=+r.getAttribute("data-a");
+    st.t[ai]=st.t[ai]?0:1;
+    r.classList.toggle("on",!!st.t[ai]);
+    r.querySelector(".xmk").textContent=st.t[ai]?"✓":"✗";
+    var gg=aGot(i),pp=aPc(i),b=document.querySelector(".xbar b");
+    if(b){b.textContent=gg+" / "+tt;b.style.color=aBand(pp)}
+    var f=document.querySelector(".xbar .xfill");if(f)f.style.width=pp+"%";
+    aSave();
+  };
+  revealScan();
+}
+
+/* ================= EXAMEN BLANC ================= */
+var XK="cm_exam_v1";
+var XST=null,XTICK=null;
+try{XST=JSON.parse(localStorage.getItem(XK)||"null")}catch(e){XST=null}
+function xSave(){try{localStorage.setItem(XK,JSON.stringify(XST))}catch(e){}}
+function xWipe(){try{localStorage.removeItem(XK)}catch(e){}XST=null}
+function xShuf(a){for(var z=a.length-1;z>0;z--){var r=(Math.random()*(z+1))|0,t=a[z];a[z]=a[r];a[r]=t}return a}
+function xWords(t){var m=(t||"").trim().match(/\S+/g);return m?m.length:0}
+function xMMSS(ms){
+  if(ms<0)ms=0;
+  var s=Math.floor(ms/1000),m=Math.floor(s/60);
+  s=s%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function xLeft(){return XST&&XST.chrono?(XST.t0+XST.lim-Date.now()):0}
+
+function xPick(){
+  var G={c5:[],c6:[],c7:[],c8:[]},i;
+  for(i=0;i<EXAM.length;i++)if(G[EXAM[i].b])G[EXAM[i].b].push(i);
+  var ks=["c5","c6","c7","c8"],pick=[],rest=[];
+  for(i=0;i<ks.length;i++){var g=G[ks[i]];xShuf(g);if(g.length){pick.push(g[0]);for(var j=1;j<g.length;j++)rest.push(g[j])}}
+  xShuf(rest);
+  if(rest.length)pick.push(rest[0]);
+  return xShuf(pick);
+}
+function xStart(chrono){
+  XST={ids:xPick(),ans:["","","","",""],t0:Date.now(),lim:3600000,chrono:!!chrono,done:false,ticks:null};
+  xSave();xRun();
+}
+function xScore(){
+  if(!XST||!XST.ticks)return{got:0,tot:0,pc:0};
+  var got=0,tot=0;
+  for(var i=0;i<XST.ticks.length;i++)for(var j=0;j<XST.ticks[i].length;j++){tot++;if(XST.ticks[i][j])got++}
+  return{got:got,tot:tot,pc:tot?Math.round(100*got/tot):0};
+}
+function xStop(){if(XTICK){clearInterval(XTICK);XTICK=null}}
+
+function xDraw(){
+  if(!XST)return xHome();
+  if(XST.done)return xRes();
+  return xRun();
+}
+
+function xHome(){
+  xStop();
+  var best=(S.xbest||0);
+  var h='<div class="card hero-card tilt reveal"><div class="glare"></div>'+
+    '<span class="chip src">le format réel du 16/12</span>'+
+    '<h3 style="margin-top:12px">5 questions à expliquer, 1 heure</h3>'+
+    '<p style="margin-top:10px">Le sujet est tiré au sort : <em>une question par CM</em> (CM 2 à CM 5) plus <em>une cinquième</em> au hasard. C’est le format du CC1 : des questions qui commencent par « expliquez », notées 3 à 5 points, où il faut mobiliser le cours et ne jamais rester dans la généralité.</p>'+
+    '<p style="margin-top:10px;color:var(--muted)">12 minutes par question : c’est le vrai rythme de l’épreuve. Le chrono passe au rouge dans les 10 dernières minutes.</p>'+
+    (best?'<div style="margin-top:14px"><span class="chip plus">meilleur score · '+best+'%</span></div>':'')+
+    '<div class="fnav" style="justify-content:flex-start;margin-top:18px">'+
+    '<button class="btn pri" id="xgo">Lancer · 1 h chrono</button>'+
+    '<button class="btn" id="xgo2">Sans chrono</button></div></div>'+
+    '<div class="card tilt reveal"><div class="glare"></div>'+
+    '<h3>Tous les sujets possibles</h3>'+
+    '<p>Tirés des questions de diapositives du prof, de la correction du CC1 et de tes notes de cours.</p><ul>';
+  for(var i=0;i<EXAM.length;i++)h+='<li><span class="mono">'+aLab(EXAM[i].b)+'</span><br>'+EXAM[i].q+'</li>';
+  h+='</ul></div>';
+  $("xzone").innerHTML=h;
+  $("xgo").onclick=function(){xStart(true)};
+  $("xgo2").onclick=function(){xStart(false)};
+  revealScan();
+}
+
+function xRun(){
+  var h='';
+  if(XST.chrono)h+='<div class="xbar"><span class="mono">temps restant</span><b id="xclock">'+xMMSS(xLeft())+'</b><div class="xtrack"><div class="xfill" id="xfill"></div></div><button class="btn pri" id="xend" style="padding:8px 16px">Rendre</button></div>';
+  else h+='<div class="xbar"><span class="mono">sans chrono</span><b id="xclock">libre</b><div class="xtrack"><div class="xfill" id="xfill"></div></div><button class="btn pri" id="xend" style="padding:8px 16px">Rendre</button></div>';
+  for(var i=0;i<XST.ids.length;i++){
+    var q=EXAM[XST.ids[i]];
+    h+='<div class="card">'+
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">'+
+      '<span class="mono">question '+(i+1)+' / '+XST.ids.length+' · '+aLab(q.b)+'</span>'+
+      '<span class="mono" id="xw'+i+'">0 mots</span></div>'+
+      '<h3 style="margin:12px 0 14px;text-transform:none;font-family:\'Atkinson Hyperlegible\',sans-serif;font-weight:700;font-size:19px;line-height:1.4">'+q.q+'</h3>'+
+      '<textarea id="xta'+i+'" style="min-height:200px" placeholder="Écris ta réponse ici, comme sur la copie…"></textarea></div>';
+  }
+  h+='<div class="fnav" style="justify-content:center;margin:22px 0"><button class="btn pri" id="xend2">Rendre ma copie</button><button class="btn" id="xdrop">Abandonner</button></div>';
+  $("xzone").innerHTML=h;
+  for(var j=0;j<XST.ids.length;j++)(function(k){
+    var ta=$("xta"+k);
+    ta.value=XST.ans[k]||"";
+    $("xw"+k).textContent=xWords(ta.value)+" mots";
+    ta.oninput=function(){XST.ans[k]=ta.value;$("xw"+k).textContent=xWords(ta.value)+" mots";xSave()};
+  })(j);
+  $("xend").onclick=xSubmit;
+  $("xend2").onclick=xSubmit;
+  $("xdrop").onclick=function(){xWipe();xHome()};
+  xStop();
+  if(XST.chrono){
+    XTICK=setInterval(function(){
+      var c=$("xclock");
+      if(!c||!XST||XST.done){xStop();return}
+      var L=xLeft();
+      c.textContent=xMMSS(L);
+      c.style.color=L<600000?"var(--art)":"var(--ink)";
+      var f=$("xfill");if(f)f.style.width=Math.min(100,Math.round(100*(XST.lim-L)/XST.lim))+"%";
+      if(L<=0)xSubmit();
+    },1000);
+  }
+}
+
+function xSubmit(){
+  xStop();
+  XST.done=true;XST.t1=Date.now();
+  XST.ticks=[];
+  for(var i=0;i<XST.ids.length;i++){
+    var q=EXAM[XST.ids[i]],v=norm(XST.ans[i]||""),row=[];
+    for(var j=0;j<q.att.length;j++){
+      var ks=q.att[j].k.split("|"),hit=0;
+      for(var m=0;m<ks.length;m++)if(ks[m]&&v.indexOf(norm(ks[m]))>=0){hit=1;break}
+      row.push(hit);
+    }
+    XST.ticks.push(row);
+  }
+  xSave();xRes();
+  window.scrollTo({top:document.querySelector(".tabbar").offsetTop-1,behavior:RM?"auto":"smooth"});
+}
+
+function xBand(pc){return pc>=70?"var(--ok)":pc>=45?"var(--hl)":"var(--art)"}
+function xHead(){
+  var sc=xScore();
+  var dur=XST.t1&&XST.t0?Math.round((XST.t1-XST.t0)/60000):0;
+  var msg=sc.pc>=70?"Tu tiens le programme. Relis les attendus manqués et c\u2019est bon.":sc.pc>=45?"La moitié du contenu est là. Les manques sont en bas, dans les croix rouges.":"Trop de trous. Repasse par la Restitution et les flashcards du bloc concerné, puis refais un sujet.";
+  return '<div class="card hero-card reveal in" style="text-align:center">'+
+    '<span class="mono">copie rendue'+(dur?(' · '+dur+' min'):'')+'</span>'+
+    '<div class="hfont" style="font-size:64px;margin-top:10px;color:'+xBand(sc.pc)+'" id="xpc">'+sc.pc+'%</div>'+
+    '<p style="margin:10px auto 8px"><span id="xgot">'+sc.got+'</span> / '+sc.tot+' attendus couverts. '+msg+'</p>'+
+    '<p style="margin:0 auto 14px;color:var(--muted);font-size:14px">La détection est automatique et grossière : si tu as dit la chose autrement, <em>clique sur la ligne</em> pour la compter. C\u2019est à toi de juger ta copie.</p>'+
+    '<div class="fnav" style="justify-content:center"><button class="btn pri" id="xnew">Nouveau sujet</button><button class="btn" id="xhome">Les sujets</button></div></div>';
+}
+function xRes(){
+  xStop();
+  var h=xHead();
+  for(var i=0;i<XST.ids.length;i++){
+    var q=EXAM[XST.ids[i]];
+    var got=0;for(var z=0;z<XST.ticks[i].length;z++)if(XST.ticks[i][z])got++;
+    h+='<div class="card">'+
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">'+
+      '<span class="mono">question '+(i+1)+' · '+aLab(q.b)+' · '+q.s+'</span>'+
+      '<span class="mono" id="xq'+i+'" style="color:'+xBand(Math.round(100*got/XST.ticks[i].length))+'">'+got+' / '+XST.ticks[i].length+'</span></div>'+
+      '<h3 style="margin:12px 0 14px;text-transform:none;font-family:\'Atkinson Hyperlegible\',sans-serif;font-weight:700;font-size:19px;line-height:1.4">'+q.q+'</h3>'+
+      '<div class="xcopy">'+((XST.ans[i]||"").trim()?(XST.ans[i].replace(/[&]/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")):'<i style="color:var(--muted)">copie blanche</i>')+'</div>'+
+      '<p style="margin:16px 0 6px"><span class="chip src">trame conseillée</span></p><p style="color:var(--muted)">'+q.pl+'</p>'+
+      '<p style="margin:16px 0 8px"><span class="chip plus">attendus · clique pour compter</span></p>';
+    for(var j=0;j<q.att.length;j++)
+      h+='<div class="xatt'+(XST.ticks[i][j]?" on":"")+'" data-q="'+i+'" data-a="'+j+'"><span class="xmk">'+(XST.ticks[i][j]?"✓":"✗")+'</span><span>'+q.att[j].l+'</span></div>';
+    h+='</div>';
+  }
+  h+='<div class="fnav" style="justify-content:center;margin:22px 0"><button class="btn pri" id="xnew2">Nouveau sujet</button><button class="btn" id="xhome2">Les sujets</button></div>';
+  $("xzone").innerHTML=h;
+  $("xnew").onclick=function(){xWipe();xStart(true)};
+  $("xnew2").onclick=function(){xWipe();xStart(true)};
+  $("xhome").onclick=function(){xHome()};
+  $("xhome2").onclick=function(){xHome()};
+  $("xzone").onclick=function(e){
+    var r=e.target.closest(".xatt");if(!r)return;
+    var qi=+r.getAttribute("data-q"),ai=+r.getAttribute("data-a");
+    XST.ticks[qi][ai]=XST.ticks[qi][ai]?0:1;
+    r.classList.toggle("on",!!XST.ticks[qi][ai]);
+    r.querySelector(".xmk").textContent=XST.ticks[qi][ai]?"✓":"✗";
+    var g=0;for(var z=0;z<XST.ticks[qi].length;z++)if(XST.ticks[qi][z])g++;
+    var cell=$("xq"+qi);
+    if(cell){cell.textContent=g+" / "+XST.ticks[qi].length;cell.style.color=xBand(Math.round(100*g/XST.ticks[qi].length))}
+    var sc=xScore();
+    if($("xpc")){$("xpc").textContent=sc.pc+"%";$("xpc").style.color=xBand(sc.pc)}
+    if($("xgot"))$("xgot").textContent=sc.got;
+    if(sc.pc>(S.xbest||0)){S.xbest=sc.pc;save()}
+    xSave();
+  };
+  var sc0=xScore();
+  if(sc0.pc>(S.xbest||0)){S.xbest=sc0.pc;save()}
+  revealScan();
+}
 
 /* ================= HERO WEBGL : cerveau en particules ================= */
 (function(){
